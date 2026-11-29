@@ -24,7 +24,6 @@ export function Navbar() {
     wishlistIds,
     wishlistBounceKey,
     customer,
-    openAiStylist,
   } = useStore();
   const navigate = useNavigate();
   const location = useLocation();
@@ -120,16 +119,6 @@ export function Navbar() {
 
           {/* Right: Actions */}
           <div className="flex items-center gap-1 sm:gap-2">
-            <button
-              type="button"
-              onClick={() => openAiStylist()}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary-container text-xs font-semibold transition-colors"
-              title="AI Fit & Styling Advisor"
-            >
-              <span className="material-symbols-outlined text-[16px]">auto_awesome</span>
-              <span>Fit Advisor</span>
-            </button>
-
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
@@ -279,20 +268,6 @@ export function Navbar() {
                     local_shipping
                   </span>
                 </Link>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    openAiStylist();
-                  }}
-                  className="w-full flex items-center justify-between px-3 py-3 rounded-lg text-base font-medium text-primary-container bg-primary-fixed/35 hover:bg-primary-fixed/60"
-                >
-                  <span className="flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[20px]">auto_awesome</span>
-                    AI Fit & Styling Advisor
-                  </span>
-                  <span className="material-symbols-outlined text-[18px]">chevron_right</span>
-                </button>
               </div>
             </div>
 
