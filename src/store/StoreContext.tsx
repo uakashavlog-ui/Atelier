@@ -33,7 +33,7 @@ interface AppliedCouponState {
 
 const DEFAULT_SETTINGS: SiteSettings = {
   id: 1,
-  brand_name: '[BRAND_NAME]',
+  brand_name: 'Atelier PK',
   logo_url: null,
   favicon_url: null,
   whatsapp_number: '',
@@ -149,7 +149,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
   const brandDisplayName = useMemo(
-    () => (settings.brand_name?.trim() ? settings.brand_name.trim() : '[BRAND_NAME]'),
+    () => (settings.brand_name?.trim() ? settings.brand_name.trim() : 'Atelier PK'),
     [settings.brand_name],
   );
 
