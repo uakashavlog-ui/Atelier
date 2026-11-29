@@ -11,8 +11,8 @@ export function LoginPage() {
   const [searchParams] = useSearchParams();
   const { brandDisplayName, loginCustomer, showToast } = useStore();
 
-  const [email, setEmail] = useState('hamza.tariq@example.com');
-  const [password, setPassword] = useState('atelier123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -196,9 +196,14 @@ export function RegisterPage() {
     }
     setLoading(true);
     try {
-      await registerCustomer({ fullName, email, phone, password });
-      showToast('Account created! Welcome aboard.', 'success');
-      navigate('/account/orders');
+      const profile = await registerCustomer({ fullName, email, phone, password });
+      if (profile) {
+        showToast('Account created! Welcome aboard.', 'success');
+        navigate('/account/orders');
+      } else {
+        showToast('Account created. Please verify your email, then sign in.', 'info');
+        navigate('/login');
+      }
     } catch (err: unknown) {
       showToast(err instanceof Error ? err.message : 'Registration failed.', 'error');
     } finally {
