@@ -198,8 +198,8 @@ export async function fetchOrderByNumberForUser(orderNumber: string): Promise<Or
 export async function subscribeNewsletter(email: string): Promise<void> {
   if (!supabase) throw new Error('Supabase is not configured.');
   const { error } = await supabase.from('newsletter_subscribers')
-    .upsert({ email: email.trim().toLowerCase() }, { onConflict: 'email', ignoreDuplicates: true });
-  if (error) throw new Error(error.message);
+    .insert({ email: email.trim().toLowerCase() });
+  if (error && error.code !== '23505') throw new Error(error.message);
 }
 export async function fetchWishlistIds(userId: string): Promise<string[]> {
   if (!supabase) throw new Error('Supabase is not configured.');
