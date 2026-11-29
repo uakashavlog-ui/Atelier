@@ -281,7 +281,7 @@ export function CategoryPage() {
                     onClick={() => (loadError ? window.location.reload() : clearFilters())}
                     className="px-5 py-2.5 rounded-lg bg-primary-container text-white text-sm font-semibold"
                   >
-                    Reset Filters
+                    {loadError ? 'Try Again' : 'Reset Filters'}
                   </button>
                 }
               />
