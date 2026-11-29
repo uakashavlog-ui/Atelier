@@ -28,16 +28,14 @@ export function ProductFormPage() {
   const [sku, setSku] = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [gender, setGender] = useState<ProductGender>('unisex');
-  const [price, setPrice] = useState('3499');
+  const [price, setPrice] = useState('');
   const [isOnSale, setIsOnSale] = useState(false);
   const [salePrice, setSalePrice] = useState('');
-  const [stockQuantity, setStockQuantity] = useState('15');
+  const [stockQuantity, setStockQuantity] = useState('0');
   const [sizes, setSizes] = useState<string[]>(['S', 'M', 'L', 'XL']);
   const [description, setDescription] = useState('');
   const [details, setDetails] = useState('');
-  const [imageUrls, setImageUrls] = useState<string[]>([
-    '/src/assets/images/product_cobalt_hoodie_1795971341793.jpg',
-  ]);
+  const [imageUrls, setImageUrls] = useState<string[]>([]);
   const [newImageUrl, setNewImageUrl] = useState('');
   const [isPublished, setIsPublished] = useState(true);
   const [isNew, setIsNew] = useState(true);
@@ -150,7 +148,7 @@ export function ProductFormPage() {
                   setName(e.target.value);
                   if (!isEditing) setSlug(slugify(e.target.value));
                 }}
-                placeholder="e.g. Heavyweight Cobalt Street Hoodie"
+                placeholder="Enter product name"
                 className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
               />
             </div>
@@ -171,7 +169,7 @@ export function ProductFormPage() {
                 type="text"
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
-                placeholder="ATP-HD-401"
+                placeholder="e.g. SKU-001"
                 className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
               />
             </div>
@@ -286,7 +284,7 @@ export function ProductFormPage() {
               type="text"
               value={details}
               onChange={(e) => setDetails(e.target.value)}
-              placeholder="400 GSM 100% Pakistani Cotton • Machine wash cold"
+              placeholder="Enter fabric composition and care instructions"
               className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
             />
           </div>
