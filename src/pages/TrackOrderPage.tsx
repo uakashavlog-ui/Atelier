@@ -11,8 +11,8 @@ import { SafeImage, WhatsAppIcon } from '../components/common/CommonUi';
 
 export function TrackOrderPage() {
   const { settings, brandDisplayName } = useStore();
-  const [orderNumber, setOrderNumber] = useState('PK-2026-00847');
-  const [phone, setPhone] = useState('0300-1234567');
+  const [orderNumber, setOrderNumber] = useState('');
+  const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
   const [order, setOrder] = useState<Order | null>(null);
   const [searched, setSearched] = useState(false);
