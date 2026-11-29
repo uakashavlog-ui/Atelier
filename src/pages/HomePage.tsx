@@ -360,7 +360,7 @@ export function HomePage() {
                   />
                 </svg>
               </div>
-              <div className="w-full hanger-card-pivot relative aspect-[4/3] rounded-xl overflow-hidden border border-border-subtle bg-white shadow-xs group-hover:shadow-lg transition-shadow">
+              <div className="w-full hanger-card-pivot relative aspect-[4/3] rounded-xl overflow-hidden border border-border-subtle bg-white shadow-xs group-hover:shadow-lg transition-shadow duration-200">
                 <SafeImage
                   src={cat.image_url}
                   alt={cat.name}
