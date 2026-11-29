@@ -10,8 +10,8 @@ export function isValidPakistanPhone(phone: string): boolean {
  * Normalizes a Pakistani mobile number (e.g. "0300-1234567", "03001234567", "+92 300 1234567")
  * to canonical WhatsApp international digits "923001234567".
  */
-export function normalizePakistanPhone(phone: string): string {
-  const digits = phone.replace(/\D/g, '');
+export function normalizePakistanPhone(phone: string | null | undefined): string {
+  const digits = (phone || '').replace(/\D/g, '');
   if (digits.startsWith('0092')) {
     return digits.slice(2);
   }
