@@ -9,7 +9,6 @@ import { useStore } from '../../store/StoreContext';
 import { LOCAL_IMAGES } from '../../lib/constants';
 import { Banner } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
-import { DriveAssetModal } from '../../components/admin/DriveAssetModal';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { Modal } from '../../components/common/Modal';
 import { SafeImage } from '../../components/common/CommonUi';
@@ -18,7 +17,6 @@ export function BannersPage() {
   const { showToast } = useStore();
   const [banners, setBanners] = useState<Banner[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
-  const [driveOpen, setDriveOpen] = useState(false);
   const [editing, setEditing] = useState<Banner | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Banner | null>(null);
 
@@ -182,13 +180,6 @@ export function BannersPage() {
           <div>
             <div className="flex items-center justify-between mb-1">
               <label className="text-xs font-semibold">Banner Image URL</label>
-              <button
-                type="button"
-                onClick={() => setDriveOpen(true)}
-                className="text-xs font-semibold text-primary-container hover:underline"
-              >
-                Import from Google Drive
-              </button>
             </div>
             <input
               type="text"
@@ -253,12 +244,6 @@ export function BannersPage() {
           </button>
         </form>
       </Modal>
-
-      <DriveAssetModal
-        open={driveOpen}
-        onClose={() => setDriveOpen(false)}
-        onSelectImage={(dataUrl) => setImageUrl(dataUrl)}
-      />
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
