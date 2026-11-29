@@ -265,7 +265,7 @@ export function CategoryPage() {
 
           <div>
             {loading ? (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+              <div className="grid product-grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
                 {[1, 2, 3, 4, 5, 6].map((n) => (
                   <ProductCardSkeleton key={n} />
                 ))}
@@ -287,7 +287,7 @@ export function CategoryPage() {
               />
             ) : (
               <>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+                <div className="grid product-grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
                   {visibleProducts.map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
