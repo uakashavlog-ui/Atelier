@@ -16,15 +16,20 @@ export function TrackOrderPage() {
   const [loading, setLoading] = useState(false);
   const [order, setOrder] = useState<Order | null>(null);
   const [searched, setSearched] = useState(false);
+  const [lookupError, setLookupError] = useState('');
 
   const handleTrack = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!orderNumber.trim() || !phone.trim()) return;
     setLoading(true);
     setSearched(true);
+    setLookupError('');
     try {
       const found = await fetchOrderPublic(orderNumber, phone);
       setOrder(found);
+    } catch {
+      setOrder(null);
+      setLookupError('We could not reach the order service. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -91,9 +96,9 @@ export function TrackOrderPage() {
 
         {searched && !loading && !order && (
           <div className="bg-white rounded-xl border border-border-subtle p-6 text-center space-y-2">
-            <p className="font-bold text-on-surface">No matching order found</p>
+            <p className="font-bold text-on-surface">{lookupError ? 'Unable to check your order' : 'No matching order found'}</p>
             <p className="text-xs text-muted-text">
-              Double-check your Order # (e.g. PK-2026-00847) and mobile number used at checkout.
+              {lookupError || 'Double-check your order number and the mobile number used at checkout.'}
             </p>
           </div>
         )}
