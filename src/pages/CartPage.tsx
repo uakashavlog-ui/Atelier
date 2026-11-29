@@ -323,7 +323,7 @@ export function CartPage() {
             <h2 className="font-headline-lg text-headline-lg text-on-surface mb-6">
               You Might Also Like
             </h2>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <div className="grid product-grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
               {suggested.map((p) => (
                 <ProductCard key={p.id} product={p} />
               ))}
