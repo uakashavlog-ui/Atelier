@@ -128,7 +128,7 @@ export interface Order {
   customer_phone: string;
   customer_email: string | null;
   address_line: string;
-  city: string;
+  city: string | null;
   postal_code: string | null;
   subtotal: number;
   shipping_fee: number;
@@ -175,7 +175,7 @@ export interface SiteSettings {
   logo_url: string | null;
   favicon_url: string | null;
   whatsapp_number: string | null;
-  phone: string;
+  phone: string | null;
   email: string | null;
   address: string | null;
   city: string;
