@@ -4,22 +4,17 @@ import { fetchAllOrdersAdmin } from '../../services/storeBackend';
 import { useStore } from '../../store/StoreContext';
 import { ALL_ORDER_STATUSES, PAKISTAN_CITIES } from '../../lib/constants';
 import { escapeCsvCell, formatPKR, formatShortDate } from '../../lib/format';
-import { uploadTextFileToDrive } from '../../lib/googleAuth';
 import { Order, OrderStatus } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
-import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 import { StatusPill } from '../../components/common/StatusPill';
 
 export function OrdersListPage() {
-  const { showToast, brandDisplayName } = useStore();
+  const { showToast } = useStore();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [statusTab, setStatusTab] = useState<'all' | OrderStatus>('all');
   const [search, setSearch] = useState('');
   const [cityFilter, setCityFilter] = useState('all');
-
-  const [driveExportOpen, setDriveExportOpen] = useState(false);
-  const [exportingDrive, setExportingDrive] = useState(false);
 
   useEffect(() => {
     fetchAllOrdersAdmin()
@@ -87,24 +82,6 @@ export function OrdersListPage() {
     showToast(`Exported ${filtered.length} order(s) to CSV.`, 'success');
   };
 
-  const handleExportToDrive = async () => {
-    setExportingDrive(true);
-    try {
-      const csv = buildCsvString();
-      const uploaded = await uploadTextFileToDrive({
-        filename: `${brandDisplayName.replace(/\s+/g, '_')}_Orders_${new Date().toISOString().slice(0, 10)}.csv`,
-        mimeType: 'text/csv',
-        content: csv,
-      });
-      setDriveExportOpen(false);
-      showToast(`Saved "${uploaded.name}" to your Google Drive!`, 'success');
-    } catch (err: unknown) {
-      showToast(err instanceof Error ? err.message : 'Google Drive export failed.', 'error');
-    } finally {
-      setExportingDrive(false);
-    }
-  };
-
   return (
     <AdminLayout
       title="Orders Management"
@@ -118,14 +95,6 @@ export function OrdersListPage() {
           >
             <span className="material-symbols-outlined text-[16px]">download</span>
             <span className="hidden sm:inline">CSV</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setDriveExportOpen(true)}
-            className="px-3.5 py-2 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-xs font-semibold inline-flex items-center gap-1.5"
-          >
-            <span className="material-symbols-outlined text-[16px]">cloud_upload</span>
-            <span>Export to Drive</span>
           </button>
         </div>
       }
@@ -232,15 +201,6 @@ export function OrdersListPage() {
         </div>
       </div>
 
-      <ConfirmDialog
-        open={driveExportOpen}
-        onClose={() => setDriveExportOpen(false)}
-        onConfirm={handleExportToDrive}
-        loading={exportingDrive}
-        title="Export Orders CSV to Google Drive"
-        description={`Upload a CSV report containing ${filtered.length} Cash on Delivery order(s) to your connected Google Drive account?`}
-        confirmLabel="Upload to Google Drive"
-      />
     </AdminLayout>
   );
 }
