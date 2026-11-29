@@ -31,17 +31,31 @@ function applyLocalProductFilters(
 ): Product[] {
   let result = hydrateProducts(products, categories);
   if (params.categorySlug) {
-    if (params.categorySlug === 'all') {
-      // The all-collections route intentionally keeps the full published catalog.
-    } else if (params.categorySlug === 'best-sellers') {
-      result = result.filter((item) => item.is_best_seller);
-    } else {
-      const categorySlug =
-        params.categorySlug === 'men' ? 'mens' :
-        params.categorySlug === 'women' ? 'womens' :
-        params.categorySlug;
-      const category = categories.find((item) => item.slug === categorySlug);
-      result = category ? result.filter((item) => item.category_id === category.id) : [];
+    switch (params.categorySlug) {
+      case 'all':
+        // The all-collections route intentionally keeps the full published catalog.
+        break;
+      case 'best-sellers':
+        result = result.filter((item) => item.is_best_seller);
+        break;
+      case 'new-arrivals':
+        result = result.filter((item) => item.is_new);
+        break;
+      case 'sale':
+        result = result.filter((item) => item.is_on_sale);
+        break;
+      case 'men':
+      case 'mens':
+        result = result.filter((item) => item.gender === 'men');
+        break;
+      case 'women':
+      case 'womens':
+        result = result.filter((item) => item.gender === 'women');
+        break;
+      default: {
+        const category = categories.find((item) => item.slug === params.categorySlug);
+        result = category ? result.filter((item) => item.category_id === category.id) : [];
+      }
     }
   }
   if (params.search?.trim()) {
