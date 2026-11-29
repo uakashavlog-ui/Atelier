@@ -30,14 +30,14 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-on-surface/50 backdrop-blur-xs p-0 sm:p-4"
+      className="fixed inset-0 z-[80] flex items-end sm:items-center justify-center bg-on-surface/50 backdrop-blur-xs p-0 sm:p-4 modal-overlay-enter"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-heading"
     >
       <div
-        className={`w-full ${maxWidthClass} bg-white rounded-t-2xl sm:rounded-xl shadow-2xl border border-border-subtle overflow-hidden max-h-[90vh] flex flex-col`}
+        className={`w-full ${maxWidthClass} bg-white rounded-t-2xl sm:rounded-xl shadow-2xl border border-border-subtle overflow-hidden max-h-[90vh] flex flex-col modal-panel-enter`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-border-subtle bg-surface-secondary">
