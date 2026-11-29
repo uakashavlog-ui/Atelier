@@ -12,15 +12,21 @@ import { EmptyState, SafeImage, WhatsAppIcon } from '../../components/common/Com
 
 export function CustomerOrderDetailPage() {
   const { orderNumber = '' } = useParams();
-  const { settings } = useStore();
+  const { settings, showToast } = useStore();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
+    setLoadError(false);
     fetchOrderByNumberForUser(orderNumber)
       .then(setOrder)
+      .catch(() => {
+        setLoadError(true);
+        showToast('Order details could not be loaded. Refresh and try again.', 'error');
+      })
       .finally(() => setLoading(false));
-  }, [orderNumber]);
+  }, [orderNumber, showToast]);
 
   const currentIdx =
     order && order.status !== 'cancelled' ? ORDER_STATUS_SEQUENCE.indexOf(order.status) : -1;
@@ -35,8 +41,8 @@ export function CustomerOrderDetailPage() {
       ) : !order ? (
         <EmptyState
           icon="receipt_long"
-          title="Order not found"
-          description="We could not locate this order under your account."
+          title={loadError ? "Order details unavailable" : "Order not found"}
+          description={loadError ? "We could not reach your order history. Refresh and try again." : "We could not locate this order under your account."}
           action={
             <Link
               to="/account/orders"
