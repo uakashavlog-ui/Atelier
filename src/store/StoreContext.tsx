@@ -311,18 +311,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const applyCouponCode = useCallback(
     async (code: string) => {
       const subtotal = cartItems.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
-      const res = await validateCouponRpc(code, subtotal);
-      if (res.valid) {
-        setAppliedCoupon({
-          code: code.trim().toUpperCase(),
-          discount: res.discount,
-          message: res.message,
-        });
-        showToast(res.message, 'success');
-      } else {
-        showToast(res.message, 'error');
+      try {
+        const res = await validateCouponRpc(code, subtotal);
+        if (res.valid) {
+          setAppliedCoupon({
+            code: code.trim().toUpperCase(),
+            discount: res.discount,
+            message: res.message,
+          });
+          showToast(res.message, 'success');
+        } else {
+          showToast(res.message, 'error');
+        }
+        return { valid: res.valid, message: res.message };
+      } catch {
+        const message = 'We could not check this coupon right now. Check your connection and try again.';
+        showToast(message, 'error');
+        return { valid: false, message };
       }
-      return { valid: res.valid, message: res.message };
     },
     [cartItems, showToast],
   );
