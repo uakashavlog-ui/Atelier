@@ -5,10 +5,36 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const hasFirebasePkg = fs.existsSync(
+    path.resolve(import.meta.dirname, 'node_modules/firebase/package.json'),
+  );
+
   return {
     plugins: [
       react(),
       tailwindcss(),
+      ...(!hasFirebasePkg
+        ? [
+            {
+              name: 'optional-firebase-fallback',
+              resolveId(id: string) {
+                if (id === 'firebase/app' || id === 'firebase/auth') {
+                  return `\0virtual:${id}`;
+                }
+                return null;
+              },
+              load(id: string) {
+                if (id === '\0virtual:firebase/app') {
+                  return 'export const initializeApp = () => null; export const getApps = () => [];';
+                }
+                if (id === '\0virtual:firebase/auth') {
+                  return 'export const getAuth = () => null; export class GoogleAuthProvider { addScope() {} setCustomParameters() {} static credentialFromResult() { return null; } } export const signInWithPopup = async () => { throw new Error("Google Drive OAuth is not configured."); }; export const signOut = async () => {};';
+                }
+                return null;
+              },
+            },
+          ]
+        : []),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
