@@ -83,11 +83,22 @@ export function ContactPage() {
           </p>
 
           <div className="bg-white rounded-xl border border-border-subtle p-5 space-y-3 text-sm">
-{(settings.address || settings.city) && (
+            {(settings.address || settings.city) && (
               <p className="flex items-start gap-2.5">
                 <span className="material-symbols-outlined text-primary-container">location_on</span>
                 <span>{[settings.address, settings.city].filter(Boolean).join(', ')}</span>
               </p>
+            )}
+            {settings.google_maps_link && (
+              <a
+                href={settings.google_maps_link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs font-semibold text-primary-container hover:underline"
+              >
+                <span className="material-symbols-outlined text-[16px]">map</span>
+                Open in Maps
+              </a>
             )}
             {settings.phone && (
               <p className="flex items-center gap-2.5">
