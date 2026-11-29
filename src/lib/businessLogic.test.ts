@@ -36,6 +36,7 @@ test('Pakistani phone validation and normalization', () => {
   assert.equal(isValidPakistanPhone('0300-1234567'), true);
   assert.equal(isValidPakistanPhone('03219876543'), true);
   assert.equal(isValidPakistanPhone('042-1234567'), false);
+  assert.equal(isValidPakistanPhone('+92 300 1234567'), false);
   assert.equal(normalizePakistanPhone('0300-1234567'), '923001234567');
   assert.equal(normalizePakistanPhone('+92 321 9876543'), '923219876543');
 });
@@ -118,6 +119,7 @@ test('order status transitions obey fixed forward sequence and cancellation rule
 test('WhatsApp href encodes normalized phone and template text', () => {
   const url = buildWhatsAppHref('0300-1234567', 'Hello World!');
   assert.equal(url, 'https://wa.me/923001234567?text=Hello%20World!');
+  assert.equal(buildWhatsAppHref('', 'Hello World!'), '');
   const text = interpolateWhatsAppTemplate('Hi {brand_name}, {total}', {
     brand_name: 'ATELIER PK',
     total: 'Rs. 2,000',
