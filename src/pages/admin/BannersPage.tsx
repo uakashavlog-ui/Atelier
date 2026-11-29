@@ -26,7 +26,7 @@ export function BannersPage() {
   const [buttonLink, setButtonLink] = useState('/category/new-arrivals');
   const [isActive, setIsActive] = useState(true);
 
-  const load = () => fetchBanners(true).then(setBanners);
+  const load = () => fetchBanners(true).then(setBanners).catch(() => showToast('Banners could not be loaded. Refresh and try again.', 'error'));
   useEffect(() => {
     load();
   }, []);
