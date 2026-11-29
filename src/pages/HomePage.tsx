@@ -223,7 +223,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid product-grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {loading
             ? [1, 2, 3, 4].map((n) => <ProductCardSkeleton key={n} />)
             : newArrivals.map((product) => <ProductCard key={product.id} product={product} />)}
@@ -250,7 +250,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid product-grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {loading
             ? [1, 2, 3, 4].map((n) => <ProductCardSkeleton key={n} />)
             : bestSellers.map((product) => <ProductCard key={product.id} product={product} />)}
@@ -299,7 +299,7 @@ export function HomePage() {
             <span className="material-symbols-outlined text-[18px]">chevron_right</span>
           </Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid product-grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {womenPick.map((product) => (
             <ProductCard key={`w-${product.id}`} product={product} />
           ))}
@@ -324,7 +324,7 @@ export function HomePage() {
             <span className="material-symbols-outlined text-[18px]">chevron_right</span>
           </Link>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid product-grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
           {menPick.map((product) => (
             <ProductCard key={`m-${product.id}`} product={product} />
           ))}
@@ -342,12 +342,12 @@ export function HomePage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
+        <div className="grid product-grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-5">
           {categories.map((cat) => (
             <Link
               key={cat.id}
               to={`/category/${cat.slug}`}
-              className="group flex flex-col items-center"
+              className="group flex flex-col items-center transition-transform duration-200 hover:-translate-y-1"
             >
               <div className="-mb-2 relative z-10 text-outline-variant group-hover:text-primary-container transition-colors">
                 <svg width="36" height="18" viewBox="0 0 36 18" fill="none">
@@ -364,7 +364,7 @@ export function HomePage() {
                 <SafeImage
                   src={cat.image_url}
                   alt={cat.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-on-surface/75 via-on-surface/15 to-transparent flex items-end p-3.5">
                   <div className="flex items-center justify-between w-full text-white">
