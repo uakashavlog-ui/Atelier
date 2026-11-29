@@ -6,7 +6,6 @@ import {
   saveBannerAdmin,
 } from '../../services/storeBackend';
 import { useStore } from '../../store/StoreContext';
-import { LOCAL_IMAGES } from '../../lib/constants';
 import { Banner } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
@@ -22,7 +21,7 @@ export function BannersPage() {
 
   const [title, setTitle] = useState('');
   const [subtitle, setSubtitle] = useState('');
-  const [imageUrl, setImageUrl] = useState<string>(LOCAL_IMAGES.heroCampaign);
+  const [imageUrl, setImageUrl] = useState<string>('');
   const [buttonText, setButtonText] = useState('Shop Now');
   const [buttonLink, setButtonLink] = useState('/category/new-arrivals');
   const [isActive, setIsActive] = useState(true);
@@ -34,9 +33,9 @@ export function BannersPage() {
 
   const openNew = () => {
     setEditing(null);
-    setTitle('New Winter Collection');
-    setSubtitle('Heavyweight 400 GSM fleece crafted for Pakistan.');
-    setImageUrl(LOCAL_IMAGES.heroCampaign);
+    setTitle('');
+    setSubtitle('');
+    setImageUrl('');
     setButtonText('Shop Now');
     setButtonLink('/category/new-arrivals');
     setIsActive(true);
