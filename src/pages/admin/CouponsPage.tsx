@@ -20,8 +20,8 @@ export function CouponsPage() {
 
   const [code, setCode] = useState('');
   const [type, setType] = useState<CouponType>('percentage');
-  const [value, setValue] = useState('10');
-  const [minOrder, setMinOrder] = useState('1500');
+  const [value, setValue] = useState('');
+  const [minOrder, setMinOrder] = useState('0');
   const [usageLimit, setUsageLimit] = useState('');
   const [isActive, setIsActive] = useState(true);
 
@@ -34,8 +34,8 @@ export function CouponsPage() {
     setEditing(null);
     setCode('');
     setType('percentage');
-    setValue('10');
-    setMinOrder('1500');
+    setValue('');
+    setMinOrder('0');
     setUsageLimit('');
     setIsActive(true);
     setModalOpen(true);
