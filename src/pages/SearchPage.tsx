@@ -148,7 +148,7 @@ export function SearchPage() {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="grid product-grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {[1, 2, 3, 4].map((n) => (
               <ProductCardSkeleton key={n} />
             ))}
@@ -177,7 +177,7 @@ export function SearchPage() {
             }
           />
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="grid product-grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {results.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
