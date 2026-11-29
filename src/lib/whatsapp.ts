@@ -2,7 +2,7 @@ import { CartItem, Order, SiteSettings } from '../types/database';
 import { formatPKR } from './format';
 import { normalizePakistanPhone } from './phone';
 
-export function buildWhatsAppHref(phoneDigitsOrLocal: string, message: string): string {
+export function buildWhatsAppHref(phoneDigitsOrLocal: string | null | undefined, message: string): string {
   const normalized = normalizePakistanPhone(phoneDigitsOrLocal);
   if (!normalized) return '';
   return `https://wa.me/${normalized}?text=${encodeURIComponent(message)}`;
