@@ -59,7 +59,7 @@ export function CheckoutPage() {
       customer_phone: customer?.phone || '',
       customer_email: customer?.email || '',
       address_line: '',
-      city: 'Lahore',
+      city: 'Other',
       postal_code: '',
       notes: '',
     },
@@ -77,8 +77,10 @@ export function CheckoutPage() {
         setValue('city', def.city);
         setValue('postal_code', def.postal_code || '');
       }
+    }).catch(() => {
+      showToast('Saved addresses could not be loaded. You can still enter your delivery details.', 'info');
     });
-  }, [customer?.id, setValue]);
+  }, [customer?.id, setValue, showToast]);
 
   const applySavedAddress = (addr: Address) => {
     setValue('customer_name', addr.full_name);
@@ -122,7 +124,19 @@ export function CheckoutPage() {
       showToast(`Order #${order.order_number} placed!`, 'success');
       navigate(`/order-confirmation/${order.order_number}`, { state: { order } });
     } catch (err: unknown) {
-      showToast(err instanceof Error ? err.message : 'Unable to place order.', 'error');
+      const message = err instanceof Error ? err.message : '';
+      const normalized = message.toLowerCase();
+      if (/stock|insufficient/.test(normalized)) {
+        showToast('An item in your bag no longer has enough stock. Update your quantities and try again.', 'error');
+      } else if (/coupon|minimum order|expired|usage limit/.test(normalized)) {
+        showToast('Your coupon is no longer valid for this order. Remove it or try another code.', 'error');
+      } else if (/network|fetch|timeout|connection/.test(normalized) || !navigator.onLine) {
+        showToast('Connection problem. Check your internet and try placing the order again.', 'error');
+      } else if (/phone/.test(normalized)) {
+        showToast('Please enter a valid Pakistani mobile number in 03XX-XXXXXXX format.', 'error');
+      } else {
+        showToast('We could not place your order. Please review your details and try again.', 'error');
+      }
     } finally {
       setSubmitting(false);
     }
