@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { StoreProvider } from './store/StoreContext';
 import { ToastContainer } from './components/common/ToastContainer';
 import { RequireAdmin, RequireAuth } from './guards/RouteGuards';
+import { isSupabaseConfigured } from './lib/supabase';
 
 import { HomePage } from './pages/HomePage';
 import { CategoryPage } from './pages/CategoryPage';
@@ -70,7 +71,22 @@ function RouteLoadingFallback() {
   );
 }
 
+function SiteConfigurationMissing() {
+  return (
+    <main className="min-h-screen bg-background flex items-center justify-center p-6">
+      <section role="alert" className="w-full max-w-md rounded-2xl border border-border-subtle bg-white p-8 text-center shadow-lg">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-error-container text-on-error-container">
+          <span className="material-symbols-outlined text-2xl">settings_alert</span>
+        </div>
+        <h1 className="font-headline-lg text-2xl font-bold text-on-surface">Site configuration missing</h1>
+        <p className="mt-3 text-sm leading-6 text-muted-text">This site is not connected to its backend yet. Please try again later.</p>
+      </section>
+    </main>
+  );
+}
+
 export default function App() {
+  if (!isSupabaseConfigured) return <SiteConfigurationMissing />;
   return (
     <BrowserRouter>
       <StoreProvider>

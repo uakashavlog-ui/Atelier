@@ -479,13 +479,36 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const loginAdmin = useCallback(async (password: string) => {
-    if (!supabase) throw new Error('Supabase is not configured.');
+    if (!isSupabaseConfigured || !supabase) throw new Error('Could not reach the server. Please try again.');
     const email = import.meta.env.VITE_ADMIN_EMAIL?.trim();
-    if (!email) throw new Error('VITE_ADMIN_EMAIL is not configured.');
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error || !data.user) throw new Error('Incorrect password');
+    if (!email) {
+      console.error('Admin sign-in configuration error: VITE_ADMIN_EMAIL is missing.');
+      throw new Error('Could not reach the server. Please try again.');
+    }
+    let data;
+    let error;
+    try {
+      const result = await supabase.auth.signInWithPassword({ email, password });
+      data = result.data;
+      error = result.error;
+    } catch (requestError) {
+      console.error('Admin sign-in network error:', requestError);
+      throw new Error('Could not reach the server. Please try again.');
+    }
+    if (error) {
+      console.error('Admin sign-in failed:', { message: error.message, status: error.status, code: error.code });
+      if (error.status === 400 && error.code === 'invalid_credentials') throw new Error('Incorrect password');
+      throw new Error('Could not reach the server. Please try again.');
+    }
+    if (!data.user) throw new Error('Could not reach the server. Please try again.');
     const { data: isAdmin, error: roleError } = await supabase.rpc('is_admin');
-    if (roleError || !isAdmin) {
+    if (roleError) {
+      console.error('Admin role verification failed:', { message: roleError.message, code: roleError.code });
+      await supabase.auth.signOut();
+      setIsAdminAuthenticated(false);
+      throw new Error('Could not reach the server. Please try again.');
+    }
+    if (!isAdmin) {
       await supabase.auth.signOut();
       setIsAdminAuthenticated(false);
       throw new Error('Incorrect password');
@@ -493,7 +516,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setIsAdminAuthenticated(true);
     setCustomer(null);
   }, []);
-
   const logoutAdmin = useCallback(() => {
     if (supabase) void supabase.auth.signOut();
     setIsAdminAuthenticated(false);
