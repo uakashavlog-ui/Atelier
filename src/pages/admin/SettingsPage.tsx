@@ -81,7 +81,7 @@ export function SettingsPage() {
     }
   };
 
-  const previewBrand = form.brand_name?.trim() || '[BRAND_NAME]';
+  const previewBrand = form.brand_name?.trim() || 'Atelier PK';
 
   return (
     <AdminLayout
@@ -196,7 +196,7 @@ export function SettingsPage() {
                   type="text"
                   value={form.whatsapp_number}
                   onChange={(e) => updateField('whatsapp_number', e.target.value)}
-                  placeholder="923001234567"
+                  placeholder="923XXXXXXXXX"
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
               </div>
