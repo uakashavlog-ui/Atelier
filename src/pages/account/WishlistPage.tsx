@@ -8,15 +8,21 @@ import { ProductCard } from '../../components/storefront/ProductCard';
 import { EmptyState, ProductCardSkeleton } from '../../components/common/CommonUi';
 
 export function WishlistPage() {
-  const { wishlistIds } = useStore();
+  const { wishlistIds, showToast } = useStore();
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
+    setLoadError(false);
     fetchProducts()
       .then((all) => setProducts(all.filter((p) => wishlistIds.includes(p.id))))
+      .catch(() => {
+        setLoadError(true);
+        showToast('Wishlist products could not be loaded. Refresh and try again.', 'error');
+      })
       .finally(() => setLoading(false));
-  }, [wishlistIds]);
+  }, [wishlistIds, showToast]);
 
   return (
     <AccountLayout
@@ -32,11 +38,11 @@ export function WishlistPage() {
       ) : products.length === 0 ? (
         <EmptyState
           icon="favorite"
-          title="Your wishlist is empty"
-          description="Tap the heart icon on any product to save your favorite fits for later."
+          title={loadError ? "Wishlist temporarily unavailable" : "Your wishlist is empty"}
+          description={loadError ? "We could not load your saved products. Refresh and try again." : "Tap the heart icon on any product to save your favorite fits for later."}
           action={
             <Link
-              to="/category/all"
+              to="/category/new-arrivals"
               className="px-5 py-2.5 rounded-lg bg-primary-container text-white text-sm font-semibold"
             >
               Explore Styles
