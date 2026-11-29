@@ -3,8 +3,10 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useStore } from '../store/StoreContext';
 
 export function RequireAuth({ children }: { children: React.ReactNode }) {
-  const { customer } = useStore();
+  const { customer, adminStatusLoading } = useStore();
   const location = useLocation();
+
+  if (adminStatusLoading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
 
   if (!customer) {
     return (
