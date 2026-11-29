@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { useStore } from '../..//store/StoreContext';
-import { uploadTextFileToDrive } from '../../lib/googleAuth';
+import { useStore } from '../../store/StoreContext';
 import { SiteSettings } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
-import { ConfirmDialog } from '../../components/common/ConfirmDialog';
 
 type SettingsTab = 'brand' | 'contact' | 'announcement' | 'shipping' | 'whatsapp';
 
@@ -20,9 +18,6 @@ export function SettingsPage() {
   const [activeTab, setActiveTab] = useState<SettingsTab>('brand');
   const [form, setForm] = useState<SiteSettings>(settings);
   const [saving, setSaving] = useState(false);
-
-  const [driveBackupConfirm, setDriveBackupConfirm] = useState(false);
-  const [backingUpDrive, setBackingUpDrive] = useState(false);
 
   useEffect(() => {
     setForm(settings);
@@ -64,39 +59,13 @@ export function SettingsPage() {
     }
   };
 
-  const handleBackupToDrive = async () => {
-    setBackingUpDrive(true);
-    try {
-      const uploaded = await uploadTextFileToDrive({
-        filename: `${(form.brand_name || 'store').replace(/\s+/g, '_')}_Settings_Backup.json`,
-        mimeType: 'application/json',
-        content: JSON.stringify(form, null, 2),
-      });
-      setDriveBackupConfirm(false);
-      showToast(`Settings backed up to Google Drive as "${uploaded.name}".`, 'success');
-    } catch (err: unknown) {
-      showToast(err instanceof Error ? err.message : 'Google Drive backup failed.', 'error');
-    } finally {
-      setBackingUpDrive(false);
-    }
-  };
-
   const previewBrand = form.brand_name?.trim() || 'Atelier PK';
 
   return (
     <AdminLayout
       title="Storefront Settings"
       subtitle="Zero-code live brand name, logo, announcement ticker, shipping rules, and WhatsApp config"
-      actions={
-        <button
-          type="button"
-          onClick={() => setDriveBackupConfirm(true)}
-          className="px-3.5 py-2 rounded-lg border border-border-subtle bg-white text-xs font-semibold text-on-surface inline-flex items-center gap-1.5"
-        >
-          <span className="material-symbols-outlined text-[16px]">cloud_upload</span>
-          <span>Backup to Drive</span>
-        </button>
-      }
+
     >
       <div className="space-y-6">
         {/* Live Header & Announcement Preview */}
@@ -338,15 +307,6 @@ export function SettingsPage() {
         </form>
       </div>
 
-      <ConfirmDialog
-        open={driveBackupConfirm}
-        onClose={() => setDriveBackupConfirm(false)}
-        onConfirm={handleBackupToDrive}
-        loading={backingUpDrive}
-        title="Backup Store Settings to Google Drive"
-        description="Save a JSON snapshot of your brand, shipping, announcement, and WhatsApp configuration to your connected Google Drive?"
-        confirmLabel="Upload Backup"
-      />
     </AdminLayout>
   );
 }
