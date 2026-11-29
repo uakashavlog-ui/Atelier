@@ -50,12 +50,12 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-body-sm text-body-text">
               <li>
-                <Link to="/category/men" className="hover:text-primary-container transition-colors">
+                <Link to="/category/mens" className="hover:text-primary-container transition-colors">
                   Men
                 </Link>
               </li>
               <li>
-                <Link to="/category/women" className="hover:text-primary-container transition-colors">
+                <Link to="/category/womens" className="hover:text-primary-container transition-colors">
                   Women
                 </Link>
               </li>
