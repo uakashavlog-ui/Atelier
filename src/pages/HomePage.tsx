@@ -243,14 +243,13 @@ export function HomePage() {
         <div className="rounded-2xl bg-gradient-to-r from-primary to-primary-container text-white p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-md">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
-              Nationwide COD & Express Dispatch
+              Cash on Delivery Nationwide
             </span>
             <h2 className="font-headline-lg lg:font-headline-xl text-2xl lg:text-3xl font-bold">
               Free Shipping on Orders Above {formatPKR(settings.free_shipping_min)}
             </h2>
             <p className="text-sm sm:text-base text-white/85">
-              Use code <span className="font-bold underline">WELCOME10</span> for 10% off your first bag, or{' '}
-              <span className="font-bold underline">FIRST500</span> for Rs. 500 off orders over Rs. 3,000. Pay cash when your rider arrives.
+              Shipping below this threshold is {formatPKR(settings.shipping_fee)}. Enter an active coupon code at checkout for any available offer. Pay cash when your parcel arrives.
             </p>
           </div>
           <Link
