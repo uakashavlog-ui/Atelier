@@ -30,7 +30,7 @@ export function WishlistPage() {
       subtitle={`${products.length} saved style(s) ready to add to your bag`}
     >
       {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid product-grid grid-cols-2 md:grid-cols-3 gap-4">
           {[1, 2, 3].map((n) => (
             <ProductCardSkeleton key={n} />
           ))}
@@ -50,7 +50,7 @@ export function WishlistPage() {
           }
         />
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+        <div className="grid product-grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
           {products.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
