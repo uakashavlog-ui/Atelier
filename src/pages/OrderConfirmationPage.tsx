@@ -11,11 +11,12 @@ import { EmptyState, SafeImage, WhatsAppIcon } from '../components/common/Common
 export function OrderConfirmationPage() {
   const { orderNumber = '' } = useParams();
   const location = useLocation();
-  const { settings } = useStore();
+  const { settings, showToast } = useStore();
 
   const stateOrder = (location.state as { order?: Order } | null)?.order;
   const [order, setOrder] = useState<Order | null>(stateOrder || null);
   const [loading, setLoading] = useState(!stateOrder);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     if (stateOrder) return;
@@ -31,8 +32,12 @@ export function OrderConfirmationPage() {
     }
     fetchOrderByNumberForUser(orderNumber)
       .then((found) => setOrder(found))
+      .catch(() => {
+        setLoadError(true);
+        showToast('Order confirmation details could not be loaded. Refresh and try again.', 'error');
+      })
       .finally(() => setLoading(false));
-  }, [orderNumber, stateOrder]);
+  }, [orderNumber, stateOrder, showToast]);
 
   if (loading) {
     return (
@@ -50,8 +55,8 @@ export function OrderConfirmationPage() {
         <div className="max-w-2xl mx-auto px-4 py-16">
           <EmptyState
             icon="receipt_long"
-            title="Order details not found"
-            description="Use our order tracker with your Order Number and mobile number to inspect status."
+            title={loadError ? "Order details temporarily unavailable" : "Order details not found"}
+            description={loadError ? "We could not load this order. Refresh and try again." : "Use our order tracker with your Order Number and mobile number to inspect status."}
             action={
               <Link
                 to="/track-order"
