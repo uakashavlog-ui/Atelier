@@ -9,70 +9,55 @@ import {
   OrderStatus,
   PlaceOrderPayload,
   Product,
-  Profile,
   Review,
   SiteSettings,
 } from '../types/database';
-import {
-  calculateCartTotals,
-  canTransitionOrderStatus,
-  evaluateCoupon,
-  getEffectiveUnitPrice,
-} from '../lib/cartMath';
-import { normalizePakistanPhone } from '../lib/phone';
+import { canTransitionOrderStatus } from '../lib/cartMath';
 import { slugify } from '../lib/format';
-import {
-} from './seedData';
-
-const STORAGE_KEY = 'pk_fashion_store_db_v1';
-
-interface LocalDbState {
-  settings: SiteSettings;
-  categories: Category[];
-  banners: Banner[];
-  products: Product[];
-  reviews: Review[];
-  coupons: Coupon[];
-  orders: Order[];
-  profiles: Profile[];
-  addresses: Address[];
-  wishlist: Array<{ id: string; user_id: string; product_id: string; created_at: string }>;
-  newsletter: string[];
-  orderSeq: number;
-}
-
-function getDefaultDb(): LocalDbState {
-  return {
-    settings: { ...SEED_SETTINGS },
-    categories: structuredClone(SEED_CATEGORIES),
-    banners: structuredClone(SEED_BANNERS),
-    products: structuredClone(SEED_PRODUCTS),
-    reviews: structuredClone(SEED_REVIEWS),
-    coupons: structuredClone(SEED_COUPONS),
-    orders: structuredClone(SEED_ORDERS),
-    profiles: structuredClone(SEED_PROFILES),
-    addresses: structuredClone(SEED_ADDRESSES),
-    wishlist: [{ id: 'w-1', user_id: 'cust-1', product_id: 'prod-4', created_at: new Date().toISOString() }],
-    newsletter: [],
-    orderSeq: 848,
-  };
-}
-
-function readDb(): LocalDbState {
-  throw new Error('Supabase is not configured. Connect the Atelier Supabase project to load store data.');
-}
-
-function writeDb(_state: LocalDbState): void {
-  throw new Error('Local mock storage is disabled. All store data must be saved to Supabase.');
-}
 
 function hydrateProducts(products: Product[], categories: Category[]): Product[] {
-  const catMap = new Map(categories.map((c) => [c.id, c]));
-  return products.map((p) => ({
-    ...p,
-    category: catMap.get(p.category_id),
-    images: [...(p.images || [])].sort((a, b) => a.sort_order - b.sort_order),
+  const categoryMap = new Map(categories.map((category) => [category.id, category]));
+  return products.map((product) => ({
+    ...product,
+    category: product.category ?? categoryMap.get(product.category_id),
+    images: [...(product.images || [])].sort((left, right) => left.sort_order - right.sort_order),
   }));
+}
+
+function applyLocalProductFilters(
+  products: Product[],
+  params: ProductQueryParams,
+  categories: Category[],
+): Product[] {
+  let result = hydrateProducts(products, categories);
+  if (params.categorySlug) {
+    const category = categories.find((item) => item.slug === params.categorySlug);
+    result = category ? result.filter((item) => item.category_id === category.id) : [];
+  }
+  if (params.search?.trim()) {
+    const term = params.search.trim().toLowerCase();
+    result = result.filter((item) =>
+      item.name.toLowerCase().includes(term) ||
+      (item.description || '').toLowerCase().includes(term) ||
+      (item.sku || '').toLowerCase().includes(term),
+    );
+  }
+  if (params.sizes?.length) result = result.filter((item) => params.sizes!.some((size) => item.sizes.includes(size)));
+  if (params.colors?.length) result = result.filter((item) => params.colors!.some((color) =>
+    item.colors.some((entry) => entry.name.toLowerCase() === color.toLowerCase()),
+  ));
+  if (params.minPrice !== undefined) result = result.filter((item) => Number(item.price) >= params.minPrice!);
+  if (params.maxPrice !== undefined) result = result.filter((item) => Number(item.price) <= params.maxPrice!);
+  if (params.minRating !== undefined) result = result.filter((item) => Number(item.rating_avg || 0) >= params.minRating!);
+  switch (params.sort) {
+    case 'price_asc': result.sort((a, b) => a.price - b.price); break;
+    case 'price_desc': result.sort((a, b) => b.price - a.price); break;
+    case 'popularity': result.sort((a, b) => Number(b.is_best_seller) - Number(a.is_best_seller) || b.rating_count - a.rating_count); break;
+    case 'rating': result.sort((a, b) => b.rating_avg - a.rating_avg); break;
+    case 'newest':
+    default: result.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  }
+  return result;
 }
 
 export async function fetchSiteSettings(): Promise<SiteSettings> {
@@ -289,7 +274,7 @@ export async function uploadImageToBucket(
     throw new Error('Image must be 5 MB or smaller.');
   }
 
-  if (isSupabaseConfigured && supabase) {
+  if (supabase) {
     const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
     const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
     const objectPath = bucket === 'avatars' && ownerUid ? `${ownerUid}/${fileName}` : fileName;
