@@ -38,6 +38,8 @@ export function ProductDetailPage() {
   const [selectedSize, setSelectedSize] = useState<string>('');
   const [selectedColor, setSelectedColor] = useState<string>('');
   const [quantity, setQuantity] = useState(1);
+  const [addPulseKey, setAddPulseKey] = useState(0);
+  const [justAdded, setJustAdded] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<'desc' | 'fabric' | 'cod'>('desc');
 
   // Review form
@@ -156,6 +158,9 @@ export function ProductDetailPage() {
       quantity,
       stockQuantity: product.stock_quantity,
     });
+    setAddPulseKey((key) => key + 1);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 900);
     return true;
   };
 
@@ -461,13 +466,22 @@ export function ProductDetailPage() {
                 type="button"
                 onClick={handleAddToCart}
                 disabled={isOutOfStock}
-                className="w-full h-12 rounded-lg bg-primary-container hover:bg-primary-hover disabled:bg-muted-text/40 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+                className={`w-full h-12 rounded-lg disabled:bg-muted-text/40 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors ${
+                  justAdded ? 'bg-status-success hover:bg-status-success' : 'bg-primary-container hover:bg-primary-hover'
+                }`}
               >
-                <span className="material-symbols-outlined text-[20px]">shopping_bag</span>
+                <span
+                  key={addPulseKey}
+                  className={`material-symbols-outlined text-[20px] ${justAdded ? 'animate-add-success' : 'animate-add-cart-pulse'}`}
+                >
+                  {justAdded ? 'check' : 'shopping_bag'}
+                </span>
                 <span>
                   {isOutOfStock
                     ? 'Out of Stock'
-                    : `Add to Cart — ${formatPKR(effectivePrice * quantity)}`}
+                    : justAdded
+                      ? 'Added to Cart'
+                      : `Add to Cart — ${formatPKR(effectivePrice * quantity)}`}
                 </span>
               </button>
 
