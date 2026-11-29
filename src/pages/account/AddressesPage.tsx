@@ -13,6 +13,7 @@ export function AddressesPage() {
   const { customer, showToast } = useStore();
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Address | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Address | null>(null);
@@ -20,7 +21,7 @@ export function AddressesPage() {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [addressLine, setAddressLine] = useState('');
-  const [city, setCity] = useState('Lahore');
+  const [city, setCity] = useState('');
   const [postalCode, setPostalCode] = useState('');
   const [isDefault, setIsDefault] = useState(false);
 
@@ -28,15 +29,19 @@ export function AddressesPage() {
     if (!customer?.id) return;
     fetchAddresses(customer.id)
       .then(setAddresses)
+      .catch(() => {
+        setLoadError(true);
+        showToast('Saved addresses could not be loaded. Refresh and try again.', 'error');
+      })
       .finally(() => setLoading(false));
-  }, [customer?.id]);
+  }, [customer?.id, showToast]);
 
   const openNew = () => {
     setEditing(null);
     setFullName(customer?.full_name || '');
     setPhone(customer?.phone || '');
     setAddressLine('');
-    setCity('Lahore');
+    setCity('');
     setPostalCode('');
     setIsDefault(addresses.length === 0);
     setModalOpen(true);
