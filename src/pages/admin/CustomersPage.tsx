@@ -7,21 +7,25 @@ import {
 import { formatPKR, formatShortDate } from '../../lib/format';
 import { AdminCustomerSummary, Order } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
+import { useStore } from '../../store/StoreContext';
 import { Modal } from '../../components/common/Modal';
 import { StatusPill } from '../../components/common/StatusPill';
 
 export function CustomersPage() {
+  const { showToast } = useStore();
   const [customers, setCustomers] = useState<AdminCustomerSummary[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<AdminCustomerSummary | null>(null);
 
   useEffect(() => {
-    Promise.all([fetchCustomersAdmin(), fetchAllOrdersAdmin()]).then(([c, o]) => {
-      setCustomers(c);
-      setOrders(o);
-    });
-  }, []);
+    Promise.all([fetchCustomersAdmin(), fetchAllOrdersAdmin()])
+      .then(([c, o]) => {
+        setCustomers(c);
+        setOrders(o);
+      })
+      .catch(() => showToast('Customer data could not be loaded. Refresh and try again.', 'error'));
+  }, [showToast]);
 
   const filtered = useMemo(() => {
     if (!search.trim()) return customers;
