@@ -16,6 +16,7 @@ export function AdminOrderDetailPage() {
   const { settings, showToast } = useStore();
   const [order, setOrder] = useState<Order | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [nextStatus, setNextStatus] = useState<OrderStatus>('confirmed');
   const [note, setNote] = useState('');
   const [saving, setSaving] = useState(false);
@@ -25,6 +26,10 @@ export function AdminOrderDetailPage() {
       .then((o) => {
         setOrder(o);
         if (o) setNextStatus(o.status);
+      })
+      .catch(() => {
+        setLoadError(true);
+        showToast('Order details could not be loaded. Refresh and try again.', 'error');
       })
       .finally(() => setLoading(false));
   }, [id]);
