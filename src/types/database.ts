@@ -90,9 +90,9 @@ export interface Address {
   id: string;
   user_id: string;
   full_name: string;
-  phone: string;
+  phone: string | null;
   address_line: string;
-  city: string;
+  city: string | null;
   postal_code: string | null;
   is_default: boolean;
   created_at: string;
@@ -174,21 +174,21 @@ export interface SiteSettings {
   brand_name: string;
   logo_url: string | null;
   favicon_url: string | null;
-  whatsapp_number: string;
+  whatsapp_number: string | null;
   phone: string;
-  email: string;
-  address: string;
+  email: string | null;
+  address: string | null;
   city: string;
-  google_maps_link: string;
-  instagram_url: string;
-  facebook_url: string;
-  tiktok_url: string;
+  google_maps_link: string | null;
+  instagram_url: string | null;
+  facebook_url: string | null;
+  tiktok_url: string | null;
   announcement_text: string;
   announcement_enabled: boolean;
   free_shipping_min: number;
   shipping_fee: number;
   whatsapp_order_template: string;
-  admin_whatsapp_number: string;
+  admin_whatsapp_number: string | null;
   updated_at: string;
 }
 
