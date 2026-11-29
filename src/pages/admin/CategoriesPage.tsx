@@ -6,7 +6,6 @@ import {
 } from '../../services/storeBackend';
 import { useStore } from '../../store/StoreContext';
 import { slugify } from '../../lib/format';
-import { LOCAL_IMAGES } from '../../lib/constants';
 import { Category } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog';
@@ -22,7 +21,7 @@ export function CategoriesPage() {
 
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
-  const [imageUrl, setImageUrl] = useState<string>(LOCAL_IMAGES.hoodieCobalt);
+  const [imageUrl, setImageUrl] = useState<string>('');
   const [sortOrder, setSortOrder] = useState('1');
   const [isActive, setIsActive] = useState(true);
 
@@ -35,7 +34,7 @@ export function CategoriesPage() {
     setEditing(null);
     setName('');
     setSlug('');
-    setImageUrl(LOCAL_IMAGES.hoodieCobalt);
+    setImageUrl('');
     setSortOrder(String(categories.length + 1));
     setIsActive(true);
     setModalOpen(true);
@@ -45,7 +44,7 @@ export function CategoriesPage() {
     setEditing(cat);
     setName(cat.name);
     setSlug(cat.slug);
-    setImageUrl(cat.image_url || LOCAL_IMAGES.hoodieCobalt);
+    setImageUrl(cat.image_url || '');
     setSortOrder(String(cat.sort_order));
     setIsActive(cat.is_active);
     setModalOpen(true);
