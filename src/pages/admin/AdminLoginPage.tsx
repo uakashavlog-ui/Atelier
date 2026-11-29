@@ -5,54 +5,24 @@ import { useStore } from '../../store/StoreContext';
 export function AdminLoginPage() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const {
-    brandDisplayName,
-    isAdminAuthenticated,
-    adminNeedsSetup,
-    adminStatusLoading,
-    setupAdminPassword,
-    loginAdmin,
-    showToast,
-  } = useStore();
-
+  const { brandDisplayName, isAdminAuthenticated, adminStatusLoading, loginAdmin, showToast } = useStore();
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
-
   const nextPath = searchParams.get('next') || '/admin';
 
   useEffect(() => {
-    if (isAdminAuthenticated) {
-      navigate(nextPath, { replace: true });
-    }
+    if (isAdminAuthenticated) navigate(nextPath, { replace: true });
   }, [isAdminAuthenticated, navigate, nextPath]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
     setError(null);
-
-    if (adminNeedsSetup) {
-      if (password.length < 6) {
-        setError('Choose an admin password of at least 6 characters.');
-        return;
-      }
-      if (password !== confirmPassword) {
-        setError('Passwords do not match.');
-        return;
-      }
-    }
-
     setSubmitting(true);
     try {
-      if (adminNeedsSetup) {
-        await setupAdminPassword(password);
-        showToast('Admin password configured & signed in.', 'success');
-      } else {
-        await loginAdmin(password);
-        showToast('Welcome to Store Admin.', 'success');
-      }
+      await loginAdmin(password);
+      showToast('Welcome to Store Admin.', 'success');
       navigate(nextPath, { replace: true });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Incorrect password');
@@ -71,13 +41,9 @@ export function AdminLoginPage() {
           <p className="text-[11px] font-bold uppercase tracking-widest text-primary-container">
             {brandDisplayName} Operations
           </p>
-          <h1 className="font-headline-lg text-2xl font-bold text-on-surface">
-            {adminNeedsSetup ? 'Set Admin Password' : 'Admin Sign In'}
-          </h1>
+          <h1 className="font-headline-lg text-2xl font-bold text-on-surface">Admin Sign In</h1>
           <p className="text-xs text-muted-text">
-            {adminNeedsSetup
-              ? 'First-time setup: claim your workspace admin password to protect store operations.'
-              : 'Enter your store administrator password to access orders, products, and settings.'}
+            Enter your store administrator password to access orders, products, and settings.
           </p>
         </div>
 
@@ -86,11 +52,8 @@ export function AdminLoginPage() {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label
-                htmlFor="admin-password"
-                className="block text-xs font-semibold text-on-surface mb-1.5"
-              >
-                {adminNeedsSetup ? 'New Admin Password' : 'Admin Password'}
+              <label htmlFor="admin-password" className="block text-xs font-semibold text-on-surface mb-1.5">
+                Admin Password
               </label>
               <div className="relative">
                 <input
@@ -99,13 +62,13 @@ export function AdminLoginPage() {
                   required
                   autoFocus
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter password"
                   className="w-full px-3.5 py-2.5 pr-10 rounded-lg border border-border-subtle bg-surface-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPass((v) => !v)}
+                  onClick={() => setShowPass((visible) => !visible)}
                   aria-label="Toggle password visibility"
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-text"
                 >
@@ -116,31 +79,8 @@ export function AdminLoginPage() {
               </div>
             </div>
 
-            {adminNeedsSetup && (
-              <div>
-                <label
-                  htmlFor="admin-password-confirm"
-                  className="block text-xs font-semibold text-on-surface mb-1.5"
-                >
-                  Confirm Admin Password
-                </label>
-                <input
-                  id="admin-password-confirm"
-                  type={showPass ? 'text' : 'password'}
-                  required
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Re-enter password"
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
-                />
-              </div>
-            )}
-
             {error && (
-              <div
-                role="alert"
-                className="p-3 rounded-lg bg-error-container text-on-error-container text-xs font-medium"
-              >
+              <div role="alert" className="p-3 rounded-lg bg-error-container text-on-error-container text-xs font-medium">
                 {error}
               </div>
             )}
@@ -150,11 +90,7 @@ export function AdminLoginPage() {
               disabled={submitting}
               className="w-full h-11 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-sm font-semibold transition-colors disabled:opacity-60"
             >
-              {submitting
-                ? 'Verifying...'
-                : adminNeedsSetup
-                  ? 'Save Password & Enter Admin'
-                  : 'Access Admin Panel'}
+              {submitting ? 'Verifying...' : 'Access Admin Panel'}
             </button>
           </form>
         )}

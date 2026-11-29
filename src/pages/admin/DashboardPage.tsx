@@ -14,7 +14,6 @@ import { ALL_ORDER_STATUSES, ORDER_STATUS_META } from '../../lib/constants';
 import { formatPKR, formatShortDate } from '../../lib/format';
 import { Order, OrderStatus, Product } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
-import { AiInsightsPanel } from '../../components/admin/AiInsightsPanel';
 import { StatusPill } from '../../components/common/StatusPill';
 
 interface DashboardData {
@@ -186,26 +185,6 @@ export function DashboardPage() {
               </div>
             </div>
           </div>
-
-          {/* AI Operations Insights */}
-          <AiInsightsPanel
-            snapshot={{
-              totalRevenuePKR: data.totalRevenue,
-              totalOrders: data.totalOrders,
-              statusCounts: data.statusCounts,
-              lowStockProducts: data.lowStockProducts.map((p) => ({
-                name: p.name,
-                sku: p.sku,
-                stock: p.stock_quantity,
-              })),
-              recentOrders: data.recentOrders.map((o) => ({
-                orderNumber: o.order_number,
-                city: o.city,
-                totalPKR: o.total,
-                status: o.status,
-              })),
-            }}
-          />
 
           {/* Recent Orders & Low Stock */}
           <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-6">

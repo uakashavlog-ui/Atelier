@@ -10,10 +10,7 @@ import { calculateCartTotals, CartTotals } from '../lib/cartMath';
 import {
   fetchSiteSettings,
   fetchWishlistIds,
-  loginCustomerDemo,
-  registerCustomerDemo,
   toggleWishlistDb,
-  updateCustomerProfileDemo,
   updateSiteSettings,
   validateCouponRpc,
 } from '../services/storeBackend';
@@ -37,7 +34,6 @@ interface AppliedCouponState {
 
 const CART_KEY = 'pk_fashion_cart_v1';
 const COUPON_KEY = 'pk_fashion_coupon_v1';
-const CUSTOMER_KEY = 'pk_fashion_customer_v1';
 
 interface StoreContextValue {
   // Settings
@@ -82,23 +78,16 @@ interface StoreContextValue {
   updateCustomerProfile: (patch: Partial<Profile>) => Promise<Profile>;
   toggleWishlist: (productId: string) => Promise<{ added: boolean; requiresAuth: boolean }>;
 
-  // Admin Auth (strictly in-memory Bearer token)
-  adminToken: string | null;
+  // Admin Auth (Supabase session + database role check)
   isAdminAuthenticated: boolean;
-  adminNeedsSetup: boolean;
   adminStatusLoading: boolean;
   refreshAdminAuthStatus: () => Promise<{ needsSetup: boolean }>;
-  setupAdminPassword: (password: string) => Promise<void>;
   loginAdmin: (password: string) => Promise<void>;
   logoutAdmin: () => void;
 
   // Global Modals / Drawers
   sizeGuideOpen: boolean;
   setSizeGuideOpen: (open: boolean) => void;
-  aiStylistOpen: boolean;
-  aiStylistContextProduct: string | null;
-  openAiStylist: (productName?: string) => void;
-  closeAiStylist: () => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -127,21 +116,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
   const [cartBounceKey, setCartBounceKey] = useState(0);
 
-  const [customer, setCustomer] = useState<Profile | null>(() =>
-    readStoredJson<Profile | null>(CUSTOMER_KEY, null),
-  );
+  const [customer, setCustomer] = useState<Profile | null>(null);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [wishlistBounceKey, setWishlistBounceKey] = useState(0);
   const [pendingWishlistProductId, setPendingWishlistProductId] = useState<string | null>(null);
 
-  // Admin Bearer token lives ONLY in JS memory
-  const [adminToken, setAdminToken] = useState<string | null>(null);
-  const [adminNeedsSetup, setAdminNeedsSetup] = useState(false);
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
   const [adminStatusLoading, setAdminStatusLoading] = useState(true);
 
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
-  const [aiStylistOpen, setAiStylistOpen] = useState(false);
-  const [aiStylistContextProduct, setAiStylistContextProduct] = useState<string | null>(null);
 
   const brandDisplayName = useMemo(
     () => (settings.brand_name?.trim() ? settings.brand_name.trim() : '[BRAND_NAME]'),
@@ -325,189 +308,164 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     showToast('Coupon removed.', 'info');
   }, [showToast]);
 
-  // Customer Auth & Wishlist
+  // Customer Auth & Wishlist — Supabase is the sole identity source.
   useEffect(() => {
-    if (customer?.id) {
-      fetchWishlistIds(customer.id).then(setWishlistIds);
-      try {
-        localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer));
-      } catch {
-        // ignore
-      }
-    } else {
-      setWishlistIds([]);
-      try {
-        localStorage.removeItem(CUSTOMER_KEY);
-      } catch {
-        // ignore
-      }
+    if (!isSupabaseConfigured || !supabase) {
+      setAdminStatusLoading(false);
+      return;
     }
-  }, [customer]);
-
-  const loginCustomer = useCallback(
-    async (email: string, password?: string) => {
-      if (isSupabaseConfigured && supabase && password) {
-        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-        if (error) throw new Error(error.message);
-        if (data.user) {
-          const { data: prof } = await supabase
-            .from('profiles')
-            .select('*')
-            .eq('id', data.user.id)
-            .single();
-          if (prof) {
-            setCustomer(prof as Profile);
-            return prof as Profile;
-          }
+    const client = supabase;
+    let active = true;
+    const syncSession = async (session: import('@supabase/supabase-js').Session | null) => {
+      if (!session?.user) {
+        if (active) {
+          setCustomer(null);
+          setWishlistIds([]);
+          setIsAdminAuthenticated(false);
         }
+        return;
       }
-      const profile = await loginCustomerDemo(email);
-      setCustomer(profile);
-      if (pendingWishlistProductId) {
-        await toggleWishlistDb(profile.id, pendingWishlistProductId);
-        setPendingWishlistProductId(null);
+      const [{ data: adminResult }, { data: profile }] = await Promise.all([
+        client.rpc('is_admin'),
+        client.from('profiles').select('*').eq('id', session.user.id).maybeSingle(),
+      ]);
+      if (!active) return;
+      const admin = Boolean(adminResult);
+      setIsAdminAuthenticated(admin);
+      setCustomer(!admin && profile ? (profile as Profile) : null);
+      if (!admin && profile) {
+        const ids = await fetchWishlistIds(session.user.id);
+        if (active) setWishlistIds(ids);
+      } else {
+        setWishlistIds([]);
       }
-      return profile;
-    },
-    [pendingWishlistProductId],
-  );
+    };
+    client.auth.getSession().then(({ data }) => syncSession(data.session))
+      .finally(() => { if (active) setAdminStatusLoading(false); });
+    const { data: { subscription } } = client.auth.onAuthStateChange((_event, session) => {
+      queueMicrotask(() => { void syncSession(session); });
+    });
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
 
-  const registerCustomer = useCallback(
-    async (params: { fullName: string; email: string; phone: string; password?: string }) => {
-      if (isSupabaseConfigured && supabase && params.password) {
-        const { data, error } = await supabase.auth.signUp({
-          email: params.email,
-          password: params.password,
-          options: {
-            data: { full_name: params.fullName, phone: params.phone },
-          },
-        });
-        if (error) throw new Error(error.message);
-        if (data.user) {
-          const prof: Profile = {
-            id: data.user.id,
-            full_name: params.fullName,
-            email: params.email,
-            phone: params.phone,
-            avatar_url: null,
-            role: 'customer',
-            created_at: new Date().toISOString(),
-          };
-          setCustomer(prof);
-          return prof;
-        }
-      }
-      const profile = await registerCustomerDemo({
-        fullName: params.fullName,
-        email: params.email,
-        phone: params.phone,
-      });
-      setCustomer(profile);
-      if (pendingWishlistProductId) {
-        await toggleWishlistDb(profile.id, pendingWishlistProductId);
-        setPendingWishlistProductId(null);
-      }
-      return profile;
-    },
-    [pendingWishlistProductId],
-  );
+  const loginCustomer = useCallback(async (email: string, password?: string) => {
+    if (!isSupabaseConfigured || !supabase || !password) {
+      throw new Error('Supabase is not configured. Customer login is unavailable.');
+    }
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw new Error(error.message);
+    if (!data.user) throw new Error('Unable to sign in.');
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles').select('*').eq('id', data.user.id).single();
+    if (profileError || !profile) throw new Error(profileError?.message || 'Customer profile not found.');
+    const customerProfile = profile as Profile;
+    setCustomer(customerProfile);
+    if (pendingWishlistProductId) {
+      await toggleWishlistDb(customerProfile.id, pendingWishlistProductId);
+      setPendingWishlistProductId(null);
+      setWishlistIds(await fetchWishlistIds(customerProfile.id));
+    }
+    return customerProfile;
+  }, [pendingWishlistProductId]);
+
+  const registerCustomer = useCallback(async (params: {
+    fullName: string; email: string; phone: string; password?: string;
+  }) => {
+    if (!isSupabaseConfigured || !supabase || !params.password) {
+      throw new Error('Supabase is not configured. Registration is unavailable.');
+    }
+    const { data, error } = await supabase.auth.signUp({
+      email: params.email,
+      password: params.password,
+      options: { data: { full_name: params.fullName, phone: params.phone } },
+    });
+    if (error) throw new Error(error.message);
+    if (!data.user) throw new Error('Unable to create account.');
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles').select('*').eq('id', data.user.id).maybeSingle();
+    if (profileError) throw new Error(profileError.message);
+    if (!profile) throw new Error('Account created. Please verify your email, then sign in.');
+    const customerProfile = profile as Profile;
+    setCustomer(customerProfile);
+    if (pendingWishlistProductId) {
+      await toggleWishlistDb(customerProfile.id, pendingWishlistProductId);
+      setPendingWishlistProductId(null);
+      setWishlistIds(await fetchWishlistIds(customerProfile.id));
+    }
+    return customerProfile;
+  }, [pendingWishlistProductId]);
 
   const logoutCustomer = useCallback(async () => {
-    if (isSupabaseConfigured && supabase) {
-      await supabase.auth.signOut().catch(() => undefined);
-    }
+    if (supabase) await supabase.auth.signOut();
     setCustomer(null);
     setWishlistIds([]);
+    setIsAdminAuthenticated(false);
     showToast('Signed out successfully.', 'info');
   }, [showToast]);
 
-  const updateCustomerProfile = useCallback(
-    async (patch: Partial<Profile>) => {
-      if (!customer) throw new Error('Please sign in first.');
-      const updated = await updateCustomerProfileDemo(customer.id, patch);
-      setCustomer(updated);
-      return updated;
-    },
-    [customer],
-  );
+  const updateCustomerProfile = useCallback(async (patch: Partial<Profile>) => {
+    if (!customer || !supabase) throw new Error('Please sign in first.');
+    const update = { full_name: patch.full_name, phone: patch.phone, avatar_url: patch.avatar_url };
+    const { data, error } = await supabase.from('profiles')
+      .update(update).eq('id', customer.id).select('*').single();
+    if (error) throw new Error(error.message);
+    setCustomer(data as Profile);
+    return data as Profile;
+  }, [customer]);
 
-  const toggleWishlist = useCallback(
-    async (productId: string) => {
-      if (!customer) {
-        setPendingWishlistProductId(productId);
-        return { added: false, requiresAuth: true };
-      }
-      const nextIds = await toggleWishlistDb(customer.id, productId);
-      const added = nextIds.includes(productId);
-      setWishlistIds(nextIds);
-      setWishlistBounceKey((k) => k + 1);
-      showToast(added ? 'Saved to your wishlist' : 'Removed from wishlist', 'success');
-      return { added, requiresAuth: false };
-    },
-    [customer, showToast],
-  );
+  const toggleWishlist = useCallback(async (productId: string) => {
+    if (!customer) {
+      setPendingWishlistProductId(productId);
+      return { added: false, requiresAuth: true };
+    }
+    const nextIds = await toggleWishlistDb(customer.id, productId);
+    const added = nextIds.includes(productId);
+    setWishlistIds(nextIds);
+    setWishlistBounceKey((k) => k + 1);
+    showToast(added ? 'Saved to your wishlist' : 'Removed from wishlist', 'success');
+    return { added, requiresAuth: false };
+  }, [customer, showToast]);
 
-  // Admin Auth
   const refreshAdminAuthStatus = useCallback(async () => {
     setAdminStatusLoading(true);
     try {
-      const res = await fetch('/api/admin/auth/status');
-      const data = (await res.json()) as { needsSetup?: boolean };
-      const needs = Boolean(data.needsSetup);
-      setAdminNeedsSetup(needs);
-      return { needsSetup: needs };
-    } catch {
+      if (!supabase) return { needsSetup: false };
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session?.user) {
+        setIsAdminAuthenticated(false);
+        return { needsSetup: false };
+      }
+      const { data, error } = await supabase.rpc('is_admin');
+      if (error) throw new Error(error.message);
+      setIsAdminAuthenticated(Boolean(data));
       return { needsSetup: false };
     } finally {
       setAdminStatusLoading(false);
     }
   }, []);
 
-  useEffect(() => {
-    refreshAdminAuthStatus();
-  }, [refreshAdminAuthStatus]);
-
-  const setupAdminPassword = useCallback(async (password: string) => {
-    const res = await fetch('/api/admin/auth/setup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
-    });
-    const data = (await res.json()) as { token?: string; error?: string };
-    if (!res.ok || !data.token) {
-      throw new Error(data.error || 'Failed to configure admin password.');
-    }
-    setAdminToken(data.token);
-    setAdminNeedsSetup(false);
-  }, []);
-
   const loginAdmin = useCallback(async (password: string) => {
-    const res = await fetch('/api/admin/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password }),
-    });
-    const data = (await res.json()) as { token?: string; error?: string; needsSetup?: boolean };
-    if (data.needsSetup) {
-      setAdminNeedsSetup(true);
+    if (!supabase) throw new Error('Supabase is not configured.');
+    const email = import.meta.env.VITE_ADMIN_EMAIL?.trim();
+    if (!email) throw new Error('VITE_ADMIN_EMAIL is not configured.');
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error || !data.user) throw new Error('Incorrect password');
+    const { data: isAdmin, error: roleError } = await supabase.rpc('is_admin');
+    if (roleError || !isAdmin) {
+      await supabase.auth.signOut();
+      setIsAdminAuthenticated(false);
+      throw new Error('Incorrect password');
     }
-    if (!res.ok || !data.token) {
-      throw new Error(data.error || 'Incorrect password');
-    }
-    setAdminToken(data.token);
+    setIsAdminAuthenticated(true);
+    setCustomer(null);
   }, []);
 
   const logoutAdmin = useCallback(() => {
-    setAdminToken(null);
-  }, []);
-
-  const openAiStylist = useCallback((productName?: string) => {
-    setAiStylistContextProduct(productName || null);
-    setAiStylistOpen(true);
-  }, []);
-
-  const closeAiStylist = useCallback(() => {
-    setAiStylistOpen(false);
+    if (supabase) void supabase.auth.signOut();
+    setIsAdminAuthenticated(false);
   }, []);
 
   const cartCount = useMemo(
@@ -549,21 +507,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     updateCustomerProfile,
     toggleWishlist,
 
-    adminToken,
-    isAdminAuthenticated: Boolean(adminToken),
-    adminNeedsSetup,
+    isAdminAuthenticated,
     adminStatusLoading,
     refreshAdminAuthStatus,
-    setupAdminPassword,
     loginAdmin,
     logoutAdmin,
 
     sizeGuideOpen,
     setSizeGuideOpen,
-    aiStylistOpen,
-    aiStylistContextProduct,
-    openAiStylist,
-    closeAiStylist,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

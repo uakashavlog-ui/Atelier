@@ -4,7 +4,6 @@ import { Footer } from './Footer';
 import { MobileBottomNav } from './MobileBottomNav';
 import { FloatingWhatsApp } from './FloatingWhatsApp';
 import { SizeGuideModal } from './SizeGuideModal';
-import { AiStylistDrawer } from './AiStylistDrawer';
 
 export function StorefrontLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -15,7 +14,6 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
       <MobileBottomNav />
       <FloatingWhatsApp />
       <SizeGuideModal />
-      <AiStylistDrawer />
     </div>
   );
 }

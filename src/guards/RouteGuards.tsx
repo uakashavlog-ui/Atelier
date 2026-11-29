@@ -19,8 +19,10 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
 }
 
 export function RequireAdmin({ children }: { children: React.ReactNode }) {
-  const { isAdminAuthenticated } = useStore();
+  const { isAdminAuthenticated, adminStatusLoading } = useStore();
   const location = useLocation();
+
+  if (adminStatusLoading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
 
   if (!isAdminAuthenticated) {
     return (

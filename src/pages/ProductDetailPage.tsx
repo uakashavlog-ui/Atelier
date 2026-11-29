@@ -25,7 +25,6 @@ export function ProductDetailPage() {
     toggleWishlist,
     addToCart,
     setSizeGuideOpen,
-    openAiStylist,
     showToast,
   } = useStore();
 
@@ -387,14 +386,6 @@ export function ProductDetailPage() {
                   Select Size: <span className="text-on-surface">{selectedSize}</span>
                 </p>
                 <div className="flex items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => openAiStylist(product.name)}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary-container hover:underline"
-                  >
-                    <span className="material-symbols-outlined text-[15px]">auto_awesome</span>
-                    <span>AI Fit Advisor</span>
-                  </button>
                   <button
                     type="button"
                     onClick={() => setSizeGuideOpen(true)}
