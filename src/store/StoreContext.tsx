@@ -14,7 +14,6 @@ import {
   updateSiteSettings,
   validateCouponRpc,
 } from '../services/storeBackend';
-import { SEED_SETTINGS } from '../services/seedData';
 import { CartItem, Profile, SiteSettings } from '../types/database';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
@@ -31,6 +30,29 @@ interface AppliedCouponState {
   discount: number;
   message: string;
 }
+
+const DEFAULT_SETTINGS: SiteSettings = {
+  id: 1,
+  brand_name: '[BRAND_NAME]',
+  logo_url: null,
+  favicon_url: null,
+  whatsapp_number: '',
+  phone: '',
+  email: '',
+  address: '',
+  city: '',
+  google_maps_link: '',
+  instagram_url: '',
+  facebook_url: '',
+  tiktok_url: '',
+  announcement_text: 'Free Delivery on Orders Above Rs. 2000 | Cash on Delivery Available | Nationwide Delivery Across Pakistan',
+  announcement_enabled: true,
+  free_shipping_min: 2000,
+  shipping_fee: 200,
+  whatsapp_order_template: 'Hello {brand_name}, I want to order:\\n{items}\\nTotal: {total}\\nName: {name}\\nPhone: {phone}\\nAddress: {address}, {city}',
+  admin_whatsapp_number: '',
+  updated_at: '',
+};
 
 const CART_KEY = 'pk_fashion_cart_v1';
 const COUPON_KEY = 'pk_fashion_coupon_v1';
@@ -103,7 +125,7 @@ function readStoredJson<T>(key: string, fallback: T): T {
 }
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [settings, setSettings] = useState<SiteSettings>(SEED_SETTINGS);
+  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS);
   const [settingsLoading, setSettingsLoading] = useState(true);
 
   const [toasts, setToasts] = useState<ToastItem[]>([]);
