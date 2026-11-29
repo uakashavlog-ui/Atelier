@@ -30,7 +30,7 @@ export function buildProductWhatsAppUrl(
   },
 ): string {
   if (!settings.whatsapp_number?.trim()) return '';
-  const brand = settings.brand_name?.trim() || '[BRAND_NAME]';
+  const brand = settings.brand_name?.trim() || 'Atelier PK';
   const variantBits = [params.size ? `Size: ${params.size}` : '', params.color ? `Color: ${params.color}` : '']
     .filter(Boolean)
     .join(', ');
@@ -63,7 +63,7 @@ export function buildCartWhatsAppUrl(
   totalAmount: number,
 ): string {
   if (!settings.whatsapp_number?.trim() || items.length === 0) return '';
-  const brand = settings.brand_name?.trim() || '[BRAND_NAME]';
+  const brand = settings.brand_name?.trim() || 'Atelier PK';
   const itemLines = items
     .map(
       (item) =>
@@ -79,7 +79,7 @@ export function buildOrderConfirmationWhatsAppUrl(
   order: Order,
 ): string {
   if (!settings.whatsapp_number?.trim()) return '';
-  const brand = settings.brand_name?.trim() || '[BRAND_NAME]';
+  const brand = settings.brand_name?.trim() || 'Atelier PK';
   const itemLines = (order.items || [])
     .map(
       (item) =>
@@ -95,7 +95,7 @@ export function buildAdminStatusWhatsAppUrl(
   order: Order,
 ): string {
   if (!order.customer_phone?.trim()) return '';
-  const brand = settings.brand_name?.trim() || '[BRAND_NAME]';
+  const brand = settings.brand_name?.trim() || 'Atelier PK';
   const statusUpper = order.status.toUpperCase();
   const text = `Assalam-o-Alaikum ${order.customer_name}, update from ${brand} regarding your COD order #${order.order_number}: Status is now ${statusUpper}. Total: ${formatPKR(order.total)}. Thank you for shopping with us!`;
   return buildWhatsAppHref(order.customer_phone, text);
