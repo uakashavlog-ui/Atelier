@@ -32,6 +32,7 @@ export function ProductDetailPage() {
   const [related, setRelated] = useState<Product[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>('');
@@ -47,6 +48,7 @@ export function ProductDetailPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setLoadError(false);
     setActiveImageIdx(0);
     setQuantity(1);
 
@@ -64,6 +66,12 @@ export function ProductDetailPage() {
           if (!active) return;
           setReviews(revList);
           setRelated(allProds.filter((p) => p.id !== prod.id).slice(0, 4));
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setProduct(null);
+          setLoadError(true);
         }
       })
       .finally(() => {
