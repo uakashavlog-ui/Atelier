@@ -6,8 +6,8 @@ import { SafeImage } from '../common/CommonUi';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
-  { label: 'Men', to: '/category/men' },
-  { label: 'Women', to: '/category/women' },
+  { label: 'Men', to: '/category/mens' },
+  { label: 'Women', to: '/category/womens' },
   { label: 'Caps', to: '/category/caps' },
   { label: 'Shoes', to: '/category/shoes' },
   { label: 'Hoodies', to: '/category/hoodies' },
