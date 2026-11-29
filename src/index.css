@@ -203,6 +203,96 @@
   animation: add-cart-pulse 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* Scroll-triggered section and product-grid reveals */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+  will-change: opacity, transform;
+}
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered hero copy and curtain transition between banners */
+@keyframes hero-text-line {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-title-line,
+.hero-copy-reveal,
+.hero-cta-reveal {
+  opacity: 0;
+  animation: hero-text-line 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-copy-reveal { animation-delay: 300ms; }
+.hero-cta-reveal { animation-delay: 450ms; }
+@keyframes hero-curtain-reveal {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+.hero-banner-curtain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-banner-curtain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, rgba(37, 99, 235, 0.28), rgba(255, 255, 255, 0.08));
+  transform-origin: right center;
+  animation: hero-curtain-reveal 720ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  pointer-events: none;
+}
+
+/* Add-to-cart success check flash */
+@keyframes add-success-flash {
+  0% { opacity: 0; transform: scale(0.55); }
+  55% { opacity: 1; transform: scale(1.28); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-add-success {
+  animation: add-success-flash 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Modal fade/scale on desktop and 250ms bottom-sheet entrance on mobile */
+@keyframes modal-overlay-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-sheet-enter {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modal-fade-scale {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-overlay-enter {
+  animation: modal-overlay-enter 200ms ease-out both;
+}
+.modal-panel-enter {
+  animation: modal-sheet-enter 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (min-width: 640px) {
+  .modal-panel-enter { animation: modal-fade-scale 200ms ease-out both; }
+}
+
+/* Button hover shadow and active press */
+button:not(:disabled) {
+  transition-property: transform, box-shadow, color, background-color, border-color, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+button:not(:disabled):hover {
+  box-shadow: 0 4px 14px rgba(19, 27, 46, 0.12);
+}
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
 /* Announcement bar continuous marquee */
 @keyframes marquee-scroll {
   0% {
@@ -277,7 +367,15 @@
 @media (prefers-reduced-motion: reduce) {
   .page-enter,
   .hero-reveal,
+  .scroll-reveal,
+  .hero-title-line,
+  .hero-copy-reveal,
+  .hero-cta-reveal,
+  .hero-banner-curtain::after,
   .animate-add-cart-pulse,
+  .animate-add-success,
+  .modal-overlay-enter,
+  .modal-panel-enter,
   .animate-marquee,
   .group:hover .hanger-card-pivot,
   .hanger-card-pivot.is-swinging,
@@ -285,6 +383,12 @@
   .skeleton-shimmer {
     animation: none !important;
     transition: none !important;
+    transform: none !important;
+  }
+  button:not(:disabled) {
+    transition: none !important;
+  }
+  button:not(:disabled):active {
     transform: none !important;
   }
 }
