@@ -10,7 +10,6 @@ import { useStore } from '../../store/StoreContext';
 import { slugify } from '../../lib/format';
 import { Category, ProductGender } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
-import { DriveAssetModal } from '../../components/admin/DriveAssetModal';
 import { SafeImage } from '../../components/common/CommonUi';
 
 const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '40', '41', '42', '43', 'One Size'];
@@ -22,7 +21,6 @@ export function ProductFormPage() {
   const isEditing = Boolean(id);
 
   const [categories, setCategories] = useState<Category[]>([]);
-  const [driveOpen, setDriveOpen] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const [name, setName] = useState('');
@@ -301,14 +299,6 @@ export function ProductFormPage() {
               <h2 className="font-headline-md font-bold text-base text-on-surface">
                 Product Images
               </h2>
-              <button
-                type="button"
-                onClick={() => setDriveOpen(true)}
-                className="px-3 py-1.5 rounded-lg bg-primary-fixed text-primary-container text-xs font-semibold inline-flex items-center gap-1"
-              >
-                <span className="material-symbols-outlined text-[16px]">add_to_drive</span>
-                <span>Import from Drive</span>
-              </button>
             </div>
 
             <div className="grid grid-cols-3 gap-2">
@@ -397,11 +387,6 @@ export function ProductFormPage() {
         </div>
       </form>
 
-      <DriveAssetModal
-        open={driveOpen}
-        onClose={() => setDriveOpen(false)}
-        onSelectImage={(dataUrl) => setImageUrls((prev) => [...prev, dataUrl])}
-      />
     </AdminLayout>
   );
 }
