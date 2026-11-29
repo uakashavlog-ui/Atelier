@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error-container": "#ffdad6",
+          "tertiary-fixed-dim": "#c0c7d0",
+          "status-warning": "#F59E0B",
+          "primary-fixed": "#dbe1ff",
+          "surface-container-lowest": "#ffffff",
+          "outline-variant": "#c3c6d7",
+          "secondary-fixed-dim": "#89ceff",
+          "brand-whatsapp": "#25D366",
+          "tertiary": "#4e565d",
+          "on-tertiary-fixed": "#151c23",
+          "tertiary-fixed": "#dce3ec",
+          "on-surface-variant": "#434655",
+          "surface-secondary": "#F8FAFF",
+          "on-error": "#ffffff",
+          "on-secondary-fixed": "#001e2f",
+          "on-error-container": "#93000a",
+          "surface-bright": "#faf8ff",
+          "on-secondary-fixed-variant": "#004c6e",
+          "tertiary-container": "#676e76",
+          "on-surface": "#131b2e",
+          "secondary": "#006591",
+          "surface-tint": "#0053db",
+          "surface-dim": "#d2d9f4",
+          "surface-container-high": "#e2e7ff",
+          "on-background": "#131b2e",
+          "outline": "#737686",
+          "surface-primary": "#FFFFFF",
+          "on-primary-fixed-variant": "#003ea8",
+          "primary-fixed-dim": "#b4c5ff",
+          "surface-container": "#eaedff",
+          "status-success": "#16A34A",
+          "primary-container": "#2563eb",
+          "inverse-primary": "#b4c5ff",
+          "inverse-surface": "#283044",
+          "surface-container-low": "#f2f3ff",
+          "on-secondary": "#ffffff",
+          "surface": "#faf8ff",
+          "on-tertiary-fixed-variant": "#40484f",
+          "primary-hover": "#1D4ED8",
+          "secondary-fixed": "#c9e6ff",
+          "surface-variant": "#dae2fd",
+          "on-primary": "#ffffff",
+          "on-tertiary-container": "#eaf1fa",
+          "on-primary-container": "#eeefff",
+          "inverse-on-surface": "#eef0ff",
+          "secondary-container": "#39b8fd",
+          "on-secondary-container": "#004666",
+          "body-text": "#334155",
+          "background": "#faf8ff",
+          "error": "#ba1a1a",
+          "on-primary-fixed": "#00174b",
+          "muted-text": "#64748B",
+          "status-sale": "#DC2626",
+          "border-subtle": "#E2E8F0",
+          "primary": "#004ac6",
+          "on-tertiary": "#ffffff",
+          "surface-container-highest": "#dae2fd"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "gutter": "1.25rem",
+          "margin": "2.5rem",
+          "margin-mobile": "1rem",
+          "space-2xl": "2.5rem",
+          "space-xs": "0.25rem",
+          "gutter-mobile": "0.75rem",
+          "space-3xl": "5rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1rem",
+          "space-md": "0.75rem",
+          "space-xl": "1.5rem"
+        },
+        "fontFamily": {
+          "headline-xl": ["Space Grotesk"],
+          "label-button": ["Space Grotesk"],
+          "body-sm": ["Inter"],
+          "label-badge": ["Inter"],
+          "headline-sm": ["Space Grotesk"],
+          "display-hero-mobile": ["Space Grotesk"],
+          "body-lg": ["Inter"],
+          "body-md": ["Inter"],
+          "headline-lg": ["Space Grotesk"],
+          "display-hero": ["Space Grotesk"],
+          "price-lg": ["Space Grotesk"],
+          "label-ui": ["Inter"],
+          "headline-md": ["Space Grotesk"],
+          "headline-xl-mobile": ["Space Grotesk"],
+          "price-md": ["Space Grotesk"]
+        },
+        "fontSize": {
+          "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "label-button": ["15px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+          "label-badge": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+          "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+          "display-hero-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+          "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}],
+          "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "display-hero": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+          "price-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "label-ui": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+          "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+          "headline-xl-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+          "price-md": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-surface-secondary font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-on-surface z-50 flex flex-col justify-between py-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-space-lg"><div class="px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">bolt</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-surface-container-lowest font-bold leading-none">KINETIC PK</span><span class="font-label-badge text-label-badge text-outline-variant tracking-widest uppercase mt-0.5">Haute Admin</span></div></div></div><nav class="flex flex-col gap-space-xs px-space-md" data-active-classes="bg-primary-container text-on-primary font-label-button rounded-lg"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-outline-variant font-label-button text-label-button hover:bg-inverse-surface hover:text-surface-container-lowest transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-outline-variant font-label-button text-label-button hover:bg-inverse-surface hover:text-surface-container-lowest transition-colors" data-path="orders" href="#"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span>Orders</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-outline-variant font-label-button text-label-button hover:bg-inverse-surface hover:text-surface-container-lowest transition-colors" data-path="products" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Products</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-outline-variant font-label-button text-label-button hover:bg-inverse-surface hover:text-surface-container-lowest transition-colors" data-path="categories" href="#"><span class="material-symbols-outlined text-[20px]">category</span><span>Categories</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-outline-variant font-label-button text-label-button hover:bg-inverse-surface hover:text-surface-container-lowest transition-colors" data-path="coupons" href="#"><span class="material-symbols-outlined text-[20px]">confirmation_number</span><span>Coupons</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-outline-variant font-label-button text-label-button hover:bg-inverse-surface hover:text-surface-container-lowest transition-colors" data-path="customers" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Customers</span></a><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-outline-variant font-label-button text-label-button hover:bg-inverse-surface hover:text-surface-container-lowest transition-colors" data-path="banners" href="#"><span class="material-symbols-outlined text-[20px]">view_carousel</span><span>Banners</span></a><a aria-current="page" class="flex items-center gap-space-md px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-label-button rounded-lg" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="px-space-md"><a class="flex items-center gap-space-md px-space-md py-space-sm rounded-lg text-outline-variant font-label-button text-label-button hover:bg-error hover:text-on-error transition-colors" data-path="login" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-primary/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md w-96"><div class="relative w-full"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span><input class="w-full pl-9 pr-space-md py-space-xs text-body-sm font-body-sm text-on-surface bg-surface-container-low rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container placeholder:text-muted-text" placeholder="Search orders, products, SKUs..." type="text"/></div></div><div class="flex items-center gap-space-lg"><a class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-lg text-primary hover:bg-surface-container text-body-sm font-label-button transition-colors" data-path="storefront" href="#"><span class="material-symbols-outlined text-[18px]">open_in_new</span><span>View Storefront</span></a><button aria-label="Notifications" class="relative p-space-xs rounded-lg hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-sale"></span></button><div class="h-6 w-px bg-border-subtle"></div><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="text-body-sm font-label-button leading-none text-on-surface">Bilal Khan</span><span class="text-label-badge font-label-badge text-muted-text mt-0.5 leading-none">Super Admin</span></div></div></div></header><main class="w-full pt-16 bg-surface-secondary min-h-screen px-space-xl py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Command Action Bar -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-lg mb-space-2xl">
+<div class="flex flex-col max-w-2xl">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-label-badge text-label-badge text-primary font-bold uppercase tracking-widest bg-surface-container-high px-space-sm py-0.5 rounded-full">HQ Configuration</span>
+<span class="text-muted-text font-body-sm">•</span>
+<span class="font-body-sm text-body-sm text-status-success flex items-center gap-1 font-medium">
+<span class="w-2 h-2 rounded-full bg-status-success animate-pulse"></span> Production Live
+        </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight font-bold">Website &amp; Storefront Settings</h1>
+<p class="font-body-md text-body-md text-muted-text mt-1">Configure store identity, Pakistani logistics, WhatsApp concierge routing, Cash on Delivery limits, and global announcement bar.</p>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<button class="px-space-lg py-space-sm rounded-lg bg-surface-primary text-on-surface-variant hover:text-on-surface hover:bg-surface-container font-label-button text-label-button shadow-sm transition-all flex items-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[18px]">undo</span>
+<span>Discard Changes</span>
+</button>
+<button class="px-space-xl py-space-sm rounded-lg bg-primary-container hover:bg-primary-hover active:scale-[0.98] text-on-primary font-label-button text-label-button shadow-md shadow-primary/20 transition-all flex items-center gap-space-xs" id="save-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+<span>Save All Changes</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Configuration Tabs -->
+<div class="w-full bg-surface-container-low p-1.5 rounded-xl mb-space-2xl overflow-x-auto shadow-sm">
+<div class="flex items-center gap-1 min-w-max">
+<button class="tab-btn px-space-md py-space-sm rounded-lg font-label-button text-label-button bg-primary-container text-on-primary shadow-sm flex items-center gap-space-xs transition-colors" data-target="brand-section" type="button">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>1. Brand &amp; Identity</span>
+</button>
+<button class="tab-btn px-space-md py-space-sm rounded-lg font-label-button text-label-button text-body-text hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" data-target="logistics-section" type="button">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+<span>2. Contact &amp; Regional Hubs</span>
+</button>
+<button class="tab-btn px-space-md py-space-sm rounded-lg font-label-button text-label-button text-body-text hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" data-target="social-section" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>3. Social Channels</span>
+</button>
+<button class="tab-btn px-space-md py-space-sm rounded-lg font-label-button text-label-button text-body-text hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" data-target="cod-section" type="button">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+<span>4. Shipping &amp; COD Rules</span>
+</button>
+<button class="tab-btn px-space-md py-space-sm rounded-lg font-label-button text-label-button text-body-text hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" data-target="wa-section" type="button">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+<span>5. WhatsApp Orders &amp; Automation</span>
+</button>
+</div>
+</div>
+<!-- Master Grid: 65% Controls, 35% Live Storefront Synthesis -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Configuration Panels (65% -> 8 of 12 columns) -->
+<div class="lg:col-span-8 flex flex-col gap-space-xl">
+<!-- Section 1: Brand & Visual Identity -->
+<section class="bg-surface-primary rounded-2xl p-space-xl shadow-sm transition-all" id="brand-section">
+<div class="flex items-center justify-between pb-space-md mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">palette</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Brand &amp; Visual Identity</h2>
+<p class="font-body-sm text-body-sm text-muted-text">Manage foundational legal trademark representation and storefront vectors</p>
+</div>
+</div>
+<span class="font-label-badge text-label-badge bg-surface-container text-on-surface-variant px-space-sm py-1 rounded-full uppercase tracking-wider font-semibold">Haute System v2.4</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg mb-space-lg">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Store / Brand Legal Name</label>
+<input class="w-full h-12 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" type="text" value="KINETIC PK (PVT) LTD."/>
+<span class="font-body-sm text-[11px] text-muted-text">Registered with SECP (Securities and Exchange Commission of Pakistan)</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Storefront Display Title</label>
+<input class="w-full h-12 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" id="store-title-input" type="text" value="KINETIC PK — Haute Pakistani Streetwear"/>
+<span class="font-body-sm text-[11px] text-muted-text">Primary meta title utilized on customer-facing SERPs</span>
+</div>
+</div>
+<!-- Emblem & Favicon Dual Upload Row -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg p-space-lg bg-surface-container-low rounded-xl mb-space-lg">
+<!-- Logo Asset Box -->
+<div class="flex items-center gap-space-md bg-surface-primary p-space-md rounded-xl shadow-sm">
+<div class="w-16 h-16 rounded-xl bg-on-surface flex items-center justify-center shadow-md relative overflow-hidden group">
+<span class="font-headline-sm text-headline-sm font-bold text-surface-container-lowest tracking-tighter">K//PK</span>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<div class="flex flex-col flex-1">
+<span class="font-label-ui text-label-ui text-on-surface font-bold">Vector Master Brandmark</span>
+<span class="font-body-sm text-body-sm text-muted-text mb-2">SVG, Transparent PNG (Max 2MB)</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary font-label-badge text-label-badge hover:bg-primary-hover transition-colors" type="button">Change Logo</button>
+<button class="px-space-sm py-1 rounded text-error hover:bg-error-container/20 font-label-badge text-label-badge transition-colors" type="button">Reset</button>
+</div>
+</div>
+</div>
+<!-- Favicon Asset Box -->
+<div class="flex items-center gap-space-md bg-surface-primary p-space-md rounded-xl shadow-sm">
+<div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center shadow-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">bolt</span>
+</div>
+</div>
+<div class="flex flex-col flex-1">
+<span class="font-label-ui text-label-ui text-on-surface font-bold">Browser Favicon</span>
+<span class="font-body-sm text-body-sm text-muted-text mb-2">32x32px .ico or transparent .png</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-label-badge text-label-badge transition-colors" type="button">Upload 32px</button>
+<span class="font-label-badge text-[11px] text-status-success font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">check</span> Valid
+                </span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Store Tagline</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner resize-none" rows="2">Contemporary Pakistani streetwear and lifestyle apparel engineered for everyday movement.</textarea>
+<div class="flex items-center justify-between text-muted-text font-body-sm text-[11px]">
+<span>Injected into global JSON-LD schema markup &amp; OpenGraph previews</span>
+<span>82 / 160 characters</span>
+</div>
+</div>
+</section>
+<!-- Section 2: Contact & Regional Logistics Hubs -->
+<section class="bg-surface-primary rounded-2xl p-space-xl shadow-sm transition-all" id="logistics-section">
+<div class="flex items-center justify-between pb-space-md mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">location_on</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Contact &amp; Regional Logistics Hubs</h2>
+<p class="font-body-sm text-body-sm text-muted-text">Core dispatch nodes across Punjab, Sindh, and Islamabad Capital Territory</p>
+</div>
+</div>
+<span class="font-label-badge text-label-badge bg-status-success/15 text-status-success px-space-sm py-1 rounded-full uppercase tracking-wider font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> 3 Nodes Synced
+          </span>
+</div>
+<!-- WhatsApp Master Direct Order Routing Node -->
+<div class="p-space-lg rounded-xl bg-brand-whatsapp/10 mb-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-brand-whatsapp text-surface-container-lowest flex items-center justify-center shrink-0 shadow-md">
+<span class="material-symbols-outlined text-[26px]">chat</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Master WhatsApp Concierge</span>
+<span class="font-label-badge text-label-badge bg-brand-whatsapp text-surface-container-lowest px-2 py-0.5 rounded-full font-bold uppercase">Official API Meta</span>
+</div>
+<p class="font-body-sm text-body-sm text-muted-text mt-0.5">All automated customer order confirmations, live agent chats, and COD validations route to this number.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="relative">
+<input class="w-48 h-11 px-space-md rounded-lg bg-surface-primary text-on-surface font-price-md text-price-md font-bold focus:outline-none focus:ring-2 focus:ring-brand-whatsapp shadow-sm" type="text" value="+92 300 1234567"/>
+</div>
+<button class="h-11 px-space-md rounded-lg bg-brand-whatsapp text-surface-container-lowest font-label-button text-label-button hover:opacity-90 transition-opacity" type="button">Verify</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg mb-space-lg">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Customer Support Phone (PTCL / UAN)</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-[18px]">call</span>
+<input class="w-full h-12 pl-10 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" type="text" value="+92 42 35789012"/>
+</div>
+<span class="font-body-sm text-[11px] text-muted-text">Dedicated helpline operational Mon–Sat 10:00 AM – 8:00 PM PKT</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Support Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-[18px]">mail</span>
+<input class="w-full h-12 pl-10 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" type="email" value="support@kineticpk.com"/>
+</div>
+<span class="font-body-sm text-[11px] text-muted-text">Integrated Zendesk &amp; Google Workspace ticketing destination</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 mb-space-lg">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Operational Head Office</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-muted-text text-[18px]">business</span>
+<input class="w-full h-12 pl-10 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" type="text" value="Floor 4, Kinetic Studio Building, MM Alam Road, Gulberg III, Lahore (54660), Pakistan"/>
+</div>
+</div>
+<!-- Regional Dispatch Nodes Badges -->
+<div class="flex flex-col gap-2">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Active Regional Fulfillment Hubs</label>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Lahore</span>
+<span class="font-label-badge text-label-badge bg-primary text-on-primary px-1.5 py-0.5 rounded">Central Hub</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text">Gulberg Logistics Center</span>
+<span class="font-body-sm text-[11px] text-status-success font-medium">Avg Dispatch: 6 Hours</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Karachi</span>
+<span class="font-label-badge text-label-badge bg-surface-container text-on-surface px-1.5 py-0.5 rounded">South Hub</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text">Korangi Industrial Node</span>
+<span class="font-body-sm text-[11px] text-status-success font-medium">Avg Dispatch: 12 Hours</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Islamabad</span>
+<span class="font-label-badge text-label-badge bg-surface-container text-on-surface px-1.5 py-0.5 rounded">North Hub</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text">I-9 Express Facility</span>
+<span class="font-body-sm text-[11px] text-status-success font-medium">Avg Dispatch: 14 Hours</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Announcement Ticker & Bar -->
+<section class="bg-surface-primary rounded-2xl p-space-xl shadow-sm transition-all" id="announcement-section">
+<div class="flex items-center justify-between pb-space-md mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">campaign</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Announcement Ticker &amp; Global Bar</h2>
+<p class="font-body-sm text-body-sm text-muted-text">Dynamic notification banner fixed at the uppermost viewport for seasonal promotions</p>
+</div>
+</div>
+<!-- Master Switch Toggle -->
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-full">
+<span class="font-label-ui text-label-ui font-medium text-on-surface">Status:</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" id="toggle-ticker" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+<span class="font-label-badge text-label-badge font-bold text-primary-container uppercase">Active ON</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-lg">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Announcement Text Copy</label>
+<div class="relative">
+<input class="w-full h-12 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" id="ticker-text-input" type="text" value="Free Delivery on Orders Above Rs. 2000 | Cash on Delivery Available | Nationwide Delivery Across Pakistan"/>
+</div>
+<span class="font-body-sm text-[11px] text-muted-text">Tip: Use the pipe symbol `|` to separate key conversion catalysts.</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg items-center">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Background Theme Color</label>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-2 px-space-md py-2 bg-surface-container-low rounded-lg">
+<div class="w-6 h-6 rounded-md bg-primary-container shadow-sm"></div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">#2563EB</span>
+<span class="font-label-badge text-label-badge text-muted-text">(Primary Cobalt)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button class="w-7 h-7 rounded-full bg-primary-container ring-2 ring-offset-2 ring-primary-container" type="button"></button>
+<button class="w-7 h-7 rounded-full bg-on-surface ring-1 ring-border-subtle" type="button"></button>
+<button class="w-7 h-7 rounded-full bg-status-sale ring-1 ring-border-subtle" type="button"></button>
+<button class="w-7 h-7 rounded-full bg-brand-whatsapp ring-1 ring-border-subtle" type="button"></button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Typography Alignment</label>
+<div class="flex items-center gap-2">
+<button class="flex-1 py-2 px-3 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui font-semibold flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">format_align_center</span> Center (Default)
+                </button>
+<button class="flex-1 py-2 px-3 rounded-lg bg-surface-container text-on-surface-variant hover:bg-surface-container-high font-label-ui text-label-ui flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span> Continuous Marquee
+                </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Shipping, Delivery & COD Thresholds -->
+<section class="bg-surface-primary rounded-2xl p-space-xl shadow-sm transition-all" id="cod-section">
+<div class="flex items-center justify-between pb-space-md mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Shipping, Delivery &amp; COD Thresholds</h2>
+<p class="font-body-sm text-body-sm text-muted-text">Pakistani national courier rates, free shipping criteria, and Cash on Delivery safeguards</p>
+</div>
+</div>
+<span class="font-label-badge text-label-badge bg-primary-container/10 text-primary px-space-sm py-1 rounded-full uppercase tracking-wider font-semibold">PKR System</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg mb-space-lg">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Free Shipping Threshold</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-headline-sm text-headline-sm text-muted-text font-bold">Rs.</span>
+<input class="w-full h-12 pl-12 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface font-price-md text-price-md font-bold focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" type="text" value="2,000"/>
+</div>
+<span class="font-body-sm text-[11px] text-muted-text">Cart values above this trigger zero courier surcharge automatically</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Flat Nationwide Courier Fee</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-headline-sm text-headline-sm text-muted-text font-bold">Rs.</span>
+<input class="w-full h-12 pl-12 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface font-price-md text-price-md font-bold focus:outline-none focus:ring-2 focus:ring-primary-container shadow-inner" type="text" value="200"/>
+</div>
+<span class="font-body-sm text-[11px] text-muted-text">Standard subsidized rate applied across all 150+ Pakistani courier destinations</span>
+</div>
+</div>
+<!-- COD Safeguards Box -->
+<div class="p-space-lg rounded-xl bg-surface-container-low mb-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-status-success/20 text-status-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Cash on Delivery (COD) Safeguards</span>
+<p class="font-body-sm text-[12px] text-muted-text">Mitigate refusal risk for high-ticket street wear orders</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-status-success"></div>
+</label>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-2">
+<div class="flex flex-col gap-1">
+<label class="font-label-ui text-label-ui text-on-surface font-medium">Maximum COD Order Ceiling</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-headline-sm text-headline-sm text-muted-text font-bold">Rs.</span>
+<input class="w-full h-11 pl-12 pr-space-md rounded-lg bg-surface-primary text-on-surface font-price-md text-price-md font-bold focus:outline-none focus:ring-2 focus:ring-primary-container shadow-sm" type="text" value="50,000"/>
+</div>
+<span class="font-body-sm text-[11px] text-error font-medium">Orders exceeding Rs. 50,000 necessitate 100% advance bank wire (IBFT)</span>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-ui text-label-ui text-on-surface font-medium">COD Phone Verification Mode</label>
+<select class="w-full h-11 px-space-md rounded-lg bg-surface-primary text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container shadow-sm">
+<option selected="">Automated WhatsApp OTP + Manual Call Fallback</option>
+<option>WhatsApp OTP Only (Strict)</option>
+<option>Manual Phone Call Validation Desk</option>
+<option>Instant Auto-Approve (All Orders)</option>
+</select>
+<span class="font-body-sm text-[11px] text-muted-text">Minimizes return-to-origin (RTO) rate below 4.2%</span>
+</div>
+</div>
+</div>
+<!-- Integrated Courier Webhooks Row -->
+<div class="flex flex-col gap-2">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Active Pakistani Courier Gateways</label>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-primary shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-status-sale/10 text-status-sale flex items-center justify-center font-bold font-headline-sm text-[12px]">TCS</div>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-bold leading-tight">TCS Express v2</span>
+<span class="font-label-badge text-[10px] text-status-success font-semibold flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Connected
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-muted-text text-[20px] cursor-pointer hover:text-on-surface">tune</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-primary shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-status-warning/10 text-status-warning flex items-center justify-center font-bold font-headline-sm text-[12px]">LCS</div>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-bold leading-tight">Leopards Courier</span>
+<span class="font-label-badge text-[10px] text-status-success font-semibold flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Connected
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-muted-text text-[20px] cursor-pointer hover:text-on-surface">tune</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-primary shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center font-bold font-headline-sm text-[12px]">CC</div>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-bold leading-tight">Call Courier</span>
+<span class="font-label-badge text-[10px] text-status-success font-semibold flex items-center gap-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span> Active Fallback
+                  </span>
+</div>
+</div>
+<span class="material-symbols-outlined text-muted-text text-[20px] cursor-pointer hover:text-on-surface">tune</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: WhatsApp Direct Order Automation -->
+<section class="bg-surface-primary rounded-2xl p-space-xl shadow-sm transition-all mb-space-2xl" id="wa-section">
+<div class="flex items-center justify-between pb-space-md mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-brand-whatsapp/20 flex items-center justify-center text-brand-whatsapp">
+<span class="material-symbols-outlined text-[22px]">smart_toy</span>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">WhatsApp Direct Order Automation</h2>
+<p class="font-body-sm text-body-sm text-muted-text">Frictionless single-click buying triggers directly from PDPs (Product Display Pages)</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-1.5 rounded-full">
+<span class="font-label-ui text-label-ui font-medium text-on-surface">Direct PDP Buy:</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-whatsapp"></div>
+</label>
+<span class="font-label-badge text-label-badge font-bold text-brand-whatsapp uppercase">Enabled</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 mb-space-lg">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">Automated Pre-Filled Order Message Template</label>
+<div class="relative">
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-lowest text-on-surface font-mono text-body-sm focus:outline-none focus:ring-2 focus:ring-brand-whatsapp shadow-inner leading-relaxed" rows="6">Hello KINETIC PK Team! I would like to place an order for:
+• Product: {product_name} ({size}, {color})
+• Price: Rs. {price}
+• Delivery Address: {address}, {city}
+• Payment: Cash on Delivery</textarea>
+</div>
+<div class="flex flex-wrap items-center gap-1.5 mt-1">
+<span class="font-label-badge text-[11px] text-muted-text">Available Dynamic Placeholders:</span>
+<span class="font-mono text-[11px] bg-surface-container px-2 py-0.5 rounded cursor-pointer hover:bg-surface-container-high">{product_name}</span>
+<span class="font-mono text-[11px] bg-surface-container px-2 py-0.5 rounded cursor-pointer hover:bg-surface-container-high">{size}</span>
+<span class="font-mono text-[11px] bg-surface-container px-2 py-0.5 rounded cursor-pointer hover:bg-surface-container-high">{color}</span>
+<span class="font-mono text-[11px] bg-surface-container px-2 py-0.5 rounded cursor-pointer hover:bg-surface-container-high">{price}</span>
+<span class="font-mono text-[11px] bg-surface-container px-2 py-0.5 rounded cursor-pointer hover:bg-surface-container-high">{city}</span>
+</div>
+</div>
+<!-- Concierge Auto Responder Trigger Preview -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">bolt</span>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-bold">Auto-Create Draft Order in Admin</span>
+<span class="font-body-sm text-[12px] text-muted-text">When WhatsApp link generates click through</span>
+</div>
+</div>
+<div class="flex items-center justify-end">
+<span class="font-label-badge text-label-badge bg-status-success/15 text-status-success px-space-md py-1 rounded-full font-bold uppercase">Active Synced</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Interactive Real-Time Preview Canvas (35% -> 4 of 12 columns) -->
+<div class="lg:col-span-4 sticky top-20 flex flex-col gap-space-xl">
+<!-- Live Storefront Simulation Device Box -->
+<div class="bg-surface-primary rounded-2xl p-space-lg shadow-md border-none flex flex-col">
+<div class="flex items-center justify-between pb-space-sm mb-space-md border-b-0">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-status-sale"></span>
+<span class="w-3 h-3 rounded-full bg-status-warning"></span>
+<span class="w-3 h-3 rounded-full bg-status-success"></span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold ml-2">Live Storefront Preview</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-full text-muted-text font-label-badge text-label-badge font-bold">
+<span class="material-symbols-outlined text-[13px]">visibility</span> 1440px
+          </div>
+</div>
+<p class="font-body-sm text-[12px] text-muted-text mb-space-md">Real-time render reflecting announcement bar, master brand emblem, and header styling.</p>
+<!-- Simulated Storefront Viewport Container -->
+<div class="w-full bg-surface-secondary rounded-xl overflow-hidden shadow-inner flex flex-col relative">
+<!-- Dynamic Announcement Marquee -->
+<div class="w-full bg-primary-container text-on-primary py-1.5 px-space-sm flex items-center justify-center text-center overflow-hidden transition-all" id="preview-ticker">
+<span class="font-label-badge text-[10px] tracking-wider uppercase font-bold truncate" id="preview-ticker-text">Free Delivery on Orders Above Rs. 2000 | Cash on Delivery Available | Nationwide Delivery Across Pakistan</span>
+</div>
+<!-- Simulated Storefront Navigation Header -->
+<div class="w-full bg-surface-primary/95 backdrop-blur-md px-space-md py-3 flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-xs">
+<div class="w-6 h-6 rounded bg-on-surface flex items-center justify-center">
+<span class="font-headline-sm text-[10px] font-bold text-surface-container-lowest">K</span>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tighter" id="preview-brand-title">KINETIC PK</span>
+</div>
+<!-- Mini Nav Links -->
+<div class="hidden sm:flex items-center gap-2">
+<span class="font-label-badge text-[10px] font-bold text-on-surface uppercase tracking-wider">New</span>
+<span class="font-label-badge text-[10px] font-medium text-muted-text uppercase tracking-wider">Hoodies</span>
+<span class="font-label-badge text-[10px] font-medium text-muted-text uppercase tracking-wider">Cargo</span>
+</div>
+<!-- Mini Icons -->
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">search</span>
+<span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+</div>
+</div>
+<!-- Simulated Hero Vignette with Real Fashion Imagery -->
+<div class="relative w-full h-44 bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="High-fashion streetwear editorial of a Pakistani male and female model wearing oversized cobalt blue heavyweight hoodies and black structured tactical cargo pants, set against an architectural minimalist brutalist raw concrete backdrop in Lahore with crisp morning geometric shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMmy47VB6FEVoyBQsutSqT2KNiaaFL1tHhOZ-62LzvtMfq0qKO7oX8_2bGBm9lezQeBVaTWWqPSSG-ITUVKDuD1Ylg_Ph-Ku2lVSvee7AoELFVPumODpRaXjRg2R4tTkuhRKLyF1MXdFstOGjT1kCKgKHf4q1Vr-VDPMEG4t1YdUwwLRfZBcbyBonHVCmPo-1l7kGy_SjXrqXNRBeALjnBo7sQsvQxa4fqOt0ryzY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent flex flex-col justify-end p-space-md text-surface-container-lowest">
+<span class="font-label-badge text-[9px] uppercase tracking-widest text-primary-fixed font-bold">Autum/Winter '25</span>
+<span class="font-headline-sm text-headline-sm font-bold leading-tight">HAUTE MOVEMENT</span>
+</div>
+</div>
+<!-- Simulated WhatsApp Floating Concierge Widget -->
+<div class="absolute bottom-3 right-3 flex items-center gap-1.5 bg-brand-whatsapp text-surface-container-lowest px-2.5 py-1 rounded-full shadow-lg hover:scale-105 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-[14px]">chat</span>
+<span class="font-label-badge text-[10px] font-bold uppercase tracking-wider">Order Now</span>
+</div>
+<!-- Mini Storefront Footer Segment -->
+<div class="w-full bg-on-surface text-surface-container-lowest p-space-md flex flex-col gap-2 mt-auto">
+<div class="flex items-center justify-between text-[10px] text-outline-variant">
+<span>COD Nationwide Available</span>
+<span>100% Original Pakistani Streetwear</span>
+</div>
+<div class="h-px bg-outline/20 w-full"></div>
+<span class="font-body-sm text-[9px] text-outline">© 2025 KINETIC PK (PVT) LTD. MM Alam Road, Lahore.</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-body-sm text-[12px] text-muted-text">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-status-success text-[16px]">check_circle</span> Live Auto-Sync Active
+          </span>
+<a class="text-primary font-label-ui text-label-ui font-semibold flex items-center gap-0.5 hover:underline" href="#">
+            Test on Sandbox <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Infrastructure Status & Compliance Checklist -->
+<div class="bg-surface-primary rounded-2xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">shield</span>
+<span>Security &amp; Logistics Health</span>
+</h3>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-status-success text-[18px]">lock</span>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-bold">SSL 256-Bit Cryptography</span>
+<span class="font-body-sm text-[11px] text-muted-text">Cloudflare Enterprise edge</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge bg-status-success/15 text-status-success px-2 py-0.5 rounded font-bold uppercase">Active</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-brand-whatsapp text-[18px]">verified</span>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-bold">WhatsApp Cloud API</span>
+<span class="font-body-sm text-[11px] text-muted-text">Meta Business Verified Green</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge bg-status-success/15 text-status-success px-2 py-0.5 rounded font-bold uppercase">Verified</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-status-warning text-[18px]">sync_alt</span>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-bold">TCS Logistics Webhook</span>
+<span class="font-body-sm text-[11px] text-muted-text">Latency 42ms (Healthy)</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge bg-status-success/15 text-status-success px-2 py-0.5 rounded font-bold uppercase">Healthy</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">currency_exchange</span>
+<div class="flex flex-col">
+<span class="font-label-ui text-label-ui text-on-surface font-bold">PKR Currency Synced</span>
+<span class="font-body-sm text-[11px] text-muted-text">State Bank of Pakistan Base</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge bg-primary/10 text-primary px-2 py-0.5 rounded font-bold uppercase">Synced</span>
+</div>
+</div>
+<!-- Quick Deploy Note -->
+<div class="p-space-sm bg-surface-container-high rounded-xl flex items-start gap-space-xs mt-1">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">info</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant leading-tight">Updating COD order limits or logistics endpoints pushes automatic cache invalidation on 42 global CDN points.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive State Handlers Script -->
+<script>
+    (function initStoreSettings() {
+      // Live Ticker Mirroring
+      const tickerInput = document.getElementById('ticker-text-input');
+      const previewTickerText = document.getElementById('preview-ticker-text');
+      const tickerToggle = document.getElementById('toggle-ticker');
+      const previewTickerContainer = document.getElementById('preview-ticker');
+
+      if (tickerInput && previewTickerText) {
+        tickerInput.addEventListener('input', function(e) {
+          previewTickerText.textContent = e.target.value || 'Announcement Bar Preview';
+        });
+      }
+
+      if (tickerToggle && previewTickerContainer) {
+        tickerToggle.addEventListener('change', function(e) {
+          if (e.target.checked) {
+            previewTickerContainer.style.display = 'flex';
+          } else {
+            previewTickerContainer.style.display = 'none';
+          }
+        });
+      }
+
+      // Live Brand Title Mirroring
+      const brandInput = document.getElementById('store-title-input');
+      const previewBrand = document.getElementById('preview-brand-title');
+      if (brandInput && previewBrand) {
+        brandInput.addEventListener('input', function(e) {
+          const val = e.target.value.split('—')[0].trim();
+          previewBrand.textContent = val || 'KINETIC PK';
+        });
+      }
+
+      // Save Micro-feedback
+      const saveBtn = document.getElementById('save-btn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function() {
+          const originalHTML = saveBtn.innerHTML;
+          saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Publishing...</span>';
+          saveBtn.classList.add('opacity-90');
+          setTimeout(() => {
+            saveBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified</span><span>Published to Live Edge!</span>';
+            saveBtn.classList.remove('bg-primary-container');
+            saveBtn.classList.add('bg-status-success');
+            setTimeout(() => {
+              saveBtn.innerHTML = originalHTML;
+              saveBtn.classList.remove('bg-status-success', 'opacity-90');
+              saveBtn.classList.add('bg-primary-container');
+            }, 2500);
+          }, 800);
+        });
+      }
+
+      // Smooth Tab Scrolling
+      const tabs = document.querySelectorAll('.tab-btn');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+            t.classList.add('text-body-text');
+          });
+          tab.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+          tab.classList.remove('text-body-text');
+
+          const targetId = tab.getAttribute('data-target');
+          const section = document.getElementById(targetId);
+          if (section) {
+            section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            section.classList.add('ring-2', 'ring-primary-container', 'ring-offset-2');
+            setTimeout(() => {
+              section.classList.remove('ring-2', 'ring-primary-container', 'ring-offset-2');
+            }, 1200);
+          }
+        });
+      });
+    })();
+  </script>
+</div></main></div></body></html>

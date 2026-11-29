@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>KINETIC PK Admin</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#006591", "error-container": "#ffdad6", "inverse-on-surface": "#eef0ff", "tertiary-fixed": "#dce3ec", "background": "#faf8ff", "on-surface-variant": "#434655", "tertiary-container": "#676e76", "on-secondary": "#ffffff", "outline": "#737686", "surface-bright": "#faf8ff", "surface-variant": "#dae2fd", "on-secondary-fixed-variant": "#004c6e", "outline-variant": "#c3c6d7", "error": "#ba1a1a", "on-error-container": "#93000a", "muted-text": "#64748B", "surface-container-lowest": "#ffffff", "status-success": "#16A34A", "primary": "#004ac6", "surface-primary": "#FFFFFF", "primary-fixed-dim": "#b4c5ff", "on-primary-fixed": "#00174b", "on-tertiary-fixed": "#151c23", "surface-tint": "#0053db", "inverse-primary": "#b4c5ff", "on-primary-fixed-variant": "#003ea8", "surface-container-high": "#e2e7ff", "on-secondary-container": "#004666", "surface-secondary": "#F8FAFF", "surface-container-highest": "#dae2fd", "status-warning": "#F59E0B", "inverse-surface": "#283044", "on-surface": "#131b2e", "primary-container": "#2563eb", "secondary-container": "#39b8fd", "status-sale": "#DC2626", "body-text": "#334155", "primary-hover": "#1D4ED8", "secondary-fixed-dim": "#89ceff", "brand-whatsapp": "#25D366", "on-primary-container": "#eeefff", "on-background": "#131b2e", "on-error": "#ffffff", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-container-low": "#f2f3ff", "tertiary": "#4e565d", "border-subtle": "#E2E8F0", "on-tertiary-container": "#eaf1fa", "on-secondary-fixed": "#001e2f", "surface": "#faf8ff", "tertiary-fixed-dim": "#c0c7d0", "on-tertiary-fixed-variant": "#40484f", "primary-fixed": "dbe1ff", "surface-container": "#eaedff", "surface-dim": "#d2d9f4", "secondary-fixed": "#c9e6ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xl": "2.5rem", "space-sm": "0.5rem", "space-lg": "1rem", "margin-mobile": "1rem", "space-3xl": "5rem", "space-xs": "0.25rem", "margin": "2.5rem", "space-md": "0.75rem", "gutter-mobile": "0.75rem", "gutter": "1.25rem", "space-xl": "1.5rem" }, "fontFamily": { "headline-md": ["Space Grotesk"], "display-hero-mobile": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "label-ui": ["Inter"], "label-button": ["Space Grotesk"], "price-lg": ["Space Grotesk"], "label-badge": ["Inter"], "display-hero": ["Space Grotesk"], "price-md": ["Space Grotesk"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-sm": ["Space Grotesk"], "body-sm": ["Inter"], "headline-lg": ["Space Grotesk"], "headline-xl": ["Space Grotesk"] }, "fontSize": { "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "display-hero-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-ui": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "label-button": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "price-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "price-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style></head><body class="bg-surface-secondary text-body-text font-body-md text-body-md flex flex-col min-h-full selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-primary/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Navigate Back" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight truncate max-w-[210px]">Admin   Add/Edit Product</h1></div><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe px-margin-mobile bg-surface-secondary"><div class="flex flex-col w-full pb-24">
+<!-- Top Contextual Sub-bar / Status Banner -->
+<div class="flex items-center justify-between py-space-sm px-1 mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex w-2.5 h-2.5 rounded-full bg-status-success animate-pulse"></span>
+<span class="font-label-badge text-label-badge text-muted-text uppercase tracking-wider">Draft Auto-Saved</span>
+</div>
+<button class="font-headline-sm text-headline-sm text-primary-container font-bold active:opacity-75 transition-opacity px-2 py-1 -mr-2" type="button">
+      Save
+    </button>
+</div>
+<form class="flex flex-col gap-space-lg w-full" id="productForm" onsubmit="event.preventDefault();">
+<!-- 1. Basic Info Section -->
+<div class="bg-surface-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="material-symbols-outlined text-primary text-[20px]">layers</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Basic Information</h2>
+</div>
+<!-- Product Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface-variant font-medium" for="prodName">Product Title</label>
+<input class="h-12 px-4 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-all" id="prodName" placeholder="e.g. Kinetic Performance Tee" type="text" value="Kinetic Heavyweight Hoodie"/>
+</div>
+<!-- Category Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface-variant font-medium" for="category">Category</label>
+<div class="relative">
+<select class="w-full h-12 pl-4 pr-10 appearance-none rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-all" id="category">
+<option selected="">Hoodies &amp; Sweatshirts</option>
+<option>Tracksuits &amp; Sets</option>
+<option>Compression Layers</option>
+<option>Shorts &amp; Bottoms</option>
+<option>Tees &amp; Tops</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-muted-text text-[22px]">
+            expand_more
+          </span>
+</div>
+</div>
+<!-- Description textarea with expander -->
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<label class="font-label-ui text-label-ui text-on-surface-variant font-medium" for="prodDesc">Product Description</label>
+<span class="font-label-badge text-label-badge text-muted-text">Markdown Supported</span>
+</div>
+<textarea class="p-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-all resize-none leading-relaxed" id="prodDesc" rows="3">Designed for explosive kinetic performance and raw urban movement. Constructed from double-brushed 420 GSM Pakistani fleece with reinforced side-rib accents, an oversized ergonomic hood, and thumb-lock cuff architecture.</textarea>
+<button class="self-start font-label-ui text-label-ui text-primary font-semibold py-1 hover:underline active:opacity-75" id="expandDescBtn" onclick="const ta = document.getElementById('prodDesc'); if (ta.rows === 3) { ta.rows = 7; this.innerText = 'Show Compact View'; } else { ta.rows = 3; this.innerText = 'Expand Full Description'; }" type="button">
+          Expand Full Description
+        </button>
+</div>
+</div>
+<!-- 2. Images & Media Upload -->
+<div class="bg-surface-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">photo_library</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Product Images</h2>
+</div>
+<span class="font-label-badge text-label-badge bg-surface-variant text-primary font-semibold px-2 py-0.5 rounded-full">3 / 8 Max</span>
+</div>
+<!-- Upload box -->
+<div class="bg-surface-container-low hover:bg-surface-container active:scale-[0.99] transition-all rounded-xl p-5 flex flex-col items-center justify-center gap-2 text-center cursor-pointer" id="dropArea" onclick="const el = document.getElementById('mediaInput'); el &amp;&amp; el.click();">
+<input accept="image/*" class="hidden" id="mediaInput" multiple="" type="file"/>
+<div class="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">add_photo_alternate</span>
+</div>
+<div>
+<p class="font-label-button text-label-button text-primary font-semibold">+ Tap to Upload Images</p>
+<p class="font-body-sm text-body-sm text-muted-text mt-0.5">High-res 3:4 portrait framed shots recommended</p>
+</div>
+</div>
+<!-- Horizontal Preview Scroll -->
+<div class="flex items-center gap-space-sm overflow-x-auto pb-1 pt-1 -mx-1 px-1">
+<!-- Thumbnail 1 (Cover) -->
+<div class="relative flex-shrink-0 w-24 h-32 rounded-lg overflow-hidden bg-surface-container shadow-sm group">
+<img class="w-full h-full object-cover" data-alt="Editorial athletic studio shot of an oversized heavyweight cobalt blue hoodie draped on an athletic Pakistani male model against clean slate architectural concrete background, high contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBddWZ8AGXOssBzyOUoSOdafG6MMTpGy70fRlpzFMEU0rG1JD26JuDRD2rJ1WLLK6WMxIPFFKRAayYnBw4KzMnrWGIX6F7yBT0Ketw08trfmMLs9_dyPHauLCHisghN9ncbEf5emiQr__ONN6RiweW5JCx2-WpEXdWEUzjLDRGr00OpRhr1rItzmU6WJIOJ5WhaUk2Cp8NIfkrDtZj5L-eCp2j0PrpKmbK09Gxw6KU"/>
+<div class="absolute top-1.5 left-1.5 bg-primary text-on-primary font-label-badge text-label-badge px-1.5 py-0.5 rounded shadow">
+            Cover
+          </div>
+<button class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-inverse-surface/80 text-inverse-on-surface flex items-center justify-center hover:bg-error transition-colors" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Thumbnail 2 -->
+<div class="relative flex-shrink-0 w-24 h-32 rounded-lg overflow-hidden bg-surface-container shadow-sm group">
+<img class="w-full h-full object-cover" data-alt="Close-up macro detail of luxury Pakistani cotton heavyweight hoodie pocket seam stitching and heavy custom brushed metal drawstring aglets, soft ambient retail lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrEbjBV_cL4iKgKlzxZ_O8rY_f220SZmT0yLvtYia6Uw-O5sR2285MiYWkx7an483wwCeKeOHnDGT3Oh27Wxo12iQfz1HlPtskW5nXlB6SeRqm1CeNIhKuTf4hR7ivBAtaxHJ-bBKXpenh5rNhYabDMHX_6mji_OA5aK3eecTeBnjybBUqajG9oZsJyCemqSmo3p9LqsV4Lf2GoHUrGOd_2EGMO_hPs6yQTyWN91U"/>
+<button class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-inverse-surface/80 text-inverse-on-surface flex items-center justify-center hover:bg-error transition-colors" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Thumbnail 3 -->
+<div class="relative flex-shrink-0 w-24 h-32 rounded-lg overflow-hidden bg-surface-container shadow-sm group">
+<img class="w-full h-full object-cover" data-alt="Back perspective view of heavyweight sport hoodie displaying kinetic typographic minimal crest on athletic runner in a modern Lahore urban concrete landscape at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlugwjD5p5DGml_v6DeeaDIJFjtOnv8bV8nPynjyoX_vwo5JiF6q6WHWPfeN4R1QJAJthfbsz_CqnYRw1kVTRPMkXrARt8hwKedtrvCxSZpVEaTdLK3SPnj3dMfLFKcoiQjxHoZBg0O4AMrdeHxIsfV-ynhkcyhjr_7YBEmU0Nhvn4RVeXXTqjA_Wr4zqYZDgt1MP3GdlZm3ncoswvqw8WW1BSIEHooNE1Woyw4bg"/>
+<button class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-inverse-surface/80 text-inverse-on-surface flex items-center justify-center hover:bg-error transition-colors" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 3. Pricing Section (PKR) -->
+<div class="bg-surface-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">payments</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Pricing (PKR)</h2>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface-variant font-medium" for="regularPrice">Regular Price</label>
+<div class="relative">
+<span class="absolute left-3.5 top-3 font-headline-sm text-headline-sm text-muted-text">Rs.</span>
+<input class="w-full h-12 pl-12 pr-3 rounded-lg bg-surface-container-low text-on-surface font-price-md text-price-md focus:outline-none focus:bg-surface-container" id="regularPrice" type="text" value="4,800"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface-variant font-medium" for="salePrice">Sale Price</label>
+<div class="relative">
+<span class="absolute left-3.5 top-3 font-headline-sm text-headline-sm text-status-sale font-bold">Rs.</span>
+<input class="w-full h-12 pl-12 pr-3 rounded-lg bg-surface-container-low text-status-sale font-price-md text-price-md focus:outline-none focus:bg-surface-container font-bold" id="salePrice" type="text" value="3,499"/>
+</div>
+</div>
+</div>
+<!-- Item On Sale Switch -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Item on Sale</span>
+<span class="font-body-sm text-body-sm text-muted-text">Displays sale badge &amp; crossed retail price</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="saleToggle" type="checkbox"/>
+<div class="w-12 h-7 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+<!-- 4. Variants -->
+<div class="bg-surface-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">style</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Variants</h2>
+</div>
+<button class="font-label-ui text-label-ui text-primary font-semibold hover:underline" type="button">Size Chart</button>
+</div>
+<!-- Sizes Row -->
+<div class="flex flex-col gap-2">
+<span class="font-label-ui text-label-ui text-on-surface-variant font-medium">Available Sizes</span>
+<div class="flex items-center gap-2 overflow-x-auto pb-1" id="sizeGroup">
+<button class="h-11 px-3.5 rounded-lg bg-surface-container-low text-body-text font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary'); this.classList.toggle('bg-surface-container-low'); this.classList.toggle('text-body-text');" type="button">
+            XS
+          </button>
+<button class="h-11 px-3.5 rounded-lg bg-surface-container-low text-body-text font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary'); this.classList.toggle('bg-surface-container-low'); this.classList.toggle('text-body-text');" type="button">
+            S
+          </button>
+<button class="h-11 px-3.5 rounded-lg bg-primary-container text-on-primary font-headline-sm text-headline-sm flex items-center gap-1 justify-center transition-colors" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary'); this.classList.toggle('bg-surface-container-low'); this.classList.toggle('text-body-text');" type="button">
+            M <span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+<button class="h-11 px-3.5 rounded-lg bg-primary-container text-on-primary font-headline-sm text-headline-sm flex items-center gap-1 justify-center transition-colors" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary'); this.classList.toggle('bg-surface-container-low'); this.classList.toggle('text-body-text');" type="button">
+            L <span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+<button class="h-11 px-3.5 rounded-lg bg-primary-container text-on-primary font-headline-sm text-headline-sm flex items-center gap-1 justify-center transition-colors" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary'); this.classList.toggle('bg-surface-container-low'); this.classList.toggle('text-body-text');" type="button">
+            XL <span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+<button class="h-11 px-3.5 rounded-lg bg-surface-container-low text-body-text font-headline-sm text-headline-sm flex items-center justify-center transition-colors" onclick="this.classList.toggle('bg-primary-container'); this.classList.toggle('text-on-primary'); this.classList.toggle('bg-surface-container-low'); this.classList.toggle('text-body-text');" type="button">
+            XXL
+          </button>
+</div>
+</div>
+<!-- Colors Row -->
+<div class="flex flex-col gap-2 pt-1">
+<span class="font-label-ui text-label-ui text-on-surface-variant font-medium">Color Swatches</span>
+<div class="flex items-center gap-3">
+<!-- Cobalt -->
+<div class="relative group cursor-pointer" title="Cobalt Blue">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-white text-[18px]">check</span>
+</div>
+</div>
+<!-- Jet Black -->
+<div class="relative group cursor-pointer" title="Jet Black">
+<div class="w-10 h-10 rounded-full bg-on-surface flex items-center justify-center shadow-sm">
+</div>
+</div>
+<!-- Grey -->
+<div class="relative group cursor-pointer" title="Grey Heather">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center shadow-sm">
+</div>
+</div>
+<!-- Add Color Action Link -->
+<button class="flex items-center gap-1 text-primary hover:text-primary-hover font-label-ui text-label-ui font-semibold ml-1 py-1" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Add Color</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 5. Inventory & Delivery -->
+<div class="bg-surface-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">inventory_2</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Inventory &amp; Delivery</h2>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface-variant font-medium" for="stockQty">Stock Units</label>
+<input class="w-full h-12 px-4 rounded-lg bg-surface-container-low text-on-surface font-price-md text-price-md focus:outline-none focus:bg-surface-container" id="stockQty" type="number" value="48"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface-variant font-medium" for="skuField">SKU ID</label>
+<input class="w-full h-12 px-4 rounded-lg bg-surface-container-low text-on-surface font-headline-sm text-headline-sm uppercase focus:outline-none focus:bg-surface-container" id="skuField" type="text" value="KNT-HD-09"/>
+</div>
+</div>
+<!-- Switch: Cash on Delivery Available -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-status-success/10 text-status-success flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Cash on Delivery</span>
+<span class="font-body-sm text-body-sm text-muted-text">COD for all Pakistan districts</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="codToggle" type="checkbox"/>
+<div class="w-12 h-7 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Switch: Published on Storefront -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-semibold text-on-surface">Published on Storefront</span>
+<span class="font-body-sm text-body-sm text-muted-text">Visible in catalog and search</span>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="publishedToggle" type="checkbox"/>
+<div class="w-12 h-7 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</form>
+<!-- Sticky Bottom Save Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 p-margin-mobile bg-surface-primary/95 backdrop-blur-md pb-safe shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+<div class="max-w-[390px] mx-auto w-full">
+<button class="w-full h-12 bg-primary-container hover:bg-primary-hover active:bg-primary text-on-primary rounded-xl font-label-button text-label-button font-bold flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(37,99,235,0.3)] transition-transform" onclick="const btn = this; btn.classList.add('scale-95'); setTimeout(() =&gt; btn.classList.remove('scale-95'), 150); alert('Product successfully saved to KINETIC catalog!');" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Save Product</span>
+</button>
+</div>
+</div>
+</div></main></body></html>

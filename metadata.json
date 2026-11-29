@@ -1,0 +1,6 @@
+{
+  "name": "Atelier PK — Pakistani Haute Streetwear & E-Commerce",
+  "description": "Contemporary Pakistani streetwear and lifestyle fashion storefront with Cash on Delivery checkout, WhatsApp ordering, Google Drive asset sync, and full admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

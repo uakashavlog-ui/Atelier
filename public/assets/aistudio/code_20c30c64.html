@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>KINETIC PK Admin</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#006591", "error-container": "#ffdad6", "inverse-on-surface": "#eef0ff", "tertiary-fixed": "#dce3ec", "background": "#faf8ff", "on-surface-variant": "#434655", "tertiary-container": "#676e76", "on-secondary": "#ffffff", "outline": "#737686", "surface-bright": "#faf8ff", "surface-variant": "#dae2fd", "on-secondary-fixed-variant": "#004c6e", "outline-variant": "#c3c6d7", "error": "#ba1a1a", "on-error-container": "#93000a", "muted-text": "#64748B", "surface-container-lowest": "#ffffff", "status-success": "#16A34A", "primary": "#004ac6", "surface-primary": "#FFFFFF", "primary-fixed-dim": "#b4c5ff", "on-primary-fixed": "#00174b", "on-tertiary-fixed": "#151c23", "surface-tint": "#0053db", "inverse-primary": "#b4c5ff", "on-primary-fixed-variant": "#003ea8", "surface-container-high": "#e2e7ff", "on-secondary-container": "#004666", "surface-secondary": "#F8FAFF", "surface-container-highest": "#dae2fd", "status-warning": "#F59E0B", "inverse-surface": "#283044", "on-surface": "#131b2e", "primary-container": "#2563eb", "secondary-container": "#39b8fd", "status-sale": "#DC2626", "body-text": "#334155", "primary-hover": "#1D4ED8", "secondary-fixed-dim": "#89ceff", "brand-whatsapp": "#25D366", "on-primary-container": "#eeefff", "on-background": "#131b2e", "on-error": "#ffffff", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-container-low": "#f2f3ff", "tertiary": "#4e565d", "border-subtle": "#E2E8F0", "on-tertiary-container": "#eaf1fa", "on-secondary-fixed": "#001e2f", "surface": "#faf8ff", "tertiary-fixed-dim": "#c0c7d0", "on-tertiary-fixed-variant": "#40484f", "primary-fixed": "dbe1ff", "surface-container": "#eaedff", "surface-dim": "#d2d9f4", "secondary-fixed": "#c9e6ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xl": "2.5rem", "space-sm": "0.5rem", "space-lg": "1rem", "margin-mobile": "1rem", "space-3xl": "5rem", "space-xs": "0.25rem", "margin": "2.5rem", "space-md": "0.75rem", "gutter-mobile": "0.75rem", "gutter": "1.25rem", "space-xl": "1.5rem" }, "fontFamily": { "headline-md": ["Space Grotesk"], "display-hero-mobile": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "label-ui": ["Inter"], "label-button": ["Space Grotesk"], "price-lg": ["Space Grotesk"], "label-badge": ["Inter"], "display-hero": ["Space Grotesk"], "price-md": ["Space Grotesk"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-sm": ["Space Grotesk"], "body-sm": ["Inter"], "headline-lg": ["Space Grotesk"], "headline-xl": ["Space Grotesk"] }, "fontSize": { "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "display-hero-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-ui": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "label-button": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "price-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "price-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style></head><body class="bg-surface-secondary text-body-text font-body-md text-body-md flex flex-col min-h-full selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-primary/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Open Admin Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex flex-col"><span class="font-label-badge text-label-badge tracking-wider uppercase text-primary font-bold">KINETIC PK ADMIN</span><h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight truncate max-w-[190px]">Admin Dashboard</h1></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 px-margin-mobile bg-surface-secondary"><div class="flex flex-col w-full gap-space-lg">
+<!-- Top Greeting & Context Card -->
+<div class="flex flex-col bg-surface-container-low p-space-lg rounded-xl shadow-sm relative overflow-hidden">
+<div class="flex items-start justify-between z-10">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="inline-block w-2 h-2 rounded-full bg-status-success animate-pulse"></span>
+<span class="font-label-badge text-label-badge text-primary uppercase tracking-widest font-bold">KINETIC PK // ADMIN</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Overview</h2>
+<span class="font-body-sm text-body-sm text-muted-text mt-0.5">Nov 18, 2024 • Real-time Metrics</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+</div>
+</div>
+<!-- Ambient kinetic accent graphic -->
+<div class="absolute -right-8 -bottom-10 w-32 h-32 bg-primary/5 rounded-full pointer-events-none blur-2xl"></div>
+</div>
+<!-- 2x2 Key Metric Tiles -->
+<div class="grid grid-cols-2 gap-gutter-mobile">
+<!-- Tile 1: Orders -->
+<div class="flex flex-col bg-surface-primary p-space-md rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</div>
+<span class="font-label-badge text-label-badge bg-status-success/10 text-status-success px-2 py-0.5 rounded-full font-bold">+14% MoM</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text">Total Orders</span>
+<span class="font-price-md text-price-md text-on-surface font-bold mt-0.5 tracking-tight">1,247</span>
+</div>
+<!-- Tile 2: Revenue -->
+<div class="flex flex-col bg-surface-primary p-space-md rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-status-success/15 text-status-success flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<span class="font-label-badge text-label-badge bg-status-success/10 text-status-success px-2 py-0.5 rounded-full font-bold">+21% MoM</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text">Revenue (PKR)</span>
+<span class="font-price-md text-price-md text-on-surface font-bold mt-0.5 tracking-tight">Rs. 8.45L</span>
+</div>
+<!-- Tile 3: Products -->
+<div class="flex flex-col bg-surface-primary p-space-md rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+<span class="font-label-badge text-label-badge bg-status-warning/15 text-status-warning px-2 py-0.5 rounded-full font-bold">12 low</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text">Active Items</span>
+<span class="font-price-md text-price-md text-on-surface font-bold mt-0.5 tracking-tight">186</span>
+</div>
+<!-- Tile 4: Customers -->
+<div class="flex flex-col bg-surface-primary p-space-md rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.98]">
+<div class="flex items-center justify-between mb-2">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/20 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">group</span>
+</div>
+<span class="font-label-badge text-label-badge bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">+38 this wk</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text">Customers</span>
+<span class="font-price-md text-price-md text-on-surface font-bold mt-0.5 tracking-tight">423</span>
+</div>
+</div>
+<!-- Quick Action Command Strip -->
+<div class="flex flex-col gap-2">
+<span class="font-label-ui text-label-ui text-muted-text uppercase tracking-wider font-semibold">Quick Actions</span>
+<div class="grid grid-cols-3 gap-space-xs">
+<button class="flex flex-col items-center justify-center gap-1.5 bg-primary-container text-on-primary p-space-md rounded-xl shadow-md active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[22px]">add_circle</span>
+<span class="font-label-button text-label-button text-xs leading-none text-center">Add Product</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1.5 bg-surface-primary text-primary p-space-md rounded-xl shadow-sm active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+<span class="font-label-button text-label-button text-xs leading-none text-center text-on-surface">View Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-1.5 bg-surface-primary text-secondary p-space-md rounded-xl shadow-sm active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[22px]">tune</span>
+<span class="font-label-button text-label-button text-xs leading-none text-center text-on-surface">Settings</span>
+</button>
+</div>
+</div>
+<!-- Low Stock Alert Hub -->
+<div class="flex flex-col bg-surface-primary rounded-xl shadow-sm overflow-hidden">
+<!-- Crimson Alert Scrim Header -->
+<div class="bg-error text-on-error px-space-md py-2.5 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="font-label-button text-label-button text-xs uppercase tracking-wide">Low Stock Alert (3 items)</span>
+</div>
+<span class="font-label-badge text-label-badge bg-white/20 px-2 py-0.5 rounded-full font-bold">Action Req.</span>
+</div>
+<!-- Alert Items List -->
+<div class="p-space-md flex flex-col gap-2.5">
+<!-- Item 1 -->
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex items-center gap-2.5 min-w-0">
+<img class="w-10 h-10 rounded-lg object-cover bg-surface-container-highest shrink-0" data-alt="Close up studio shot of premium heavy cotton cobalt blue hoodie draped cleanly with tailored streetwear seams on crisp white backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtdrI5mGcmlbPgUUmDLEEAinB8L8lqV605w-n79FlM0Xpe6Qph6gsEzBoaOAThVoZebFXJue5MpbXQfqcyRY-fq69P9TrhMfLZnL9MREAoGcCW14I-jNgD2k1lzss-FICvUKatxr8yBxid5gB4xr23a4tjEa1lhCVlpbOpq1j2W2EKMy_WXvS7yUyFR6yDoSDpV4esI6j2QqrIV4FeS-QIjWjGwnrCDO6HjDdeXAA"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-xs text-on-surface truncate">Cobalt Hoodie (L)</span>
+<span class="font-body-sm text-body-sm text-xs text-muted-text">SKU: KNT-HD-09</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge text-status-warning bg-status-warning/15 px-2.5 py-1 rounded-full shrink-0 font-bold">2 left</span>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex items-center gap-2.5 min-w-0">
+<img class="w-10 h-10 rounded-lg object-cover bg-surface-container-highest shrink-0" data-alt="Technical olive green tactical cargo joggers laid flat showing deep zipper pockets and elastic ankle cuffs with high precision stitch work" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLDodbolKdyxkF1cPB8eohr6o-JbydXM0mKPgijCN4e4hRtFLaw04j5HjdDy0Ni_34RB0e1qFGkrsaHnAB7AkWMCu8haCfn9M0_z3iSkOzqS_ffIO_CCg6lrubIEyehc7b97rqsJD-jVid27w0G_-Nal3QKtvyfn4ugLfq41fRMsBrmCsuNojmQL5z2OtqKEkH5FMyz7-NWSvBamxLJ28Nr0ReipgRy-ZCcGTojrw"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-xs text-on-surface truncate">Cargo Joggers (Olive 32)</span>
+<span class="font-body-sm text-body-sm text-xs text-muted-text">SKU: KNT-CRG-32</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge text-status-warning bg-status-warning/15 px-2.5 py-1 rounded-full shrink-0 font-bold">3 left</span>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between bg-surface-container-low p-2.5 rounded-lg">
+<div class="flex items-center gap-2.5 min-w-0">
+<img class="w-10 h-10 rounded-lg object-cover bg-surface-container-highest shrink-0" data-alt="Jet black structured twill baseball cap with minimalist tonal 3D kinetic embroidery on clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNK4sSqb64DQxQbxwU7Mygzj-FsoAKG7adgU48fRO8ZHna4wsRYwk47myGlwQI3AN6ylF-TY16LXCxlsvY4PeJYN23ZWe2mV-5Ueff_nmLve0SDSBY2CH1vYoa7gUmfQiL2g1mDw7QKBU84O5m8cCywI5D5Bs_zXRkP-s4gkK0FwFN1qxFmU5OGg1KOHeek2TIlGnSn7EJhFwa23020gj-IcorSbkn7pcSURbZKAE"/>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-xs text-on-surface truncate">Twill Cap (Jet Black)</span>
+<span class="font-body-sm text-body-sm text-xs text-muted-text">SKU: KNT-CAP-01</span>
+</div>
+</div>
+<span class="font-label-badge text-label-badge text-status-sale bg-error-container text-on-error-container px-2.5 py-1 rounded-full shrink-0 font-bold">Out of Stock</span>
+</div>
+<button class="w-full mt-1 bg-surface-container hover:bg-surface-container-high text-primary font-label-button text-label-button text-xs py-2.5 rounded-lg flex items-center justify-center gap-1.5 transition-colors active:scale-[0.99]" type="button">
+<span>Manage Inventory</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Recent Orders Section -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">Recent Orders</h3>
+<span class="font-label-badge text-label-badge bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">Live</span>
+</div>
+<a class="font-label-button text-label-button text-xs text-primary hover:underline flex items-center gap-0.5" href="#">
+        See All
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</a>
+</div>
+<!-- Stacked Order Cards -->
+<div class="flex flex-col gap-2.5">
+<!-- Order 1 -->
+<a class="flex items-center justify-between bg-surface-primary p-space-md rounded-xl shadow-sm active:bg-surface-container-low transition-colors" href="#">
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-price-md text-price-md text-xs font-bold text-primary">#PK-2024-00847</span>
+<span class="font-label-badge text-label-badge bg-primary/10 text-primary px-2 py-0.5 rounded-full font-bold">Shipped</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-xs text-on-surface truncate">Hamza Tariq • Lahore</span>
+<span class="font-price-md text-price-md text-sm text-on-surface font-bold mt-1">Rs. 7,917</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</a>
+<!-- Order 2 -->
+<a class="flex items-center justify-between bg-surface-primary p-space-md rounded-xl shadow-sm active:bg-surface-container-low transition-colors" href="#">
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-price-md text-price-md text-xs font-bold text-primary">#PK-2024-00846</span>
+<span class="font-label-badge text-label-badge bg-secondary-container/30 text-secondary px-2 py-0.5 rounded-full font-bold">Confirmed</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-xs text-on-surface truncate">Zainab Raza • Karachi</span>
+<span class="font-price-md text-price-md text-sm text-on-surface font-bold mt-1">Rs. 5,498</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</a>
+<!-- Order 3 -->
+<a class="flex items-center justify-between bg-surface-primary p-space-md rounded-xl shadow-sm active:bg-surface-container-low transition-colors" href="#">
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-price-md text-price-md text-xs font-bold text-primary">#PK-2024-00845</span>
+<span class="font-label-badge text-label-badge bg-status-warning/15 text-status-warning px-2 py-0.5 rounded-full font-bold">Pending COD</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-xs text-on-surface truncate">Bilal Ahmed • Islamabad</span>
+<span class="font-price-md text-price-md text-sm text-on-surface font-bold mt-1">Rs. 3,499</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</a>
+<!-- Order 4 -->
+<a class="flex items-center justify-between bg-surface-primary p-space-md rounded-xl shadow-sm active:bg-surface-container-low transition-colors" href="#">
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-price-md text-price-md text-xs font-bold text-primary">#PK-2024-00844</span>
+<span class="font-label-badge text-label-badge bg-status-success/15 text-status-success px-2 py-0.5 rounded-full font-bold">Delivered</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-xs text-on-surface truncate">Ayesha Khan • Pindi</span>
+<span class="font-price-md text-price-md text-sm text-on-surface font-bold mt-1">Rs. 12,850</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Nationwide Delivery Logistics Pulse -->
+<div class="flex items-center gap-space-sm bg-surface-container-low px-space-md py-3 rounded-xl shadow-sm">
+<div class="relative flex items-center justify-center shrink-0">
+<span class="w-2.5 h-2.5 rounded-full bg-status-success"></span>
+<span class="absolute w-4 h-4 rounded-full bg-status-success/40 animate-ping"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-badge text-label-badge uppercase tracking-wider font-bold text-on-surface">Nationwide Logistics Pulse</span>
+<span class="font-body-sm text-body-sm text-xs text-muted-text truncate">TCS &amp; Leopards Hubs Normal • 99.2% COD Dispatch on schedule</span>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic subtle click wave feedback for dashboard tiles
+  document.querySelectorAll('button, a').forEach(el => {
+    el.addEventListener('touchstart', function() {
+      this.style.transform = 'scale(0.98)';
+    }, { passive: true });
+    el.addEventListener('touchend', function() {
+      this.style.transform = '';
+    }, { passive: true });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-primary/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center w-16 h-12 transition-colors text-primary font-semibold" data-path="admin-dashboard" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-ui text-label-ui text-[11px] leading-tight mt-0.5">Overview</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="admin---orders-list" href="#"><span class="material-symbols-outlined text-[22px]">local_mall</span><span class="font-label-ui text-label-ui text-[11px] leading-tight mt-0.5">Orders</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="admin---products-list" href="#"><span class="material-symbols-outlined text-[22px]">apparel</span><span class="font-label-ui text-label-ui text-[11px] leading-tight mt-0.5">Products</span></a><a class="flex flex-col items-center justify-center w-16 h-12 text-on-surface-variant hover:text-on-surface transition-colors" data-path="admin---add/edit-product" href="#"><span class="material-symbols-outlined text-[22px]">add_circle</span><span class="font-label-ui text-label-ui text-[11px] leading-tight mt-0.5">Add Item</span></a></div></nav></body></html>

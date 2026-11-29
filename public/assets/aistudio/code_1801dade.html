@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>KINETIC PK Admin</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary": "#006591", "error-container": "#ffdad6", "inverse-on-surface": "#eef0ff", "tertiary-fixed": "#dce3ec", "background": "#faf8ff", "on-surface-variant": "#434655", "tertiary-container": "#676e76", "on-secondary": "#ffffff", "outline": "#737686", "surface-bright": "#faf8ff", "surface-variant": "#dae2fd", "on-secondary-fixed-variant": "#004c6e", "outline-variant": "#c3c6d7", "error": "#ba1a1a", "on-error-container": "#93000a", "muted-text": "#64748B", "surface-container-lowest": "#ffffff", "status-success": "#16A34A", "primary": "#004ac6", "surface-primary": "#FFFFFF", "primary-fixed-dim": "#b4c5ff", "on-primary-fixed": "#00174b", "on-tertiary-fixed": "#151c23", "surface-tint": "#0053db", "inverse-primary": "#b4c5ff", "on-primary-fixed-variant": "#003ea8", "surface-container-high": "#e2e7ff", "on-secondary-container": "#004666", "surface-secondary": "#F8FAFF", "surface-container-highest": "#dae2fd", "status-warning": "#F59E0B", "inverse-surface": "#283044", "on-surface": "#131b2e", "primary-container": "#2563eb", "secondary-container": "#39b8fd", "status-sale": "#DC2626", "body-text": "#334155", "primary-hover": "#1D4ED8", "secondary-fixed-dim": "#89ceff", "brand-whatsapp": "#25D366", "on-primary-container": "#eeefff", "on-background": "#131b2e", "on-error": "#ffffff", "on-tertiary": "#ffffff", "on-primary": "#ffffff", "surface-container-low": "#f2f3ff", "tertiary": "#4e565d", "border-subtle": "#E2E8F0", "on-tertiary-container": "#eaf1fa", "on-secondary-fixed": "#001e2f", "surface": "#faf8ff", "tertiary-fixed-dim": "#c0c7d0", "on-tertiary-fixed-variant": "#40484f", "primary-fixed": "dbe1ff", "surface-container": "#eaedff", "surface-dim": "#d2d9f4", "secondary-fixed": "#c9e6ff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-2xl": "2.5rem", "space-sm": "0.5rem", "space-lg": "1rem", "margin-mobile": "1rem", "space-3xl": "5rem", "space-xs": "0.25rem", "margin": "2.5rem", "space-md": "0.75rem", "gutter-mobile": "0.75rem", "gutter": "1.25rem", "space-xl": "1.5rem" }, "fontFamily": { "headline-md": ["Space Grotesk"], "display-hero-mobile": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "label-ui": ["Inter"], "label-button": ["Space Grotesk"], "price-lg": ["Space Grotesk"], "label-badge": ["Inter"], "display-hero": ["Space Grotesk"], "price-md": ["Space Grotesk"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-sm": ["Space Grotesk"], "body-sm": ["Inter"], "headline-lg": ["Space Grotesk"], "headline-xl": ["Space Grotesk"] }, "fontSize": { "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "display-hero-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-ui": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "label-button": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "price-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "label-badge": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "price-md": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }] } } } };</script><style>@layer base { html, body { width: 100vw; margin: 0; padding: 0; } body { overscroll-behavior-y: none; } .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); } .pt-safe { padding-top: env(safe-area-inset-top, 0px); } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style></head><body class="bg-surface-secondary text-body-text font-body-md text-body-md flex flex-col min-h-full selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-primary/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Navigate Back" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container transition-colors" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight truncate max-w-[210px]">Admin   Order Detail</h1></div><div class="flex items-center gap-space-xs"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe px-margin-mobile bg-surface-secondary"><div class="flex flex-col w-full pb-8">
+<!-- Top Secondary Utility Bar -->
+<div class="flex items-center justify-between py-2 mb-3">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center justify-center w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-ui text-label-ui text-muted-text uppercase tracking-wider">Live Fulfillment</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Print Invoice" class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">print</span>
+</button>
+<button aria-label="Share details" class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">share</span>
+</button>
+<button aria-label="More options" class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-container-high active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Order Summary Hero Card -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-4 shadow-sm mb-4">
+<div class="absolute -right-10 -bottom-10 w-32 h-32 rounded-full bg-primary-fixed-dim/20 blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between mb-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-md text-headline-md text-on-surface">#PK-2024-00847</span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-badge text-label-badge uppercase tracking-wider">Shipped</span>
+</div>
+<p class="font-body-sm text-body-sm text-muted-text flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+          15 Nov 2024 • 04:32 PM
+        </p>
+</div>
+</div>
+<!-- Tracking Pill Indicator -->
+<div class="mt-3.5 p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-7 h-7 rounded-md bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-badge text-label-badge text-muted-text uppercase">Courier Partner</p>
+<p class="font-headline-sm text-headline-sm text-on-surface truncate">TCS Express #TCS-992014</p>
+</div>
+</div>
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface font-label-badge text-label-badge hover:bg-surface-container-high transition-colors" onclick="navigator.clipboard?.writeText('TCS-992014'); this.innerText='COPIED';" type="button">
+        COPY
+      </button>
+</div>
+</div>
+<!-- Status Quick-Action Card -->
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm mb-4">
+<div class="flex items-center justify-between mb-3">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Update Fulfillment Status</h2>
+<span class="font-label-badge text-label-badge text-primary px-2 py-0.5 rounded bg-primary-fixed/40">Syncs instantly</span>
+</div>
+<div class="space-y-3">
+<div class="relative">
+<select class="w-full h-12 pl-3 pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:outline-none focus:ring-0" id="statusSelect">
+<option value="processing">Processing • In Prep</option>
+<option selected="" value="shipped">Shipped • In Transit</option>
+<option value="delivered">Delivered • COD Received</option>
+<option value="returned">Returned to Origin</option>
+<option value="cancelled">Cancelled</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 pointer-events-none text-muted-text text-[20px]">expand_more</span>
+</div>
+<button class="w-full h-11 rounded-lg bg-primary-container text-on-primary-container font-label-button text-label-button shadow-sm hover:bg-primary-hover active:scale-[0.98] transition-all flex items-center justify-center gap-2" id="updateBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">sync_alt</span>
+        Update Status
+      </button>
+<!-- WhatsApp Express Ping -->
+<button class="w-full h-11 rounded-lg bg-brand-whatsapp text-on-primary font-label-button text-label-button shadow-sm hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2" type="button">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
+<path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.073-2.127-.52-1.833-.759-3.003-2.628-3.095-2.75-.09-.122-.74-1.002-.74-1.913 0-.911.477-1.356.647-1.536.17-.18.371-.225.495-.225.124 0 .248.001.356.006.115.005.27-.043.421.32.157.377.536 1.309.584 1.406.048.098.08.212.016.339-.064.128-.096.208-.192.32-.096.112-.202.25-.288.336-.096.096-.197.2-.085.392.112.192.497.82 1.066 1.326.732.652 1.349.853 1.541.949.192.096.304.08.416-.048.112-.128.48-.56.608-.752.128-.192.256-.16.432-.096.176.064 1.12.528 1.312.624.192.096.32.144.368.224.048.08.048.464-.096.869z"></path>
+</svg>
+        Send Update on WhatsApp
+      </button>
+</div>
+</div>
+<!-- Customer Information Card -->
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm mb-4">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">person_outline</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Customer Profile</h2>
+</div>
+<span class="font-label-badge text-label-badge text-status-success px-2 py-0.5 rounded bg-surface-container">Verified COD</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-badge text-label-badge text-muted-text uppercase">Full Name</p>
+<p class="font-headline-sm text-headline-sm text-on-surface">Hamza Tariq</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim/40 text-on-primary-fixed font-headline-sm text-headline-sm flex items-center justify-center">
+          HT
+        </div>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<div class="min-w-0 pr-2">
+<p class="font-label-badge text-label-badge text-muted-text uppercase">Contact Number</p>
+<p class="font-body-md text-body-md text-on-surface font-semibold truncate">+92 300 1234567</p>
+</div>
+<a class="h-8 px-2.5 rounded-md bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center gap-1 active:scale-95 transition-transform shrink-0" href="https://wa.me/923001234567" target="_blank">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+          WhatsApp
+        </a>
+</div>
+<div>
+<p class="font-label-badge text-label-badge text-muted-text uppercase">Email Address</p>
+<p class="font-body-sm text-body-sm text-on-surface">hamza.tariq@kineticpk.com</p>
+</div>
+<div>
+<p class="font-label-badge text-label-badge text-muted-text uppercase">Delivery Address</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-0.5 leading-snug">House 42, Street 11, DHA Phase 6, Lahore, Punjab (54000)</p>
+</div>
+<!-- Driver Delivery Note -->
+<div class="p-3 rounded-lg bg-surface-container-high/60 flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">sticky_note_2</span>
+<div class="min-w-0">
+<p class="font-label-badge text-label-badge text-secondary font-semibold uppercase">Rider Note</p>
+<p class="font-body-sm text-body-sm text-on-surface mt-0.5 italic">“Call before arriving at gate”</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Items in Package Card -->
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm mb-4">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">inventory_2</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Items in Package</h2>
+</div>
+<span class="font-label-badge text-label-badge text-muted-text">3 SKUs</span>
+</div>
+<div class="space-y-3">
+<!-- Item 1 -->
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-low">
+<img class="w-16 h-16 rounded-md object-cover shrink-0" data-alt="Athletic cobalt blue oversized fleece hoodie worn by an urban Pakistani male athlete against a minimalist brutalist concrete backdrop studio lighting studio aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAd7r2mEmxeCEmYtWddT-rkwXzOZqF_KMbXO2OzaZTG9mEapAKC-O67SGLAYzIr_30A2NtO4uvFYkOXxqCItK8nW9NNGuqN2ZmIMbWjplJoU5a_kK6VhgbdTthRF0KKZEmR0PC4bjguxtSbmyQ7TJtvlccmdcQjdwD1CRphSRrexNT4S2V2vYCT0D-59UPWGMsbqFxRELTdtWajmtfuo-iItLhjmSPS7GHjnkoDoqA"/>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Cobalt Hoodie</h3>
+<p class="font-body-sm text-body-sm text-muted-text">Size: L • Qty: 1</p>
+<p class="font-price-md text-price-md text-on-surface mt-0.5">Rs. 3,499</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-low">
+<img class="w-16 h-16 rounded-md object-cover shrink-0" data-alt="Tapered olive green tactical cargo joggers with reinforced utility pockets and structured athletic cuffs minimalist product photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG2PW7Ox0e3TQYNXLuwqe8UcOcEuDM5CHRTGk9fiFecjt4QdfJscaoPSCo2VwzdHJ9RTI2A7ueLuRuKBaDyPiI2tjOV9A0IJgFpCLfgBAE_mKSDOr1qUB83gNwanKkZy3qiea_h7F2ofsqIPQuSV5JZ3n36WT6flgY-JfTni0g_7OOa0yd-Q0VadF1y-uKXynYED6VHMLD9gqdph3AZYvLJZFYu9qbrSzD4ygc7BM"/>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Cargo Joggers</h3>
+<p class="font-body-sm text-body-sm text-muted-text">Olive 32 • Qty: 1</p>
+<p class="font-price-md text-price-md text-on-surface mt-0.5">Rs. 2,850</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-low">
+<img class="w-16 h-16 rounded-md object-cover shrink-0" data-alt="Structured premium black twill baseball cap with understated matte embroidery clean studio product shot high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRsIo8nhaEMfxj239QmewHe-6-6uJiVRyU8h11UJA5l25I-LycsV101btNly7rSofjsyAC5L6VFSVzKCH0rw8AQw5NOp0iPuRCIaoAC8lg7kLXv0Vami35zTqBYjrIPfysZj633V3e3yTPq-HgtgYODYNoW11dn3PzumEHGdX2s6oYGN9OnbIbGKCd-IEXAODC17zyNRSWv6FnZDno3Dh9RG01UHTbrYdOIbVhkaI"/>
+<div class="flex-1 min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Twill Cap</h3>
+<p class="font-body-sm text-body-sm text-muted-text">Black • Qty: 1</p>
+<p class="font-price-md text-price-md text-on-surface mt-0.5">Rs. 1,450</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Price Breakdown Card -->
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm mb-4">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Payment Summary</h2>
+</div>
+<div class="space-y-2 text-on-surface">
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-muted-text">Subtotal</span>
+<span>Rs. 7,799</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-muted-text">Discount (Voucher)</span>
+<span class="text-status-sale font-medium">-Rs. 500</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-muted-text">Shipping (National COD)</span>
+<span class="text-status-success font-medium">Free</span>
+</div>
+<div class="mt-3 pt-3 flex items-center justify-between bg-surface-container-low p-3 rounded-lg">
+<div>
+<p class="font-label-badge text-label-badge text-muted-text uppercase">Collectible COD</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Due on Delivery</p>
+</div>
+<span class="font-price-lg text-price-lg text-primary">Rs. 7,299</span>
+</div>
+</div>
+</div>
+<!-- Audit Log Snippet -->
+<div class="rounded-xl bg-surface-container-lowest p-4 shadow-sm">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">history</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Fulfillment Audit</h2>
+</div>
+<span class="font-label-badge text-label-badge text-muted-text">2 Records</span>
+</div>
+<div class="space-y-3 relative pl-4 before:content-[''] before:absolute before:left-1.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-surface-container">
+<div class="relative flex items-start gap-3">
+<span class="w-3 h-3 rounded-full bg-primary mt-1 -ml-[19px] ring-4 ring-surface-container-lowest shrink-0"></span>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">Dispatched via TCS Logistics</p>
+<p class="font-label-badge text-label-badge text-muted-text">16 Nov • 10:15 AM by Operations Hub</p>
+</div>
+</div>
+<div class="relative flex items-start gap-3">
+<span class="w-3 h-3 rounded-full bg-surface-variant mt-1 -ml-[19px] ring-4 ring-surface-container-lowest shrink-0"></span>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-medium leading-snug">Order confirmed by Bilal</p>
+<p class="font-label-badge text-label-badge text-muted-text">15 Nov • 04:45 PM via Customer Care</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Quick status update feedback micro-interaction
+  const updateBtn = document.getElementById('updateBtn');
+  const statusSelect = document.getElementById('statusSelect');
+  if (updateBtn && statusSelect) {
+    updateBtn.addEventListener('click', () => {
+      const originalText = updateBtn.innerHTML;
+      updateBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span> Updating...';
+      updateBtn.disabled = true;
+      setTimeout(() => {
+        updateBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span> Updated Successfully';
+        updateBtn.classList.replace('bg-primary-container', 'bg-status-success');
+        setTimeout(() => {
+          updateBtn.innerHTML = originalText;
+          updateBtn.classList.replace('bg-status-success', 'bg-primary-container');
+          updateBtn.disabled = false;
+        }, 1600);
+      }, 700);
+    });
+  }
+</script></main></body></html>

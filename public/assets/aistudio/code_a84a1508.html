@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>KINETIC PK ADMIN</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error-container": "#ffdad6", "tertiary-fixed-dim": "#c0c7d0", "status-warning": "#F59E0B", "primary-fixed": "#dbe1ff", "surface-container-lowest": "#ffffff", "outline-variant": "#c3c6d7", "secondary-fixed-dim": "#89ceff", "brand-whatsapp": "#25D366", "tertiary": "#4e565d", "on-tertiary-fixed": "#151c23", "tertiary-fixed": "#dce3ec", "on-surface-variant": "#434655", "surface-secondary": "#F8FAFF", "on-error": "#ffffff", "on-secondary-fixed": "#001e2f", "on-error-container": "#93000a", "surface-bright": "#faf8ff", "on-secondary-fixed-variant": "#004c6e", "tertiary-container": "#676e76", "on-surface": "#131b2e", "secondary": "#006591", "surface-tint": "#0053db", "surface-dim": "#d2d9f4", "surface-container-high": "#e2e7ff", "on-background": "#131b2e", "outline": "#737686", "surface-primary": "#FFFFFF", "on-primary-fixed-variant": "#003ea8", "primary-fixed-dim": "#b4c5ff", "surface-container": "#eaedff", "status-success": "#16A34A", "primary-container": "#2563eb", "inverse-primary": "#b4c5ff", "inverse-surface": "#283044", "surface-container-low": "#f2f3ff", "on-secondary": "#ffffff", "surface": "#faf8ff", "on-tertiary-fixed-variant": "#40484f", "primary-hover": "#1D4ED8", "secondary-fixed": "#c9e6ff", "surface-variant": "#dae2fd", "on-primary": "#ffffff", "on-tertiary-container": "#eaf1fa", "on-primary-container": "#eeefff", "inverse-on-surface": "#eef0ff", "secondary-container": "#39b8fd", "on-secondary-container": "#004666", "body-text": "#334155", "background": "#faf8ff", "error": "#ba1a1a", "on-primary-fixed": "#00174b", "muted-text": "#64748B", "status-sale": "#DC2626", "border-subtle": "#E2E8F0", "primary": "#004ac6", "on-tertiary": "#ffffff", "surface-container-highest": "#dae2fd" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.25rem", "margin": "2.5rem", "margin-mobile": "1rem", "space-2xl": "2.5rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "space-3xl": "5rem", "space-sm": "0.5rem", "space-lg": "1rem", "space-md": "0.75rem", "space-xl": "1.5rem" }, "fontFamily": { "headline-xl": ["Space Grotesk"], "label-button": ["Space Grotesk"], "body-sm": ["Inter"], "label-badge": ["Inter"], "headline-sm": ["Space Grotesk"], "display-hero-mobile": ["Space Grotesk"], "body-lg": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Space Grotesk"], "display-hero": ["Space Grotesk"], "price-lg": ["Space Grotesk"], "label-ui": ["Inter"], "headline-md": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "price-md": ["Space Grotesk"] }, "fontSize": { "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-button": ["15px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}], "label-badge": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}], "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "display-hero-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}], "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "display-hero": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700"}], "price-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "label-ui": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "headline-xl-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "price-md": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface-secondary text-body-text font-body-md text-body-md min-h-full flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-primary/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><button aria-label="Open Admin Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight leading-none">KINETIC PK ADMIN</span><span class="font-label-badge text-label-badge text-muted-text tracking-wider uppercase mt-0.5">Settings</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-status-sale ring-2 ring-surface-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface-secondary"><div class="flex flex-col w-full pb-8">
+<!-- Sticky Sub-Header with Global Counter & Primary Action -->
+<div class="px-margin-mobile pt-3 pb-3 bg-surface-primary shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<h1 class="font-headline-sm text-headline-sm text-on-surface">Homepage Banners</h1>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-badge text-label-badge font-semibold">4 Active</span>
+</div>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary text-on-primary active:scale-95 transition-transform shadow-[0_4px_14px_rgba(37,99,235,0.25)]" id="openDrawerBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="font-label-button text-label-button text-[13px]">Add Banner</span>
+</button>
+</div>
+<!-- Segmented Type Selector Chips -->
+<div class="px-margin-mobile pt-3 pb-2 overflow-x-auto no-scrollbar flex items-center gap-2">
+<button class="tab-pill active-tab flex-shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-badge text-label-badge tracking-normal transition-all shadow-sm flex items-center gap-1.5" data-tab="all" type="button">
+<span>All Banners</span>
+<span class="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center text-[10px]">4</span>
+</button>
+<button class="tab-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-badge text-label-badge tracking-normal transition-all flex items-center gap-1.5" data-tab="hero" type="button">
+<span>Hero Carousel</span>
+<span class="px-1 rounded-full bg-surface-container-lowest text-muted-text text-[10px]">2</span>
+</button>
+<button class="tab-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-badge text-label-badge tracking-normal transition-all flex items-center gap-1.5" data-tab="mid" type="button">
+<span>Mid Banners</span>
+<span class="px-1 rounded-full bg-surface-container-lowest text-muted-text text-[10px]">1</span>
+</button>
+<button class="tab-pill flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-badge text-label-badge tracking-normal transition-all flex items-center gap-1.5" data-tab="promos" type="button">
+<span>Promos</span>
+<span class="px-1 rounded-full bg-surface-container-lowest text-muted-text text-[10px]">1</span>
+</button>
+</div>
+<!-- Live Sort / Re-order Notice -->
+<div class="px-margin-mobile my-2 flex items-center justify-between">
+<div class="flex items-center gap-1 text-muted-text">
+<span class="material-symbols-outlined text-[16px]">drag_indicator</span>
+<span class="font-label-badge text-label-badge text-tertiary">Long press &amp; drag handle to reorder live store display</span>
+</div>
+<span class="font-label-badge text-label-badge text-primary font-semibold">Storefront Sync: Live</span>
+</div>
+<!-- Banners List -->
+<div class="px-margin-mobile flex flex-col gap-3.5">
+<!-- BANNER CARD 1: Hero Carousel #1 -->
+<div class="relative bg-surface-primary rounded-xl shadow-[0_4px_20px_-2px_rgba(37,99,235,0.08)] overflow-hidden transition-all duration-200" id="card-hero-1">
+<!-- Media Thumbnail Preview with Overlay Badges -->
+<div class="relative w-full h-44 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="High-fashion South Asian male model in sleek cobalt blue modern sherwani fusion jacket standing against a pristine architectural concrete backdrop with moody editorial cinematic lighting and minimalist street vibes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6lEN94itVDr32yPSG2el4paRnJavmGDi1bwArcArEDFs7cTL_ixuKGvDLzbJVFpkbkgq-CKOH4KW4_wSHdwudCs3Bmey34feCMIcd2x3svz3pY6EwbItH7TjVyVWjaOIBDo0_IEqBIrShit-0BMcjTzNwZIuZBJt17lkHIoFbneVXR_FVPcT9lRp1f_Tppc3Cnp0aIRDqz33VpQhQ0porvT1RnE8qYZkdDUD-4tw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/10 flex flex-col justify-between p-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-headline-sm text-[11px] tracking-wide shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">view_carousel</span> #1 (Hero)
+            </span>
+<div class="flex items-center gap-1 bg-surface-primary/90 backdrop-blur-md px-2 py-1 rounded-lg shadow-sm">
+<span class="w-2 h-2 rounded-full bg-status-success animate-pulse"></span>
+<span class="font-label-badge text-label-badge text-on-surface">Imp: 14.8k</span>
+</div>
+</div>
+<div class="flex flex-col text-white">
+<span class="font-label-badge text-label-badge text-primary-fixed uppercase tracking-wider">Winter 2025 Hero Drop</span>
+<h3 class="font-headline-md text-headline-md text-white drop-shadow-sm leading-tight">Shop the Latest Fashion</h3>
+<span class="font-body-sm text-[12px] text-surface-container-high opacity-90 truncate mt-0.5">Target: /collections/winter-2025</span>
+</div>
+</div>
+</div>
+<!-- Action Previews & Controls -->
+<div class="p-3 bg-surface-primary flex flex-col gap-3">
+<!-- Embedded CTA Previews -->
+<div class="flex items-center gap-2">
+<div class="flex-1 py-1.5 px-3 rounded-lg bg-primary text-on-primary font-label-button text-[12px] text-center truncate shadow-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">shopping_bag</span> Shop Now
+          </div>
+<div class="flex-1 py-1.5 px-3 rounded-lg bg-brand-whatsapp text-white font-label-button text-[12px] text-center truncate shadow-sm flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[15px]">chat</span> WhatsApp Fast Buy
+          </div>
+</div>
+<!-- Management Bar -->
+<div class="flex items-center justify-between pt-1 border-t-0 bg-surface-container-low rounded-lg p-2">
+<!-- Active State Toggle -->
+<div class="flex items-center gap-2">
+<button aria-checked="true" class="toggle-btn w-10 h-6 bg-primary rounded-full relative transition-colors focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-4 h-4 bg-white rounded-full absolute top-1 right-1 transition-transform shadow-sm"></span>
+</button>
+<span class="font-label-badge text-label-badge text-on-surface font-semibold toggle-label">Active (Live)</span>
+</div>
+<!-- Secondary Actions -->
+<div class="flex items-center gap-1">
+<button aria-label="Edit Banner" class="w-8 h-8 rounded-lg bg-surface-primary text-on-surface-variant flex items-center justify-center active:scale-95 shadow-sm hover:text-primary transition-colors" onclick="openDrawerWithData('Winter 2025 Hero Drop', 'Shop the Latest Fashion', 'Shop Now', '/collections/winter-2025', 'Hero Slide 1')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Duplicate" class="w-8 h-8 rounded-lg bg-surface-primary text-on-surface-variant flex items-center justify-center active:scale-95 shadow-sm hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+</button>
+<button aria-label="Delete Banner" class="w-8 h-8 rounded-lg bg-error-container text-error flex items-center justify-center active:scale-95 shadow-sm hover:bg-error hover:text-on-error transition-all" onclick="deleteCard('card-hero-1')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-muted-text cursor-grab active:cursor-grabbing ml-0.5">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BANNER CARD 2: Men's Technical Collection -->
+<div class="relative bg-surface-primary rounded-xl shadow-[0_4px_20px_-2px_rgba(37,99,235,0.08)] overflow-hidden transition-all duration-200" id="card-promo-2">
+<div class="relative w-full h-36 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Athletic menswear collection lookbook shot featuring runner in technical reflective nylon training hoodie and tailored joggers in Lahore urban gym setting with subtle vibrant blue architectural accent lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv3r3R2NsnTGyWj8Eq7xtk9XC7SXgGYqrMWLkicp9FXV2NxPZp9n6XtMOMdgzwGYVHziP7qcXXcmi_ZYJ6dxFuDUEETmuzhc1Kj3D2Nb91Lt1UmGp3ZtsAn0au7IUVt0RPN54XARTtnJLPEu8qagwtXSdNiQF_6y6B-9-kZ_BSuhYwHn77ZQ3q102Z-IH1DZbAxTKF9n8C8bggcwhhnY_N0HH4jB6K30kgQtfU8ME"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-between p-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-headline-sm text-[11px] tracking-wide shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">local_offer</span> #2 (Promo)
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-primary/90 text-on-surface font-label-badge text-label-badge font-semibold">CTR: 4.2%</span>
+</div>
+<div class="flex flex-col text-white">
+<span class="font-label-badge text-label-badge text-secondary-fixed uppercase tracking-wider">Performance Series</span>
+<h3 class="font-headline-sm text-headline-sm text-white drop-shadow-sm">Shop Men's Collection</h3>
+<span class="font-body-sm text-[12px] text-surface-variant truncate">Target: /collections/men</span>
+</div>
+</div>
+</div>
+<div class="p-3 bg-surface-primary flex items-center justify-between">
+<!-- Active Toggle -->
+<div class="flex items-center gap-2">
+<button aria-checked="true" class="toggle-btn w-10 h-6 bg-primary rounded-full relative transition-colors focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-4 h-4 bg-white rounded-full absolute top-1 right-1 transition-transform shadow-sm"></span>
+</button>
+<div class="flex flex-col">
+<span class="font-label-badge text-label-badge text-on-surface font-semibold toggle-label">Active</span>
+<span class="font-body-sm text-[11px] text-muted-text">Mid-grid banner</span>
+</div>
+</div>
+<!-- Controls -->
+<div class="flex items-center gap-1">
+<button aria-label="Edit Banner" class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center active:scale-95 shadow-sm hover:text-primary transition-colors" onclick="openDrawerWithData('Men\'s Technical Collection', 'Shop Men\'s Collection', 'Explore Drop', '/collections/men', 'Mid-page')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Delete Banner" class="w-8 h-8 rounded-lg bg-error-container text-error flex items-center justify-center active:scale-95 shadow-sm hover:bg-error hover:text-on-error transition-all" onclick="deleteCard('card-promo-2')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-muted-text cursor-grab active:cursor-grabbing ml-0.5">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BANNER CARD 3: Cash on Delivery Value Banner -->
+<div class="relative bg-surface-primary rounded-xl shadow-[0_4px_20px_-2px_rgba(37,99,235,0.08)] overflow-hidden transition-all duration-200" id="card-cod-3">
+<!-- Blue Gradient Brand Card Preview -->
+<div class="relative w-full h-28 bg-gradient-to-r from-primary to-secondary p-3.5 flex items-center justify-between text-on-primary">
+<div class="flex flex-col max-w-[70%]">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="px-2 py-0.5 rounded-full bg-white/20 text-white font-label-badge text-[10px] tracking-wider uppercase backdrop-blur-sm">Regional Trust</span>
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">verified</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-white leading-tight">Cash on Delivery Across Pakistan</h4>
+<span class="font-body-sm text-[12px] text-primary-fixed mt-0.5">Free 3-day express shipping • Inspect before pay</span>
+</div>
+<div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center text-white shadow-inner">
+<span class="material-symbols-outlined text-[28px]">local_shipping</span>
+</div>
+</div>
+<div class="p-3 bg-surface-primary flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button aria-checked="true" class="toggle-btn w-10 h-6 bg-primary rounded-full relative transition-colors focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-4 h-4 bg-white rounded-full absolute top-1 right-1 transition-transform shadow-sm"></span>
+</button>
+<div class="flex flex-col">
+<span class="font-label-badge text-label-badge text-on-surface font-semibold toggle-label">Active (Global Ticker)</span>
+<span class="font-body-sm text-[11px] text-muted-text">Cart &amp; Checkout Display</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Banner" class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center active:scale-95 shadow-sm hover:text-primary transition-colors" onclick="openDrawerWithData('Cash on Delivery Banner', 'Cash on Delivery Across Pakistan', 'Learn More', '/shipping-policy', 'Checkout Banner')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Delete Banner" class="w-8 h-8 rounded-lg bg-error-container text-error flex items-center justify-center active:scale-95 shadow-sm hover:bg-error hover:text-on-error transition-all" onclick="deleteCard('card-cod-3')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-muted-text cursor-grab active:cursor-grabbing ml-0.5">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BANNER CARD 4: Flash Weekend Clearance (Draft/Scheduled) -->
+<div class="relative bg-surface-primary rounded-xl shadow-[0_4px_20px_-2px_rgba(37,99,235,0.08)] overflow-hidden transition-all duration-200" id="card-flash-4">
+<div class="relative w-full h-32 bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover opacity-80" data-alt="Minimalist flat lay of premium Pakistan handcrafted leather sneakers and accessories with sharp geometric shadows and cobalt accents on clean stone surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN6hgwVfLf-BgazfKEaBHuNDsmC5dIozxJ4AH5xkkJwbCSnpKliUcCKbA9SddQtF1xTAfxJGIbu9HJlcTTZVhJV3pWdMkKSVF5IAe_guVSK9GwcKaoyc6z4L1vQrOIxHbnZCYFT3w0QkG0Y0g4L1zBzBfb30qh1OVVYlXCuQZRRMxEOH71xXuXzx51wc1h78UZbD_cXfKDrlGe0rhJwdm75w54dt59DFfQ7NqChJA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-between p-3">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-status-sale text-white font-headline-sm text-[11px] tracking-wide shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span> Flash Sale
+            </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high/90 text-on-surface-variant font-label-badge text-label-badge font-semibold">Scheduled: Fri 00:00</span>
+</div>
+<div class="flex flex-col text-white">
+<span class="font-label-badge text-label-badge text-primary-fixed-dim uppercase tracking-wider">Weekend Special</span>
+<h3 class="font-headline-sm text-headline-sm text-white drop-shadow-sm">40% Off Footwear &amp; Bags</h3>
+</div>
+</div>
+</div>
+<div class="p-3 bg-surface-primary flex items-center justify-between">
+<div class="flex items-center gap-2">
+<button aria-checked="false" class="toggle-btn w-10 h-6 bg-surface-container-high rounded-full relative transition-colors focus:outline-none" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-4 h-4 bg-white rounded-full absolute top-1 left-1 transition-transform shadow-sm"></span>
+</button>
+<div class="flex flex-col">
+<span class="font-label-badge text-label-badge text-muted-text font-semibold toggle-label">Scheduled (Off)</span>
+<span class="font-body-sm text-[11px] text-muted-text">Auto-launches in 2d</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Edit Banner" class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface-variant flex items-center justify-center active:scale-95 shadow-sm hover:text-primary transition-colors" onclick="openDrawerWithData('Flash Weekend Clearance', '40% Off Footwear &amp; Bags', 'Shop Sale', '/sale', 'Hero Slide 2')" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button aria-label="Delete Banner" class="w-8 h-8 rounded-lg bg-error-container text-error flex items-center justify-center active:scale-95 shadow-sm hover:bg-error hover:text-on-error transition-all" onclick="deleteCard('card-flash-4')" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-muted-text cursor-grab active:cursor-grabbing ml-0.5">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Sheet / Drawer Modal Backdrop -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-sm z-40 hidden transition-opacity duration-300 opacity-0" id="drawerBackdrop" onclick="closeDrawer()"></div>
+<!-- Bottom Sheet Editor Drawer Container -->
+<div class="fixed bottom-0 inset-x-0 bg-surface-primary rounded-t-[24px] shadow-[0_-8px_32px_rgba(0,0,0,0.15)] z-50 transform translate-y-full transition-transform duration-300 ease-out max-h-[90vh] flex flex-col" id="editorDrawer">
+<!-- Drawer Drag Notch & Header -->
+<div class="pt-3 pb-2 px-margin-mobile flex flex-col items-center flex-shrink-0">
+<div class="w-12 h-1.5 rounded-full bg-surface-container-high mb-3"></div>
+<div class="w-full flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">layers</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface leading-tight" id="drawerTitle">Add / Edit Banner</h2>
+<p class="font-body-sm text-[12px] text-muted-text">Customize responsive storefront displays</p>
+</div>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center active:scale-90 transition-transform" onclick="closeDrawer()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Form Body -->
+<div class="p-margin-mobile overflow-y-auto flex-1 flex flex-col gap-4">
+<!-- Image Upload Dropzone Box -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold flex items-center justify-between">
+<span>Banner Asset (Mobile + Desktop 2:1)</span>
+<span class="font-label-badge text-label-badge text-primary">Recommended: 1200x600px</span>
+</label>
+<div class="relative w-full h-36 rounded-xl bg-surface-container-low flex flex-col items-center justify-center p-4 text-center cursor-pointer group active:scale-[0.99] transition-all overflow-hidden">
+<input class="absolute inset-0 opacity-0 cursor-pointer z-10" id="bannerFileInput" onchange="previewUploadedImage(this)" type="file"/>
+<div class="flex flex-col items-center gap-1 text-on-surface-variant" id="dropzoneEmpty">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-1 shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[22px]">cloud_upload</span>
+</div>
+<span class="font-label-button text-label-button text-[13px] text-primary font-medium">Click to upload <span class="text-body-text">or drag &amp; drop</span></span>
+<span class="font-body-sm text-[11px] text-muted-text">High-res WEBP, PNG, or JPG (Max 5MB)</span>
+</div>
+<div class="absolute inset-0 hidden" id="dropzonePreview">
+<img class="w-full h-full object-cover" data-alt="Dynamic banner preview showcasing modern Pakistani athleisure apparel with neon typography accents and clean lighting." id="previewImgTag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6OK_DoWYXe26i7jxa9Rqf8sOIzgNQhJjEL_dQ05cv6NPNLmGVLl_5fxT9AHII5jl29AIHK4htbTMRuIjA5TCLjY5H9cOJvYPDIISaO_0h7kbAQMTzfOMsJOQEg7teihdRIbIYu2mUAAZA45u59UcqK-XvyEXuSAykxJVbst9QsBimqZA0rx4-IAxWLyU6IqeAbjW7L8G9kTt3XfyY-8Yy1vwoelM6QX-STO4qqkY"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center gap-2">
+<span class="px-3 py-1 rounded-full bg-white/90 text-on-surface font-label-badge text-label-badge font-semibold backdrop-blur-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">sync</span> Replace Asset
+              </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Banner Title -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold" for="inputBannerTitle">Banner Heading</label>
+<div class="relative w-full">
+<input class="w-full h-12 px-4 rounded-xl bg-surface-primary text-on-surface font-body-md text-body-md focus:bg-surface-primary transition-all outline-none shadow-sm focus:shadow-[0_0_0_3px_rgba(37,99,235,0.18)]" id="inputBannerTitle" placeholder="e.g. Flash Weekend Sale" type="text" value="Shop the Latest Fashion"/>
+</div>
+</div>
+<!-- Subtitle Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold" for="inputBannerSubtitle">Campaign Tagline / Subtitle</label>
+<input class="w-full h-12 px-4 rounded-xl bg-surface-primary text-on-surface font-body-md text-body-md transition-all outline-none shadow-sm focus:shadow-[0_0_0_3px_rgba(37,99,235,0.18)]" id="inputBannerSubtitle" placeholder="e.g. Up to 50% Off Eid Essentials" type="text" value="Winter 2025 Luxury Drops &amp; Athleisure"/>
+</div>
+<!-- CTA Button Row (Text & Link Split) -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold" for="inputButtonText">Button Text</label>
+<input class="w-full h-12 px-4 rounded-xl bg-surface-primary text-on-surface font-body-md text-body-md transition-all outline-none shadow-sm focus:shadow-[0_0_0_3px_rgba(37,99,235,0.18)]" id="inputButtonText" placeholder="Shop Collection" type="text" value="Shop Now"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold" for="inputButtonLink">Destination URL</label>
+<input class="w-full h-12 px-4 rounded-xl bg-surface-primary text-on-surface font-body-md text-body-md transition-all outline-none shadow-sm focus:shadow-[0_0_0_3px_rgba(37,99,235,0.18)]" id="inputButtonLink" placeholder="/collections/sale" type="text" value="/collections/winter-2025"/>
+</div>
+</div>
+<!-- Quick Action Extras: WhatsApp Direct -->
+<div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-brand-whatsapp text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-badge text-label-badge text-on-surface font-semibold">Include WhatsApp Fast-Buy Button</span>
+<span class="font-body-sm text-[11px] text-muted-text">Direct 1-click consultation via official sales line</span>
+</div>
+</div>
+<button aria-checked="true" class="toggle-btn w-9 h-5 bg-primary rounded-full relative transition-colors" onclick="toggleSwitch(this)" role="switch" type="button">
+<span class="w-3.5 h-3.5 bg-white rounded-full absolute top-[3px] right-1 transition-transform shadow-sm"></span>
+</button>
+</div>
+<!-- Position Selector Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold" for="selectPosition">Placement Slot</label>
+<div class="relative w-full">
+<select class="w-full h-12 px-4 rounded-xl bg-surface-primary text-on-surface font-body-md text-body-md appearance-none transition-all outline-none shadow-sm focus:shadow-[0_0_0_3px_rgba(37,99,235,0.18)] cursor-pointer" id="selectPosition">
+<option value="Hero Slide 1">Hero Slide 1 (Primary Above Fold)</option>
+<option value="Hero Slide 2">Hero Slide 2 (Hero Rotation)</option>
+<option value="Mid-page">Mid-page Promotion Tile</option>
+<option value="Checkout Banner">Cart &amp; Trust Header</option>
+</select>
+<div class="absolute inset-y-0 right-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Schedule / Display Duration Helper -->
+<div class="p-3 rounded-xl bg-surface-secondary flex items-start gap-2.5 text-muted-text">
+<span class="material-symbols-outlined text-primary text-[20px] flex-shrink-0 mt-0.5">info</span>
+<span class="font-body-sm text-[12px] leading-relaxed">
+          Changes take effect instantly on the Kinetic PK mobile web client and native progressive web app. Cache revalidates within 60 seconds.
+        </span>
+</div>
+</div>
+<!-- Sticky Drawer Footer Action -->
+<div class="p-margin-mobile bg-surface-primary flex-shrink-0 shadow-[0_-4px_16px_rgba(0,0,0,0.04)] flex items-center gap-3">
+<button class="flex-1 h-12 rounded-xl bg-surface-container-high text-on-surface-variant font-label-button text-label-button active:scale-98 transition-transform" onclick="closeDrawer()" type="button">
+        Cancel
+      </button>
+<button class="flex-[2] h-12 rounded-xl bg-primary text-on-primary font-label-button text-label-button active:scale-98 transition-all shadow-[0_4px_20px_-2px_rgba(37,99,235,0.3)] flex items-center justify-center gap-2" onclick="saveBannerAction()" type="button">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Save Banner</span>
+</button>
+</div>
+</div>
+<!-- Toast Notification Feedback Container -->
+<div class="fixed top-20 inset-x-4 mx-auto max-w-sm bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-xl z-50 flex items-center justify-between pointer-events-none transition-all duration-300 opacity-0 transform -translate-y-4" id="toastNotification">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-status-success text-[20px]">check_circle</span>
+<span class="font-body-sm text-body-sm font-medium" id="toastMessage">Banner saved successfully!</span>
+</div>
+<span class="font-label-badge text-label-badge text-primary-fixed uppercase">Synced</span>
+</div>
+</div>
+<script>
+  // UI Interaction Scripts
+  function toggleSwitch(btn) {
+    const isChecked = btn.getAttribute('aria-checked') === 'true';
+    const dot = btn.querySelector('span');
+    const parentContainer = btn.closest('.flex');
+    const label = parentContainer ? parentContainer.querySelector('.toggle-label') : null;
+
+    if (isChecked) {
+      btn.setAttribute('aria-checked', 'false');
+      btn.classList.remove('bg-primary');
+      btn.classList.add('bg-surface-container-high');
+      if (dot) {
+        dot.classList.remove('right-1');
+        dot.classList.add('left-1');
+      }
+      if (label) {
+        label.textContent = 'Inactive (Hidden)';
+        label.classList.remove('text-on-surface');
+        label.classList.add('text-muted-text');
+      }
+      showToast('Banner visibility toggled to Inactive');
+    } else {
+      btn.setAttribute('aria-checked', 'true');
+      btn.classList.remove('bg-surface-container-high');
+      btn.classList.add('bg-primary');
+      if (dot) {
+        dot.classList.remove('left-1');
+        dot.classList.add('right-1');
+      }
+      if (label) {
+        label.textContent = 'Active (Live)';
+        label.classList.remove('text-muted-text');
+        label.classList.add('text-on-surface');
+      }
+      showToast('Banner visibility set to Active');
+    }
+  }
+
+  function deleteCard(cardId) {
+    const card = document.getElementById(cardId);
+    if (card) {
+      card.style.transform = 'scale(0.95)';
+      card.style.opacity = '0';
+      setTimeout(() => {
+        card.remove();
+        showToast('Banner removed from queue');
+      }, 200);
+    }
+  }
+
+  function openDrawerWithData(title, sub, btnText, link, position) {
+    document.getElementById('drawerTitle').textContent = 'Edit Banner';
+    document.getElementById('inputBannerTitle').value = title || '';
+    document.getElementById('inputBannerSubtitle').value = sub || '';
+    document.getElementById('inputButtonText').value = btnText || 'Shop Collection';
+    document.getElementById('inputButtonLink').value = link || '/collections';
+    
+    const posSelect = document.getElementById('selectPosition');
+    if (posSelect && position) {
+      for (let i = 0; i < posSelect.options.length; i++) {
+        if (posSelect.options[i].value.includes(position) || position.includes(posSelect.options[i].value)) {
+          posSelect.selectedIndex = i;
+          break;
+        }
+      }
+    }
+    openDrawer();
+  }
+
+  function openDrawer() {
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawer = document.getElementById('editorDrawer');
+    backdrop.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      backdrop.classList.remove('opacity-0');
+      backdrop.classList.add('opacity-100');
+      drawer.classList.remove('translate-y-full');
+      drawer.classList.add('translate-y-0');
+    });
+  }
+
+  function closeDrawer() {
+    const backdrop = document.getElementById('drawerBackdrop');
+    const drawer = document.getElementById('editorDrawer');
+    backdrop.classList.remove('opacity-100');
+    backdrop.classList.add('opacity-0');
+    drawer.classList.remove('translate-y-0');
+    drawer.classList.add('translate-y-full');
+    setTimeout(() => {
+      backdrop.classList.add('hidden');
+      document.getElementById('drawerTitle').textContent = 'Add / Edit Banner';
+    }, 300);
+  }
+
+  function previewUploadedImage(input) {
+    if (input.files && input.files[0]) {
+      const emptyState = document.getElementById('dropzoneEmpty');
+      const previewState = document.getElementById('dropzonePreview');
+      if (emptyState && previewState) {
+        emptyState.classList.add('hidden');
+        previewState.classList.remove('hidden');
+      }
+    }
+  }
+
+  function saveBannerAction() {
+    closeDrawer();
+    showToast('Banner successfully updated & live!');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toastNotification');
+    const msgElement = document.getElementById('toastMessage');
+    if (toast && msgElement) {
+      msgElement.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-4');
+      }, 2600);
+    }
+  }
+
+  // Filter Tabs Event Listeners
+  document.querySelectorAll('.tab-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.tab-pill').forEach(p => {
+        p.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        p.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+      this.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      this.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+      const filter = this.getAttribute('data-tab');
+      showToast(`Showing ${this.querySelector('span').textContent}`);
+    });
+  });
+
+  // Attach Add Button Trigger
+  const addBtn = document.getElementById('openDrawerBtn');
+  if (addBtn) {
+    addBtn.addEventListener('click', () => {
+      document.getElementById('drawerTitle').textContent = 'Add New Banner';
+      document.getElementById('inputBannerTitle').value = '';
+      document.getElementById('inputBannerSubtitle').value = '';
+      document.getElementById('inputButtonText').value = 'Shop Collection';
+      document.getElementById('inputButtonLink').value = '/';
+      const emptyState = document.getElementById('dropzoneEmpty');
+      const previewState = document.getElementById('dropzonePreview');
+      if (emptyState && previewState) {
+        emptyState.classList.remove('hidden');
+        previewState.classList.add('hidden');
+      }
+      openDrawer();
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-primary/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(37,99,235,0.06)]" data-active-classes="text-primary font-semibold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-badge text-label-badge">Overview</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="font-label-badge text-label-badge">Orders</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="products" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-badge text-label-badge">Products</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="categories" href="#"><span class="material-symbols-outlined text-[22px]">category</span><span class="font-label-badge text-label-badge">Items</span></a><a aria-current="page" class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 text-primary font-semibold" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span class="font-label-badge text-label-badge">Settings</span></a></div></nav></body></html>

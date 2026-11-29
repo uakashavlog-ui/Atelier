@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>KINETIC PK ADMIN</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error-container": "#ffdad6", "tertiary-fixed-dim": "#c0c7d0", "status-warning": "#F59E0B", "primary-fixed": "#dbe1ff", "surface-container-lowest": "#ffffff", "outline-variant": "#c3c6d7", "secondary-fixed-dim": "#89ceff", "brand-whatsapp": "#25D366", "tertiary": "#4e565d", "on-tertiary-fixed": "#151c23", "tertiary-fixed": "#dce3ec", "on-surface-variant": "#434655", "surface-secondary": "#F8FAFF", "on-error": "#ffffff", "on-secondary-fixed": "#001e2f", "on-error-container": "#93000a", "surface-bright": "#faf8ff", "on-secondary-fixed-variant": "#004c6e", "tertiary-container": "#676e76", "on-surface": "#131b2e", "secondary": "#006591", "surface-tint": "#0053db", "surface-dim": "#d2d9f4", "surface-container-high": "#e2e7ff", "on-background": "#131b2e", "outline": "#737686", "surface-primary": "#FFFFFF", "on-primary-fixed-variant": "#003ea8", "primary-fixed-dim": "#b4c5ff", "surface-container": "#eaedff", "status-success": "#16A34A", "primary-container": "#2563eb", "inverse-primary": "#b4c5ff", "inverse-surface": "#283044", "surface-container-low": "#f2f3ff", "on-secondary": "#ffffff", "surface": "#faf8ff", "on-tertiary-fixed-variant": "#40484f", "primary-hover": "#1D4ED8", "secondary-fixed": "#c9e6ff", "surface-variant": "#dae2fd", "on-primary": "#ffffff", "on-tertiary-container": "#eaf1fa", "on-primary-container": "#eeefff", "inverse-on-surface": "#eef0ff", "secondary-container": "#39b8fd", "on-secondary-container": "#004666", "body-text": "#334155", "background": "#faf8ff", "error": "#ba1a1a", "on-primary-fixed": "#00174b", "muted-text": "#64748B", "status-sale": "#DC2626", "border-subtle": "#E2E8F0", "primary": "#004ac6", "on-tertiary": "#ffffff", "surface-container-highest": "#dae2fd" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.25rem", "margin": "2.5rem", "margin-mobile": "1rem", "space-2xl": "2.5rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "space-3xl": "5rem", "space-sm": "0.5rem", "space-lg": "1rem", "space-md": "0.75rem", "space-xl": "1.5rem" }, "fontFamily": { "headline-xl": ["Space Grotesk"], "label-button": ["Space Grotesk"], "body-sm": ["Inter"], "label-badge": ["Inter"], "headline-sm": ["Space Grotesk"], "display-hero-mobile": ["Space Grotesk"], "body-lg": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Space Grotesk"], "display-hero": ["Space Grotesk"], "price-lg": ["Space Grotesk"], "label-ui": ["Inter"], "headline-md": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "price-md": ["Space Grotesk"] }, "fontSize": { "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-button": ["15px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}], "label-badge": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}], "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "display-hero-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}], "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "display-hero": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700"}], "price-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "label-ui": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "headline-xl-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "price-md": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface-secondary text-body-text font-body-md text-body-md min-h-full flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-primary/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><button aria-label="Open Admin Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight leading-none">KINETIC PK ADMIN</span><span class="font-label-badge text-label-badge text-muted-text tracking-wider uppercase mt-0.5">Settings</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-status-sale ring-2 ring-surface-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface-secondary"><div class="flex flex-col w-full px-margin-mobile pb-8 space-y-space-md">
+<!-- Header Bar -->
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-baseline gap-space-xs">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Customers</h1>
+<span class="font-label-badge text-label-badge text-primary bg-primary-fixed px-2 py-0.5 rounded-full">(423)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Export Customer CSV" class="w-10 h-10 rounded-xl bg-surface-primary flex items-center justify-center text-on-surface shadow-sm active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px] text-tertiary">download</span>
+</button>
+<button aria-label="Customer Filters" class="relative w-10 h-10 rounded-xl bg-surface-primary flex items-center justify-center text-on-surface shadow-sm active:scale-95 transition-all" type="button">
+<span class="material-symbols-outlined text-[20px] text-tertiary">tune</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary ring-2 ring-surface-primary"></span>
+</button>
+</div>
+</div>
+<!-- Search Input Bar -->
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-text text-[20px]">search</span>
+<input class="w-full h-12 pl-11 pr-10 bg-surface-primary rounded-xl text-on-surface placeholder:text-muted-text font-body-md text-body-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search customer name or phone 03XX..." type="text"/>
+<button aria-label="Scan Phone QR" class="absolute right-3 top-1/2 -translate-y-1/2 text-muted-text hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+</button>
+</div>
+<!-- City Filter Chips Carousel -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5 -mx-margin-mobile px-margin-mobile">
+<button class="flex-shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-badge text-label-badge flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" type="button">
+<span>All</span>
+<span class="bg-surface-primary/20 px-1.5 py-0.2 rounded-full text-[10px]">423</span>
+</button>
+<button class="flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-primary text-body-text font-label-badge text-label-badge flex items-center gap-1.5 shadow-sm hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span>Lahore</span>
+<span class="text-muted-text text-[10px]">162</span>
+</button>
+<button class="flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-primary text-body-text font-label-badge text-label-badge flex items-center gap-1.5 shadow-sm hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span>Karachi</span>
+<span class="text-muted-text text-[10px]">145</span>
+</button>
+<button class="flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-primary text-body-text font-label-badge text-label-badge flex items-center gap-1.5 shadow-sm hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span>Islamabad</span>
+<span class="text-muted-text text-[10px]">78</span>
+</button>
+<button class="flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-primary text-body-text font-label-badge text-label-badge flex items-center gap-1.5 shadow-sm hover:bg-surface-container active:scale-95 transition-all" type="button">
+<span>Rawalpindi</span>
+<span class="text-muted-text text-[10px]">38</span>
+</button>
+</div>
+<!-- Customer Cards List -->
+<div class="flex flex-col space-y-space-md">
+<!-- Card 1: Hamza Tariq (VIP Insider) -->
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm space-y-space-sm transition-all hover:shadow-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative flex-shrink-0">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary">
+              HT
+            </div>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-primary flex items-center justify-center text-on-primary shadow">
+<span class="material-symbols-outlined text-[11px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Hamza Tariq</h2>
+<span class="bg-primary/10 text-primary font-label-badge text-label-badge px-2 py-0.5 rounded-full flex-shrink-0">VIP Insider</span>
+</div>
+<div class="flex items-center gap-1 text-muted-text font-body-sm text-body-sm mt-0.5 truncate">
+<span class="material-symbols-outlined text-[15px] flex-shrink-0 text-secondary">location_on</span>
+<span class="truncate">Lahore (DHA Phase 6)</span>
+</div>
+</div>
+</div>
+<a aria-label="Contact Hamza Tariq on WhatsApp" class="w-10 h-10 rounded-full bg-brand-whatsapp/15 flex items-center justify-center text-brand-whatsapp active:scale-90 transition-transform flex-shrink-0" href="https://wa.me/923001234567">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+</div>
+<!-- Contact Info Pill -->
+<div class="flex items-center justify-between py-1.5 px-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm">
+<span class="text-tertiary font-label-ui text-label-ui font-medium">+92 300 1234567</span>
+<span class="text-status-success font-label-badge text-label-badge flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+          Active COD Carrier
+        </span>
+</div>
+<!-- Metrics Row Bento -->
+<div class="grid grid-cols-3 gap-2 pt-1 text-center">
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-muted-text uppercase">Orders</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">14</span>
+</div>
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-muted-text uppercase">Total Spent</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 84,200</span>
+</div>
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-status-success uppercase">COD Trust</span>
+<span class="font-headline-sm text-headline-sm text-status-success">100%</span>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-1 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-muted-text">Last dispatch: 2 days ago</span>
+<button class="font-label-button text-label-button text-primary flex items-center gap-0.5 hover:gap-1.5 transition-all active:scale-95" type="button">
+<span>View Order History</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Zainab Raza (COD Verified) -->
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm space-y-space-sm transition-all hover:shadow-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-secondary flex-shrink-0">
+            ZR
+          </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Zainab Raza</h2>
+<span class="bg-status-success/15 text-status-success font-label-badge text-label-badge px-2 py-0.5 rounded-full flex-shrink-0">COD Verified</span>
+</div>
+<div class="flex items-center gap-1 text-muted-text font-body-sm text-body-sm mt-0.5 truncate">
+<span class="material-symbols-outlined text-[15px] flex-shrink-0 text-secondary">location_on</span>
+<span class="truncate">Karachi (Clifton Block 4)</span>
+</div>
+</div>
+</div>
+<a aria-label="Contact Zainab Raza on WhatsApp" class="w-10 h-10 rounded-full bg-brand-whatsapp/15 flex items-center justify-center text-brand-whatsapp active:scale-90 transition-transform flex-shrink-0" href="https://wa.me/923219876543">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+</div>
+<!-- Contact Info Pill -->
+<div class="flex items-center justify-between py-1.5 px-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm">
+<span class="text-tertiary font-label-ui text-label-ui font-medium">+92 321 9876543</span>
+<span class="text-primary font-label-badge text-label-badge">Trax Delivery ID #884</span>
+</div>
+<!-- Metrics Row Bento -->
+<div class="grid grid-cols-2 gap-2 pt-1 text-center">
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-muted-text uppercase">Orders</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">8 Orders</span>
+</div>
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-muted-text uppercase">Lifetime Spent</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 42,900</span>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-1 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-muted-text">Zero returns record</span>
+<button class="font-label-button text-label-button text-primary flex items-center gap-0.5 hover:gap-1.5 transition-all active:scale-95" type="button">
+<span>View Profile</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Bilal Ahmed (1 Pending COD Verification) -->
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm space-y-space-sm transition-all hover:shadow-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-tertiary flex-shrink-0">
+            BA
+          </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Bilal Ahmed</h2>
+<span class="bg-status-warning/15 text-status-warning font-label-badge text-label-badge px-2 py-0.5 rounded-full flex-shrink-0 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">schedule</span>
+                1 Pending COD Verification
+              </span>
+</div>
+<div class="flex items-center gap-1 text-muted-text font-body-sm text-body-sm mt-0.5 truncate">
+<span class="material-symbols-outlined text-[15px] flex-shrink-0 text-secondary">location_on</span>
+<span class="truncate">Islamabad (F-7 Markaz)</span>
+</div>
+</div>
+</div>
+<a aria-label="Contact Bilal Ahmed on WhatsApp" class="w-10 h-10 rounded-full bg-brand-whatsapp/15 flex items-center justify-center text-brand-whatsapp active:scale-90 transition-transform flex-shrink-0" href="https://wa.me/923335551234">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+</div>
+<!-- Contact Info Pill -->
+<div class="flex items-center justify-between py-1.5 px-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm">
+<span class="text-tertiary font-label-ui text-label-ui font-medium">+92 333 5551234</span>
+<button class="text-status-warning font-label-badge text-label-badge underline active:text-status-warning/80" type="button">Call to verify</button>
+</div>
+<!-- Metrics Row Bento -->
+<div class="grid grid-cols-2 gap-2 pt-1 text-center">
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-muted-text uppercase">Orders</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">5 Orders</span>
+</div>
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-muted-text uppercase">Lifetime Spent</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 26,450</span>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-1 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-muted-text">Order #9042 waiting review</span>
+<button class="font-label-button text-label-button text-primary flex items-center gap-0.5 hover:gap-1.5 transition-all active:scale-95" type="button">
+<span>Resolve COD</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Ayesha Khan -->
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm space-y-space-sm transition-all hover:shadow-md">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center font-headline-sm text-headline-sm text-primary flex-shrink-0">
+            AK
+          </div>
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Ayesha Khan</h2>
+<span class="bg-status-success/15 text-status-success font-label-badge text-label-badge px-2 py-0.5 rounded-full flex-shrink-0">Verified</span>
+</div>
+<div class="flex items-center gap-1 text-muted-text font-body-sm text-body-sm mt-0.5 truncate">
+<span class="material-symbols-outlined text-[15px] flex-shrink-0 text-secondary">location_on</span>
+<span class="truncate">Rawalpindi (Bahria Phase 4)</span>
+</div>
+</div>
+</div>
+<a aria-label="Contact Ayesha Khan on WhatsApp" class="w-10 h-10 rounded-full bg-brand-whatsapp/15 flex items-center justify-center text-brand-whatsapp active:scale-90 transition-transform flex-shrink-0" href="https://wa.me/923451122334">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">chat</span>
+</a>
+</div>
+<!-- Contact Info Pill -->
+<div class="flex items-center justify-between py-1.5 px-3 bg-surface-container-low rounded-lg font-body-sm text-body-sm">
+<span class="text-tertiary font-label-ui text-label-ui font-medium">+92 345 1122334</span>
+<span class="text-muted-text font-label-badge text-label-badge">TCS Express User</span>
+</div>
+<!-- Metrics Row Bento -->
+<div class="grid grid-cols-2 gap-2 pt-1 text-center">
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-muted-text uppercase">Orders</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">7 Orders</span>
+</div>
+<div class="bg-surface-secondary p-2 rounded-lg">
+<span class="block font-label-badge text-label-badge text-muted-text uppercase">Lifetime Spent</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 38,120</span>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-1 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-muted-text">Repeat buyer · Luxury Prêt</span>
+<button class="font-label-button text-label-button text-primary flex items-center gap-0.5 hover:gap-1.5 transition-all active:scale-95" type="button">
+<span>View Profile</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Sticky Quick Summary Footer Pill -->
+<div class="sticky bottom-2 z-20 w-full pt-2">
+<div class="mx-auto w-full bg-surface-primary/95 backdrop-blur-md rounded-2xl shadow-lg px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-tight">423 Customers</span>
+<span class="font-label-badge text-label-badge text-muted-text">Across Pakistan</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 bg-status-success/15 px-3 py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px] text-status-success">verified_user</span>
+<span class="font-headline-sm text-headline-sm text-status-success">91.7%</span>
+<span class="font-label-badge text-label-badge text-status-success">COD Reliable</span>
+</div>
+</div>
+</div>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-primary/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(37,99,235,0.06)]" data-active-classes="text-primary font-semibold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-badge text-label-badge">Overview</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="font-label-badge text-label-badge">Orders</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="products" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-badge text-label-badge">Products</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="categories" href="#"><span class="material-symbols-outlined text-[22px]">category</span><span class="font-label-badge text-label-badge">Items</span></a><a aria-current="page" class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 text-primary font-semibold" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span class="font-label-badge text-label-badge">Settings</span></a></div></nav></body></html>

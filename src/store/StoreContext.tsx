@@ -1,0 +1,576 @@
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import { calculateCartTotals, CartTotals } from '../lib/cartMath';
+import {
+  fetchSiteSettings,
+  fetchWishlistIds,
+  loginCustomerDemo,
+  registerCustomerDemo,
+  toggleWishlistDb,
+  updateCustomerProfileDemo,
+  updateSiteSettings,
+  validateCouponRpc,
+} from '../services/storeBackend';
+import { SEED_SETTINGS } from '../services/seedData';
+import { CartItem, Profile, SiteSettings } from '../types/database';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
+
+export type ToastType = 'success' | 'error' | 'info';
+
+export interface ToastItem {
+  id: string;
+  message: string;
+  type: ToastType;
+}
+
+interface AppliedCouponState {
+  code: string;
+  discount: number;
+  message: string;
+}
+
+const CART_KEY = 'pk_fashion_cart_v1';
+const COUPON_KEY = 'pk_fashion_coupon_v1';
+const CUSTOMER_KEY = 'pk_fashion_customer_v1';
+
+interface StoreContextValue {
+  // Settings
+  settings: SiteSettings;
+  settingsLoading: boolean;
+  refreshSettings: () => Promise<void>;
+  saveSettings: (patch: Partial<SiteSettings>) => Promise<SiteSettings>;
+  brandDisplayName: string;
+
+  // Toasts
+  toasts: ToastItem[];
+  showToast: (message: string, type?: ToastType) => void;
+  dismissToast: (id: string) => void;
+
+  // Cart
+  cartItems: CartItem[];
+  cartCount: number;
+  cartBounceKey: number;
+  appliedCoupon: AppliedCouponState | null;
+  cartTotals: CartTotals;
+  addToCart: (item: CartItem) => void;
+  updateCartQuantity: (productId: string, size: string, color: string, quantity: number) => void;
+  removeFromCart: (productId: string, size: string, color: string) => void;
+  clearCart: () => void;
+  applyCouponCode: (code: string) => Promise<{ valid: boolean; message: string }>;
+  removeCouponCode: () => void;
+
+  // Customer Auth & Wishlist
+  customer: Profile | null;
+  wishlistIds: string[];
+  wishlistBounceKey: number;
+  pendingWishlistProductId: string | null;
+  setPendingWishlistProductId: (id: string | null) => void;
+  loginCustomer: (email: string, password?: string) => Promise<Profile>;
+  registerCustomer: (params: {
+    fullName: string;
+    email: string;
+    phone: string;
+    password?: string;
+  }) => Promise<Profile>;
+  logoutCustomer: () => Promise<void>;
+  updateCustomerProfile: (patch: Partial<Profile>) => Promise<Profile>;
+  toggleWishlist: (productId: string) => Promise<{ added: boolean; requiresAuth: boolean }>;
+
+  // Admin Auth (strictly in-memory Bearer token)
+  adminToken: string | null;
+  isAdminAuthenticated: boolean;
+  adminNeedsSetup: boolean;
+  adminStatusLoading: boolean;
+  refreshAdminAuthStatus: () => Promise<{ needsSetup: boolean }>;
+  setupAdminPassword: (password: string) => Promise<void>;
+  loginAdmin: (password: string) => Promise<void>;
+  logoutAdmin: () => void;
+
+  // Global Modals / Drawers
+  sizeGuideOpen: boolean;
+  setSizeGuideOpen: (open: boolean) => void;
+  aiStylistOpen: boolean;
+  aiStylistContextProduct: string | null;
+  openAiStylist: (productName?: string) => void;
+  closeAiStylist: () => void;
+}
+
+const StoreContext = createContext<StoreContextValue | null>(null);
+
+function readStoredJson<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const [settings, setSettings] = useState<SiteSettings>(SEED_SETTINGS);
+  const [settingsLoading, setSettingsLoading] = useState(true);
+
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+
+  const [cartItems, setCartItems] = useState<CartItem[]>(() =>
+    readStoredJson<CartItem[]>(CART_KEY, []),
+  );
+  const [appliedCoupon, setAppliedCoupon] = useState<AppliedCouponState | null>(() =>
+    readStoredJson<AppliedCouponState | null>(COUPON_KEY, null),
+  );
+  const [cartBounceKey, setCartBounceKey] = useState(0);
+
+  const [customer, setCustomer] = useState<Profile | null>(() =>
+    readStoredJson<Profile | null>(CUSTOMER_KEY, null),
+  );
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
+  const [wishlistBounceKey, setWishlistBounceKey] = useState(0);
+  const [pendingWishlistProductId, setPendingWishlistProductId] = useState<string | null>(null);
+
+  // Admin Bearer token lives ONLY in JS memory
+  const [adminToken, setAdminToken] = useState<string | null>(null);
+  const [adminNeedsSetup, setAdminNeedsSetup] = useState(false);
+  const [adminStatusLoading, setAdminStatusLoading] = useState(true);
+
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+  const [aiStylistOpen, setAiStylistOpen] = useState(false);
+  const [aiStylistContextProduct, setAiStylistContextProduct] = useState<string | null>(null);
+
+  const brandDisplayName = useMemo(
+    () => (settings.brand_name?.trim() ? settings.brand_name.trim() : '[BRAND_NAME]'),
+    [settings.brand_name],
+  );
+
+  // Sync document title & favicon whenever site_settings change
+  useEffect(() => {
+    document.title = `${brandDisplayName} — Contemporary Pakistani Streetwear & Fashion`;
+    if (settings.favicon_url?.trim()) {
+      let link = document.querySelector<HTMLLinkElement>("link[rel*='icon']");
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+      }
+      link.href = settings.favicon_url.trim();
+    }
+  }, [brandDisplayName, settings.favicon_url]);
+
+  const dismissToast = useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const showToast = useCallback((message: string, type: ToastType = 'info') => {
+    const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    setToasts((prev) => [...prev.slice(-3), { id, message, type }]);
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+    }, 3600);
+  }, []);
+
+  const refreshSettings = useCallback(async () => {
+    try {
+      const latest = await fetchSiteSettings();
+      setSettings(latest);
+    } finally {
+      setSettingsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshSettings();
+  }, [refreshSettings]);
+
+  const saveSettings = useCallback(async (patch: Partial<SiteSettings>) => {
+    const updated = await updateSiteSettings(patch);
+    setSettings(updated);
+    return updated;
+  }, []);
+
+  // Persist cart & coupon
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_KEY, JSON.stringify(cartItems));
+    } catch {
+      // ignore
+    }
+  }, [cartItems]);
+
+  useEffect(() => {
+    try {
+      if (appliedCoupon) {
+        localStorage.setItem(COUPON_KEY, JSON.stringify(appliedCoupon));
+      } else {
+        localStorage.removeItem(COUPON_KEY);
+      }
+    } catch {
+      // ignore
+    }
+  }, [appliedCoupon]);
+
+  const cartTotals = useMemo(
+    () =>
+      calculateCartTotals(
+        cartItems,
+        appliedCoupon?.discount ?? 0,
+        settings.free_shipping_min,
+        settings.shipping_fee,
+      ),
+    [cartItems, appliedCoupon, settings.free_shipping_min, settings.shipping_fee],
+  );
+
+  // Revalidate active coupon when subtotal changes
+  useEffect(() => {
+    if (!appliedCoupon?.code) return;
+    if (cartItems.length === 0) {
+      setAppliedCoupon(null);
+      return;
+    }
+    const subtotal = cartItems.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
+    validateCouponRpc(appliedCoupon.code, subtotal).then((res) => {
+      if (res.valid) {
+        if (res.discount !== appliedCoupon.discount) {
+          setAppliedCoupon({
+            code: appliedCoupon.code,
+            discount: res.discount,
+            message: res.message,
+          });
+        }
+      } else {
+        setAppliedCoupon(null);
+      }
+    });
+  }, [cartItems, appliedCoupon?.code]);
+
+  const addToCart = useCallback(
+    (item: CartItem) => {
+      setCartItems((prev) => {
+        const idx = prev.findIndex(
+          (i) => i.productId === item.productId && i.size === item.size && i.color === item.color,
+        );
+        if (idx >= 0) {
+          const next = [...prev];
+          const maxStock = Math.max(1, item.stockQuantity || 99);
+          next[idx] = {
+            ...next[idx],
+            quantity: Math.min(maxStock, next[idx].quantity + item.quantity),
+          };
+          return next;
+        }
+        return [...prev, item];
+      });
+      setCartBounceKey((k) => k + 1);
+      showToast(`Added ${item.name} (${item.size}) to your bag`, 'success');
+    },
+    [showToast],
+  );
+
+  const updateCartQuantity = useCallback(
+    (productId: string, size: string, color: string, quantity: number) => {
+      setCartItems((prev) =>
+        prev
+          .map((item) => {
+            if (item.productId === productId && item.size === size && item.color === color) {
+              const clamped = Math.max(0, Math.min(Math.max(1, item.stockQuantity || 99), quantity));
+              return { ...item, quantity: clamped };
+            }
+            return item;
+          })
+          .filter((item) => item.quantity > 0),
+      );
+    },
+    [],
+  );
+
+  const removeFromCart = useCallback((productId: string, size: string, color: string) => {
+    setCartItems((prev) =>
+      prev.filter(
+        (item) => !(item.productId === productId && item.size === size && item.color === color),
+      ),
+    );
+  }, []);
+
+  const clearCart = useCallback(() => {
+    setCartItems([]);
+    setAppliedCoupon(null);
+  }, []);
+
+  const applyCouponCode = useCallback(
+    async (code: string) => {
+      const subtotal = cartItems.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
+      const res = await validateCouponRpc(code, subtotal);
+      if (res.valid) {
+        setAppliedCoupon({
+          code: code.trim().toUpperCase(),
+          discount: res.discount,
+          message: res.message,
+        });
+        showToast(res.message, 'success');
+      } else {
+        showToast(res.message, 'error');
+      }
+      return { valid: res.valid, message: res.message };
+    },
+    [cartItems, showToast],
+  );
+
+  const removeCouponCode = useCallback(() => {
+    setAppliedCoupon(null);
+    showToast('Coupon removed.', 'info');
+  }, [showToast]);
+
+  // Customer Auth & Wishlist
+  useEffect(() => {
+    if (customer?.id) {
+      fetchWishlistIds(customer.id).then(setWishlistIds);
+      try {
+        localStorage.setItem(CUSTOMER_KEY, JSON.stringify(customer));
+      } catch {
+        // ignore
+      }
+    } else {
+      setWishlistIds([]);
+      try {
+        localStorage.removeItem(CUSTOMER_KEY);
+      } catch {
+        // ignore
+      }
+    }
+  }, [customer]);
+
+  const loginCustomer = useCallback(
+    async (email: string, password?: string) => {
+      if (isSupabaseConfigured && supabase && password) {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw new Error(error.message);
+        if (data.user) {
+          const { data: prof } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', data.user.id)
+            .single();
+          if (prof) {
+            setCustomer(prof as Profile);
+            return prof as Profile;
+          }
+        }
+      }
+      const profile = await loginCustomerDemo(email);
+      setCustomer(profile);
+      if (pendingWishlistProductId) {
+        await toggleWishlistDb(profile.id, pendingWishlistProductId);
+        setPendingWishlistProductId(null);
+      }
+      return profile;
+    },
+    [pendingWishlistProductId],
+  );
+
+  const registerCustomer = useCallback(
+    async (params: { fullName: string; email: string; phone: string; password?: string }) => {
+      if (isSupabaseConfigured && supabase && params.password) {
+        const { data, error } = await supabase.auth.signUp({
+          email: params.email,
+          password: params.password,
+          options: {
+            data: { full_name: params.fullName, phone: params.phone },
+          },
+        });
+        if (error) throw new Error(error.message);
+        if (data.user) {
+          const prof: Profile = {
+            id: data.user.id,
+            full_name: params.fullName,
+            email: params.email,
+            phone: params.phone,
+            avatar_url: null,
+            role: 'customer',
+            created_at: new Date().toISOString(),
+          };
+          setCustomer(prof);
+          return prof;
+        }
+      }
+      const profile = await registerCustomerDemo({
+        fullName: params.fullName,
+        email: params.email,
+        phone: params.phone,
+      });
+      setCustomer(profile);
+      if (pendingWishlistProductId) {
+        await toggleWishlistDb(profile.id, pendingWishlistProductId);
+        setPendingWishlistProductId(null);
+      }
+      return profile;
+    },
+    [pendingWishlistProductId],
+  );
+
+  const logoutCustomer = useCallback(async () => {
+    if (isSupabaseConfigured && supabase) {
+      await supabase.auth.signOut().catch(() => undefined);
+    }
+    setCustomer(null);
+    setWishlistIds([]);
+    showToast('Signed out successfully.', 'info');
+  }, [showToast]);
+
+  const updateCustomerProfile = useCallback(
+    async (patch: Partial<Profile>) => {
+      if (!customer) throw new Error('Please sign in first.');
+      const updated = await updateCustomerProfileDemo(customer.id, patch);
+      setCustomer(updated);
+      return updated;
+    },
+    [customer],
+  );
+
+  const toggleWishlist = useCallback(
+    async (productId: string) => {
+      if (!customer) {
+        setPendingWishlistProductId(productId);
+        return { added: false, requiresAuth: true };
+      }
+      const nextIds = await toggleWishlistDb(customer.id, productId);
+      const added = nextIds.includes(productId);
+      setWishlistIds(nextIds);
+      setWishlistBounceKey((k) => k + 1);
+      showToast(added ? 'Saved to your wishlist' : 'Removed from wishlist', 'success');
+      return { added, requiresAuth: false };
+    },
+    [customer, showToast],
+  );
+
+  // Admin Auth
+  const refreshAdminAuthStatus = useCallback(async () => {
+    setAdminStatusLoading(true);
+    try {
+      const res = await fetch('/api/admin/auth/status');
+      const data = (await res.json()) as { needsSetup?: boolean };
+      const needs = Boolean(data.needsSetup);
+      setAdminNeedsSetup(needs);
+      return { needsSetup: needs };
+    } catch {
+      return { needsSetup: false };
+    } finally {
+      setAdminStatusLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshAdminAuthStatus();
+  }, [refreshAdminAuthStatus]);
+
+  const setupAdminPassword = useCallback(async (password: string) => {
+    const res = await fetch('/api/admin/auth/setup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    });
+    const data = (await res.json()) as { token?: string; error?: string };
+    if (!res.ok || !data.token) {
+      throw new Error(data.error || 'Failed to configure admin password.');
+    }
+    setAdminToken(data.token);
+    setAdminNeedsSetup(false);
+  }, []);
+
+  const loginAdmin = useCallback(async (password: string) => {
+    const res = await fetch('/api/admin/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password }),
+    });
+    const data = (await res.json()) as { token?: string; error?: string; needsSetup?: boolean };
+    if (data.needsSetup) {
+      setAdminNeedsSetup(true);
+    }
+    if (!res.ok || !data.token) {
+      throw new Error(data.error || 'Incorrect password');
+    }
+    setAdminToken(data.token);
+  }, []);
+
+  const logoutAdmin = useCallback(() => {
+    setAdminToken(null);
+  }, []);
+
+  const openAiStylist = useCallback((productName?: string) => {
+    setAiStylistContextProduct(productName || null);
+    setAiStylistOpen(true);
+  }, []);
+
+  const closeAiStylist = useCallback(() => {
+    setAiStylistOpen(false);
+  }, []);
+
+  const cartCount = useMemo(
+    () => cartItems.reduce((sum, item) => sum + item.quantity, 0),
+    [cartItems],
+  );
+
+  const value: StoreContextValue = {
+    settings,
+    settingsLoading,
+    refreshSettings,
+    saveSettings,
+    brandDisplayName,
+
+    toasts,
+    showToast,
+    dismissToast,
+
+    cartItems,
+    cartCount,
+    cartBounceKey,
+    appliedCoupon,
+    cartTotals,
+    addToCart,
+    updateCartQuantity,
+    removeFromCart,
+    clearCart,
+    applyCouponCode,
+    removeCouponCode,
+
+    customer,
+    wishlistIds,
+    wishlistBounceKey,
+    pendingWishlistProductId,
+    setPendingWishlistProductId,
+    loginCustomer,
+    registerCustomer,
+    logoutCustomer,
+    updateCustomerProfile,
+    toggleWishlist,
+
+    adminToken,
+    isAdminAuthenticated: Boolean(adminToken),
+    adminNeedsSetup,
+    adminStatusLoading,
+    refreshAdminAuthStatus,
+    setupAdminPassword,
+    loginAdmin,
+    logoutAdmin,
+
+    sizeGuideOpen,
+    setSizeGuideOpen,
+    aiStylistOpen,
+    aiStylistContextProduct,
+    openAiStylist,
+    closeAiStylist,
+  };
+
+  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+}
+
+export function useStore(): StoreContextValue {
+  const ctx = useContext(StoreContext);
+  if (!ctx) throw new Error('useStore must be used inside StoreProvider');
+  return ctx;
+}

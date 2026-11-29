@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"error":"#ba1a1a","surface-dim":"#d2d9f4","on-background":"#131b2e","surface-container-lowest":"#ffffff","primary":"#004ac6","background":"#faf8ff","primary-hover":"#1D4ED8","inverse-on-surface":"#eef0ff","brand-whatsapp":"#25D366","secondary":"#006591","surface-tint":"#0053db","on-tertiary-fixed-variant":"#40484f","on-primary-fixed-variant":"#003ea8","tertiary-container":"#676e76","on-surface-variant":"#434655","inverse-surface":"#283044","status-warning":"#F59E0B","on-tertiary":"#ffffff","on-primary-container":"#eeefff","secondary-fixed":"#c9e6ff","primary-fixed":"#dbe1ff","muted-text":"#64748B","on-secondary-fixed-variant":"#004c6e","secondary-fixed-dim":"#89ceff","on-error-container":"#93000a","secondary-container":"#39b8fd","status-sale":"#DC2626","outline":"#737686","surface-secondary":"#F8FAFF","border-subtle":"#E2E8F0","primary-fixed-dim":"#b4c5ff","on-secondary":"#ffffff","on-tertiary-fixed":"#151c23","surface":"#faf8ff","primary-container":"#2563eb","surface-container-high":"#e2e7ff","on-surface":"#131b2e","on-secondary-container":"#004666","surface-bright":"#faf8ff","surface-variant":"#dae2fd","tertiary":"#4e565d","tertiary-fixed":"#dce3ec","on-primary-fixed":"#00174b","error-container":"#ffdad6","body-text":"#334155","surface-container-highest":"#dae2fd","on-secondary-fixed":"#001e2f","tertiary-fixed-dim":"#c0c7d0","inverse-primary":"#b4c5ff","surface-primary":"#FFFFFF","on-primary":"#ffffff","on-error":"#ffffff","outline-variant":"#c3c6d7","surface-container":"#eaedff","on-tertiary-container":"#eaf1fa","status-success":"#16A34A","surface-container-low":"#f2f3ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-2xl":"2.5rem","gutter":"1.25rem","margin":"2.5rem","gutter-mobile":"0.75rem","space-sm":"0.5rem","space-lg":"1rem","space-3xl":"5rem","space-xl":"1.5rem","space-md":"0.75rem","margin-mobile":"1rem"},"fontFamily":{"label-badge":["Inter"],"display-hero-mobile":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"headline-md":["Space Grotesk"],"price-lg":["Space Grotesk"],"body-sm":["Inter"],"body-lg":["Inter"],"label-ui":["Inter"],"price-md":["Space Grotesk"],"headline-xl":["Space Grotesk"],"body-md":["Inter"],"headline-lg":["Space Grotesk"],"label-button":["Space Grotesk"],"headline-sm":["Space Grotesk"],"display-hero":["Space Grotesk"]},"fontSize":{"label-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"price-lg":["24px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-ui":["13px",{"lineHeight":"18px","fontWeight":"500"}],"price-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-button":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"display-hero":["64px",{"lineHeight":"72px","letterSpacing":"-0.03em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface text-on-surface font-body-md flex flex-col"><header class="fixed top-0 w-full z-50 bg-surface-primary/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-24 flex flex-col w-full"><div class="h-8 bg-primary-container text-on-primary flex items-center justify-center px-margin-mobile"><span class="font-label-badge text-label-badge truncate">Free Delivery on Orders Above Rs. 2000 | Cash on Delivery Available</span></div><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Menu" class="w-11 h-11 flex items-center justify-center text-on-surface rounded-lg hover:bg-surface-container-low" type="button"><span class="material-symbols-outlined">menu</span></button><img alt="Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPJAmkTws7PSfgQlbNmW9uFW-g2Y_T07WvLC6Y3AKm2X9wQdUb26maFcx_iub8uSai5i_9B9WpnxrIDQ_mXqq0i9PxUgDDoMrRxV7_snGxBegcqeez9RbZN68Qcx_CF9HA-DUkGpIgk2s-pWbFUiHX5cHaDBiYlBqLxPWqQSdBLyiell_ty8NGP_hLW6aaBffhB6k_-D4eSySTdcgKKtN5ozKCR7bEBQ-6a1SCwkI"/><span class="font-headline-sm text-headline-sm text-on-surface truncate">Home</span></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="Search" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg" data-path="search" href="#"><span class="material-symbols-outlined">search</span></a><a aria-label="Wishlist" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg" data-path="wishlist" href="#"><span class="material-symbols-outlined">favorite</span></a><a aria-label="Cart" class="relative w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg" data-path="cart" href="#"><span class="material-symbols-outlined">shopping_bag</span><span class="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary-container text-on-primary font-label-badge text-label-badge flex items-center justify-center">2</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="flex flex-col relative w-full px-margin-mobile pt-24 pb-24 bg-surface"><div class="flex flex-col w-full gap-space-xl">
+<!-- Hero Section -->
+<section class="relative w-full h-[420px] rounded-xl overflow-hidden shadow-md">
+<img alt="Shop the Latest Fashion" class="w-full h-full object-cover" data-alt="Editorial fashion photography of a stylish young Pakistani model wearing a tailored cobalt blue utility jacket over a crisp white tee in a sunlit modern architectural studio in Lahore, high-contrast natural lighting, sharp focus, contemporary streetwear aesthetic, clean minimalist background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcbxIQ8T0fROhnEefjqPpTy2CV1_mh-cg9oExcQ71HQl9pAgHd40AZoryDDSnFCVK2-t8SV4lHu1vahvzwJy2YV_zrSssDYSrzgde7t5K7C7oXZTxOlon-nxQjOLgLEUc1jFY3ycryLl_wGNUE4s-pVfQXDAOZhu0HuDY2stskH7N5uPigej8WgtO5qnqb8_oAFX3mGXijiNwb5TvFiDcJpG53e7gDge4YHVOPPYY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/40 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-space-lg flex flex-col gap-space-sm">
+<span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-primary-container text-on-primary font-label-badge text-label-badge uppercase">
+        New Season Drop
+      </span>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-primary">
+        Shop the Latest Fashion
+      </h1>
+<p class="font-body-sm text-body-sm text-on-primary/90">
+        New arrivals every week — delivered across Pakistan
+      </p>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 h-11 rounded-lg bg-surface-primary text-on-surface font-label-button text-label-button flex items-center justify-center shadow-sm active:scale-95 transition-transform" href="#new-arrivals">
+          Shop Now
+        </a>
+<a class="flex-1 h-11 rounded-lg bg-brand-whatsapp text-on-primary font-label-button text-label-button flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform" href="https://wa.me/923001234567">
+<svg aria-hidden="true" class="w-4 h-4 fill-current shrink-0" viewbox="0 0 24 24">
+<path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.297-4.984-4.344-5.141-4.547-.141-.203-1.219-1.625-1.219-3.094 0-1.469.766-2.188 1.047-2.484.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.531.25.609.859 2.094.938 2.25.078.156.125.344.016.547-.109.203-.156.328-.313.5-.156.172-.328.391-.469.531-.156.156-.328.328-.141.641.188.313.844 1.391 1.813 2.25 1.25 1.109 2.297 1.453 2.609 1.609.313.156.5.125.688-.078.188-.203.797-.922 1.016-1.234.219-.313.422-.266.719-.156.297.109 1.875.891 2.188 1.047.313.156.531.234.609.359.078.125.078.734-.172 1.438z"></path>
+</svg>
+<span>WhatsApp Order</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Featured Categories Row -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm overflow-x-auto pb-1" id="category-chips">
+<button class="category-chip shrink-0 px-4 py-2 rounded-full bg-primary-container text-on-primary font-label-ui text-label-ui transition-colors" type="button">
+        Men's
+      </button>
+<button class="category-chip shrink-0 px-4 py-2 rounded-full bg-surface-container-low text-primary-container font-label-ui text-label-ui transition-colors" type="button">
+        Women's
+      </button>
+<button class="category-chip shrink-0 px-4 py-2 rounded-full bg-surface-container-low text-primary-container font-label-ui text-label-ui transition-colors" type="button">
+        Caps
+      </button>
+<button class="category-chip shrink-0 px-4 py-2 rounded-full bg-surface-container-low text-primary-container font-label-ui text-label-ui transition-colors" type="button">
+        Shoes
+      </button>
+<button class="category-chip shrink-0 px-4 py-2 rounded-full bg-surface-container-low text-primary-container font-label-ui text-label-ui transition-colors" type="button">
+        Hoodies
+      </button>
+<button class="category-chip shrink-0 px-4 py-2 rounded-full bg-surface-container-low text-primary-container font-label-ui text-label-ui transition-colors" type="button">
+        Jackets
+      </button>
+<button class="category-chip shrink-0 px-4 py-2 rounded-full bg-surface-container-low text-primary-container font-label-ui text-label-ui transition-colors" type="button">
+        T-Shirts
+      </button>
+<button class="category-chip shrink-0 px-4 py-2 rounded-full bg-surface-container-low text-primary-container font-label-ui text-label-ui transition-colors" type="button">
+        Sale
+      </button>
+</div>
+</section>
+<!-- New Arrivals -->
+<section class="flex flex-col gap-space-md" id="new-arrivals">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">New Arrivals</h2>
+<a class="font-label-ui text-label-ui text-primary-container flex items-center gap-0.5" href="#">
+<span>View All</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-2 gap-gutter-mobile">
+<!-- Card 1 -->
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Cobalt Heavyweight Hoodie" class="w-full h-full object-cover" data-alt="Clean studio product shot of a heavyweight cobalt blue oversized cotton hoodie on a neutral light grey background, crisp fabric texture, soft studio lighting, minimalist e-commerce fashion photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmlYddeHfRSVMXLk0LRv4n_P5Na8xOUlj9olooXBviubveA943lD7pSlzaxlTI616NLBnPREFzRq5JoSC7PSKGKktYX-dtjgYMGClE9c0GGBWmHa__NmeW_tER3vtFy9dum4d1kbbhblOE3Pr0sHjDqtDv3hbdXjftWYJqqTle3nSyy4YWLA_z9owZU4TfCJkLtS7Wye1AkXUgTHJi8oa8RkWtu3Yd_5p_oHiAalY"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-status-sale text-on-primary font-label-badge text-label-badge">
+            Sale
+          </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.5</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Cobalt Heavyweight Hoodie</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 2,499</span>
+<span class="font-body-sm text-body-sm text-muted-text line-through">Rs. 3,500</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Urban Court Sneakers" class="w-full h-full object-cover" data-alt="Studio fashion product photograph of crisp white leather low-top sneakers with subtle navy heel tab on a clean off-white plinth, sharp shadows, modern athletic aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTGtpPVGM_Dq2WRqQmffnCCRcTsnLC_4qhd33fbTrxbBClNQifzO6nbyut4HU9KqlhWPyllpMg83VX-PcqVvIOhCIN2b52UIl0oWz8ghAOH6yOdoDQgt0Z-ZCmsZ6v4nkdGDLZvL9Kl65JxXIYnjikw5o5wyEQmtVRhBTWBMRx-ZmWLTi9_ED1S1PdhgxKmY_8QMDXyXfc95Cw7ndBJebG8kobWZTeNx1bbdUocX8"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-status-sale text-on-primary font-label-badge text-label-badge">
+            Sale
+          </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.8</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Urban Court Sneakers</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 4,299</span>
+<span class="font-body-sm text-body-sm text-muted-text line-through">Rs. 5,500</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Stealth Bomber Jacket" class="w-full h-full object-cover" data-alt="Clean studio shot of a tailored charcoal grey bomber jacket with matte silver zipper on a minimalist light studio backdrop, sharp tailoring, contemporary menswear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATZ-ZR3wTIrpeOzrYEyFz2U780G_cGjnY1pFRUG2YkuRHDE-lvXWmK97gdaarivqsiW9ohhzFFIPsBlSPwPkGvQbcpdgzjhgekK9hccvWWt61l8tPtiia3rhA3V10DqAwO6e-BAJ_IfFgkRtRm8-TGwkZXXic_PXFVNTxFEotnaDULBwEhN5CMzWDHhA4q-5Gq26iCdgOfqSKpkaX1ICXEsN0-BRPsZpAP-xc-Pnw"/>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.6</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Stealth Bomber Jacket</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 3,899</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Card 4 -->
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Signature Twill Cap" class="w-full h-full object-cover" data-alt="Minimalist studio product photography of a structured navy blue cotton twill baseball cap with clean tonal stitching on a soft white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0UmqbA_mnaPnSzgE4XCDYYIvxTv3DFz90Ju9jTRTzPYi5w8lZRzMtqGkIGcoNSUByCzYsWJT6eWeN1Ryc6Cr8nlV4wuUIk_WEXBlWXIeScgBeOcimx4XQ9FA7s-KnsxmJmmc0H6Jy_rVwx8lltloMK2O8t57K2rFbWYVo9oQFMns8jgfmOscDB5ujP-unj1aQlUOHb6YrfZnEVURpELKP6f5YVkwMflNjlzQwuBE"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-status-sale text-on-primary font-label-badge text-label-badge">
+            Sale
+          </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.5</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Signature Twill Cap</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 1,199</span>
+<span class="font-body-sm text-body-sm text-muted-text line-through">Rs. 1,600</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Best Sellers -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Best Sellers</h2>
+<a class="font-label-ui text-label-ui text-primary-container flex items-center gap-0.5" href="#">
+<span>View All</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-2 gap-gutter-mobile">
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Essential Boxy Tee" class="w-full h-full object-cover" data-alt="Studio fashion shot of a crisp relaxed-fit white crew neck t-shirt made from heavyweight combed cotton on a light neutral background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5c1_tfyJx83SAHkOqfQV4QNWv5QzphytZNPwLJfsawtlubf4dWJIj78ztbMduVqR2nTgwhys0s5tIdJdi2PHEC9o-2bDMatnJS2m2ZzxjIcoQ04-3s7FRgO92yP4TmVJ14GAb1C07PZIn7qVzQLKjxKTFxc72sjE6EvpCe7NWTqfdjgdejC1MiGEHMAYZIjhc1Quu3DY0L8siIE4HBoFjJAZZkZUgO06-5ZBOYZ4"/>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.9</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Essential Boxy Tee</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 1,499</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Tapered Indigo Denim" class="w-full h-full object-cover" data-alt="Minimalist product shot of slim-tapered dark indigo denim jeans neatly folded and styled on a clean white studio surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgXM0hqlSUANmX1B6Wq7xaBPBikrAaNdoSNcWv4A9AZHjykJ4R4KuN2lE4aP6UuBJUtBUU3iACH2jEhFDMoDK6XnEblUhuXjwq1nhVhXWOdwJ6DqmJbjckTvHoE-8IsrrGQ0XiEuSMe4kSoZ_mHjwuNl4Jw1UmCD3bMOngFuGxpFkXoUyODtNPQEL1ecUNaGZvn1QaoB7nvwhLYH2LeBKLIG43sBPnXb-_ODnk46s"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-status-sale text-on-primary font-label-badge text-label-badge">
+            Sale
+          </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.7</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Tapered Indigo Denim</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 2,999</span>
+<span class="font-body-sm text-body-sm text-muted-text line-through">Rs. 3,800</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Utility Cargo Joggers" class="w-full h-full object-cover" data-alt="Clean studio shot of olive green cargo joggers with utility pockets on a bright minimalist backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRIq-Vf1H1lwiC5zR_ZwjhReJRdQ660Vm79Y9ZUbel7ZRk7xQ1NyEG6XlrVhClbgyMh0JmMxm3ZMGM12Kj6OuEm_5N4_sLCkwyuk9dVB1pg4tKzM7ld27eclle8uJiTWNjVuAjVltp7K60xZZ_BM-XN7c9onNVhKskXzsJ9v2RvKeuOKKg8NRDvNi92ULYDWuu7DNZT56SndeurLBA8Cgu3ckTkAabRMxPSY0kHUU"/>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.6</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Utility Cargo Joggers</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 2,799</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Aero Quilted Vest" class="w-full h-full object-cover" data-alt="Studio fashion photograph of a jet black quilted puffer vest with high collar on a clean white studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcgDlmMvMoFAsXhchjIFj_g_Ql_lCsgwaSFZ1bvjZHZ_JHgAE1f7rbtw_aSNvrJZ1K_opbb6b1Ac6_G58uirBIUybZc97YfXzSgHLv202jEFLUfzdEI_eHIeurGZ_lmW9GZ2-i3N1sw9DEjQQR8-xLBrPLq9eMWzhPlG5ANyN0-jA0hD3XnOXsVNTokkcb8dTc2NsnbUxdsT1RJYJN8Z_pX3bBy2J-MFX2VVULYRk"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-status-sale text-on-primary font-label-badge text-label-badge">
+            Sale
+          </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.8</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Aero Quilted Vest</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 3,199</span>
+<span class="font-body-sm text-body-sm text-muted-text line-through">Rs. 4,200</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Full-width Promo Banner -->
+<section class="w-full rounded-xl bg-gradient-to-r from-primary to-primary-container p-space-xl text-on-primary shadow-md flex flex-col items-start gap-space-sm">
+<span class="px-2.5 py-0.5 rounded-full bg-surface-primary/20 text-on-primary font-label-badge text-label-badge uppercase">
+      Curated Edit
+    </span>
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile text-on-primary">
+      Shop Men's Collection
+    </h2>
+<p class="font-body-sm text-body-sm text-on-primary/90">
+      Precision-tailored essentials &amp; streetwear engineered for everyday comfort.
+    </p>
+<a class="mt-1 px-5 py-2.5 rounded-lg bg-surface-primary text-primary-container font-label-button text-label-button shadow-sm active:scale-95 transition-transform" href="#">
+      Explore Men's
+    </a>
+</section>
+<!-- Women's Collection -->
+<section class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Women's Collection</h2>
+<a class="font-label-ui text-label-ui text-primary-container flex items-center gap-0.5" href="#">
+<span>View All</span>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</a>
+</div>
+<div class="grid grid-cols-2 gap-gutter-mobile">
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Sky Linen Blazer" class="w-full h-full object-cover" data-alt="Editorial studio photograph of a tailored sky blue linen blazer for women on a clean white backdrop, soft natural lighting, modern Pakistani contemporary fashion." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALvpyxdpoYiTQXgbmd5N6wKGGHKX4vnz3bebHNZXdw78jad1--iwQrIaFlqj5jhF2ULhlg3fzEgltAQS8QHaErRgiD9mn5ZmGR0q3mlvZ7RN8SCRNL09gbAOuf_6sbgpOe5gnm3pum3pPB2ETIwc2CBnFS20J8MQ2fTxHVVlVI9v63573jOeTRsGA44kFf9bwHQNQ3SrqSDw8LKKhM53l94PmPayM_MolQT_LjoiM"/>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.8</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Sky Linen Blazer</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 4,499</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Ribbed Knit Cardigan" class="w-full h-full object-cover" data-alt="Clean studio fashion shot of a soft cream ribbed knit cardigan with minimalist buttons on a bright off-white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8qTB2NBoAe2u4_Ja5qMFBUemihoW6RMKMdYf9-0qXZ-tdmlkuprdxx5sVwY_tV4DZ1srVGsmiXexrtwv7S7ZT4sVWyUBkGadzpmgu707xRs6dAzYUX_BHiFi_TfwTULpAD7Thk5XLi3uz8UCURCqiopQPwsss5O5UtnPDuZvaXXggeYKYXLigl1WRgvYb3ovJ0r4eA6AHMlHnaaehusLLst4mjbznDMcnA8DsWs0"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-status-sale text-on-primary font-label-badge text-label-badge">
+            Sale
+          </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.7</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Ribbed Knit Cardigan</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 2,899</span>
+<span class="font-body-sm text-body-sm text-muted-text line-through">Rs. 3,600</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Pleated Wide Trousers" class="w-full h-full object-cover" data-alt="Studio fashion photograph of wide-leg pleated charcoal trousers for women on a clean minimalist studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEfBFrgAPYRK90UtP5crjV2ea-Jz2d7VQ01TANYVAvKRKA_KAIjB-9PPYbHTrIlNFwKjw_MfDebKOEzQYC2rpxj2qYRI2srNXbRvrj-fkIAtvzsro9sZzwNvx_P1vCdChxh1t-vjW54RFDNhjV7hsKb5wGSHTkjEmNcDAeMZH9yt-6pmwjgCm-DmfvNEW9cIDmFAMP7VMdn-xusPPTbsg7bv5wPlpY6jPac6e8F1o"/>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.5</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Pleated Wide Trousers</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 2,599</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+<article class="w-full bg-surface-primary rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="relative aspect-[3/4] w-full bg-surface-container-low overflow-hidden">
+<img alt="Cobalt Crossbody Tote" class="w-full h-full object-cover" data-alt="Minimalist product shot of a structured cobalt blue faux-leather crossbody tote bag on a white studio pedestal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAS_1mTqksKXoz-kbMm58OJ5zXhPu2oqwgodaJUo9pG4Z-XvUePx0r431YnglLPwPDVZsZ3QopwPHFKCM_OinwPJbf8_IQK0XxDfJyl7vPReVMEn_dAXM0R4GQqi626haXlD_OLXWi5gZ9VHDzBsvpYn3-8kP5qzg4wP5wWP--iOSb2GIVUyxMuj5gc_aI7thL3bzElKeylQqkJYLtl8R2Y4hF8P5UsDn8xP2QMVa4"/>
+<span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-status-sale text-on-primary font-label-badge text-label-badge">
+            Sale
+          </span>
+<button aria-label="Add to wishlist" class="wishlist-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface-primary/90 backdrop-blur-sm flex items-center justify-center text-on-surface-variant shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1.5 flex-1 justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-1 text-status-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-badge text-label-badge text-on-surface-variant">4.9</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Cobalt Crossbody Tote</h3>
+<div class="flex items-baseline gap-1.5 flex-wrap">
+<span class="font-price-md text-price-md text-on-surface">Rs. 3,499</span>
+<span class="font-body-sm text-body-sm text-muted-text line-through">Rs. 4,500</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-1">
+<button class="add-cart-btn w-full h-9 rounded-lg bg-primary-container text-on-primary font-label-ui text-label-ui flex items-center justify-center active:scale-95 transition-transform" type="button">
+              Add to Cart
+            </button>
+<a class="w-full h-8 rounded-lg bg-brand-whatsapp text-on-primary font-label-badge text-label-badge flex items-center justify-center gap-1" href="https://wa.me/923001234567">
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- Shop by Category -->
+<section class="flex flex-col gap-space-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Shop by Category</h2>
+<div class="grid grid-cols-2 gap-gutter-mobile">
+<a class="relative aspect-square rounded-xl overflow-hidden shadow-sm" href="#">
+<img alt="Caps" class="w-full h-full object-cover" data-alt="Stylish flatlay of minimalist baseball caps in navy, charcoal, and cream arranged on a modern concrete surface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNBsHvBs7ct5BMNfwuFxXtzDVhhwnH-x_LrBXlNc60mCJ--uvbswiwJxcehxQ7HdzJICX8p32avrTm9M6PXmRkjgqnRVVLwIBqyIWW_v9vmgGkkeaqgWzledBKIkT2ysJaX2GCwnbHDVrEAuQBaer33gB8_PEHghSODdREA_fiSBNAMkI2HPGKTVEr7qfwickDoLJU-SjtRzjAEbYuJmzVaXFzjq1l3tOKPic-dFs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent"></div>
+<span class="absolute bottom-3 left-3 font-headline-md text-headline-md text-on-primary">Caps</span>
+</a>
+<a class="relative aspect-square rounded-xl overflow-hidden shadow-sm" href="#">
+<img alt="Shoes" class="w-full h-full object-cover" data-alt="Dynamic low-angle shot of modern white and cobalt blue athletic sneakers on a clean architectural step." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWPJZBeuN8S8VzO9t890oJY2CN3RQgE9NZCUyido2odzaf4Mxw19RpSRHGibKbLFx7GR-qWd5kQuh_022NGLQxKl3I86e2QTKdbYfojJz0CqUQ2S8othgZaAS86jrWCI7UxA88B2wvLQk1gLyDyIBbENNWYT5TAbcdj6kxCvF_uDLmCAiKNFE8y_yZ7ORMPL5tDclyBVE1CaGyoDTV4EtfZKj0nscn8XRXUY_4li0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent"></div>
+<span class="absolute bottom-3 left-3 font-headline-md text-headline-md text-on-primary">Shoes</span>
+</a>
+<a class="relative aspect-square rounded-xl overflow-hidden shadow-sm" href="#">
+<img alt="Hoodies" class="w-full h-full object-cover" data-alt="Close-up editorial shot of folded heavyweight cotton hoodies in muted slate and cobalt blue tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRJlscaJ-B-7Ef8jWbJBEI2dZXmR04F3J_s4Rxsy-QfMQcc_YGiF_7_BBhAkRSKRswLcg-qgkW8UzdyG4qvENUlakVUZUXlceed2axsq6mdH4Uf1k7gnw9piY_ZUX-JsHmHH-Hl1G1K4FVk3vzCJenmk-K0WJmY40F92gt0W-nno3tj-YfZwiZJKEACrq1U-ZyTBOcHJK2GILRxEMJmUxlfbenF4PdKdFwrLByYUw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent"></div>
+<span class="absolute bottom-3 left-3 font-headline-md text-headline-md text-on-primary">Hoodies</span>
+</a>
+<a class="relative aspect-square rounded-xl overflow-hidden shadow-sm" href="#">
+<img alt="Jackets" class="w-full h-full object-cover" data-alt="Fashionable streetwear jacket hanging on a sleek matte black rack in a sunlit minimalist showroom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTFaKxeerT-vngT_0gDzZvEwVidfuNvdQUsmnrLFXFNgp9j7N0LZfgInPMELQ-IIt3b5g8lpUXcThq1KrH3AqDOyQW2zpGfO60Xt-i_Nm0T9iaN7J2z-HEN9WrYJwjR5QPqTeqrTIlJNZBTVjWrbiPFZwCu-0MSON5sIiQpU-GOI8VgRqvCgZ8raRqPOhpBTC44HepGnrevMHekNwDFZoFMkGa-f5uw23nNY1chlQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-on-surface/20 to-transparent"></div>
+<span class="absolute bottom-3 left-3 font-headline-md text-headline-md text-on-primary">Jackets</span>
+</a>
+</div>
+</section>
+<!-- Customer Reviews -->
+<section class="flex flex-col gap-space-md">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Customer Reviews</h2>
+<div class="flex flex-col gap-space-sm">
+<div class="bg-surface-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Hamza Tariq</span>
+<span class="font-body-sm text-body-sm text-muted-text">2 days ago</span>
+</div>
+<div class="flex items-center gap-0.5 text-status-warning">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-body-text">
+          Ordered the Cobalt Hoodie via WhatsApp and received it in Lahore within 24 hours. Fabric quality is top-notch!
+        </p>
+</div>
+<div class="bg-surface-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Ayesha Khan</span>
+<span class="font-body-sm text-body-sm text-muted-text">5 days ago</span>
+</div>
+<div class="flex items-center gap-0.5 text-status-warning">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-sm text-body-sm text-body-text">
+          The Sky Linen Blazer fits like a dream. Cash on delivery was super smooth and packaging felt very premium.
+        </p>
+</div>
+<div class="bg-surface-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Zainab Malik</span>
+<span class="font-body-sm text-body-sm text-muted-text">1 week ago</span>
+</div>
+<div class="flex items-center gap-0.5 text-status-warning">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<p class="font-body-sm text-body-sm text-body-text">
+          Love the Urban Court Sneakers! Super comfortable for daily wear in Karachi. Will definitely order again.
+        </p>
+</div>
+</div>
+</section>
+<!-- Newsletter -->
+<section class="bg-surface-container-low rounded-xl p-space-xl text-center flex flex-col items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">
+      Get 10% Off Your First Order
+    </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+      Sign up for exclusive drops, restock alerts, and member-only offers.
+    </p>
+<form class="w-full flex flex-col gap-space-sm pt-1" id="newsletter-form">
+<input class="w-full h-12 px-4 rounded-lg bg-surface-primary text-on-surface font-body-md text-body-md placeholder:text-muted-text focus:outline-none" placeholder="Enter your email address" required="" type="email"/>
+<button class="w-full h-12 rounded-lg bg-primary-container text-on-primary font-label-button text-label-button shadow-sm active:scale-95 transition-transform" type="submit">
+        Subscribe
+      </button>
+</form>
+<p class="hidden font-label-ui text-label-ui text-status-success pt-1" id="newsletter-success">
+      You're in! Check your inbox for your 10% off code.
+    </p>
+</section>
+</div>
+<script>
+  document.querySelectorAll('.category-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.category-chip').forEach((c) => {
+        c.classList.remove('bg-primary-container', 'text-on-primary');
+        c.classList.add('bg-surface-container-low', 'text-primary-container');
+      });
+      chip.classList.remove('bg-surface-container-low', 'text-primary-container');
+      chip.classList.add('bg-primary-container', 'text-on-primary');
+    });
+  });
+
+  document.querySelectorAll('.wishlist-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isFilled = icon.style.fontVariationSettings.includes('1');
+      if (isFilled) {
+        icon.style.fontVariationSettings = "'FILL' 0";
+        btn.classList.remove('text-status-sale');
+        btn.classList.add('text-on-surface-variant');
+      } else {
+        icon.style.fontVariationSettings = "'FILL' 1";
+        btn.classList.remove('text-on-surface-variant');
+        btn.classList.add('text-status-sale');
+      }
+    });
+  });
+
+  document.querySelectorAll('.add-cart-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const originalText = btn.textContent;
+      btn.textContent = 'Added!';
+      btn.classList.remove('bg-primary-container');
+      btn.classList.add('bg-status-success');
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.classList.remove('bg-status-success');
+        btn.classList.add('bg-primary-container');
+      }, 1200);
+    });
+  });
+
+  const newsletterForm = document.getElementById('newsletter-form');
+  const newsletterSuccess = document.getElementById('newsletter-success');
+  if (newsletterForm && newsletterSuccess) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      newsletterSuccess.classList.remove('hidden');
+      newsletterForm.reset();
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-primary/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-sm"><a aria-current="page" class="flex flex-col items-center justify-center gap-1 w-16 h-14 transition-colors text-primary font-semibold" data-path="home" href="#"><span class="material-symbols-outlined">home</span><span class="font-label-badge text-label-badge">Home</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="#"><span class="material-symbols-outlined">grid_view</span><span class="font-label-badge text-label-badge">Shop</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined">favorite</span><span class="font-label-badge text-label-badge">Wishlist</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="cart" href="#"><span class="material-symbols-outlined">shopping_bag</span><span class="font-label-badge text-label-badge">Bag</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="account" href="#"><span class="material-symbols-outlined">person</span><span class="font-label-badge text-label-badge">Account</span></a></div></nav></body></html>

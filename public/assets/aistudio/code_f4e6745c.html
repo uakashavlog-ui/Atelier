@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"error":"#ba1a1a","surface-dim":"#d2d9f4","on-background":"#131b2e","surface-container-lowest":"#ffffff","primary":"#004ac6","background":"#faf8ff","primary-hover":"#1D4ED8","inverse-on-surface":"#eef0ff","brand-whatsapp":"#25D366","secondary":"#006591","surface-tint":"#0053db","on-tertiary-fixed-variant":"#40484f","on-primary-fixed-variant":"#003ea8","tertiary-container":"#676e76","on-surface-variant":"#434655","inverse-surface":"#283044","status-warning":"#F59E0B","on-tertiary":"#ffffff","on-primary-container":"#eeefff","secondary-fixed":"#c9e6ff","primary-fixed":"#dbe1ff","muted-text":"#64748B","on-secondary-fixed-variant":"#004c6e","secondary-fixed-dim":"#89ceff","on-error-container":"#93000a","secondary-container":"#39b8fd","status-sale":"#DC2626","outline":"#737686","surface-secondary":"#F8FAFF","border-subtle":"#E2E8F0","primary-fixed-dim":"#b4c5ff","on-secondary":"#ffffff","on-tertiary-fixed":"#151c23","surface":"#faf8ff","primary-container":"#2563eb","surface-container-high":"#e2e7ff","on-surface":"#131b2e","on-secondary-container":"#004666","surface-bright":"#faf8ff","surface-variant":"#dae2fd","tertiary":"#4e565d","tertiary-fixed":"#dce3ec","on-primary-fixed":"#00174b","error-container":"#ffdad6","body-text":"#334155","surface-container-highest":"#dae2fd","on-secondary-fixed":"#001e2f","tertiary-fixed-dim":"#c0c7d0","inverse-primary":"#b4c5ff","surface-primary":"#FFFFFF","on-primary":"#ffffff","on-error":"#ffffff","outline-variant":"#c3c6d7","surface-container":"#eaedff","on-tertiary-container":"#eaf1fa","status-success":"#16A34A","surface-container-low":"#f2f3ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-2xl":"2.5rem","gutter":"1.25rem","margin":"2.5rem","gutter-mobile":"0.75rem","space-sm":"0.5rem","space-lg":"1rem","space-3xl":"5rem","space-xl":"1.5rem","space-md":"0.75rem","margin-mobile":"1rem"},"fontFamily":{"label-badge":["Inter"],"display-hero-mobile":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"headline-md":["Space Grotesk"],"price-lg":["Space Grotesk"],"body-sm":["Inter"],"body-lg":["Inter"],"label-ui":["Inter"],"price-md":["Space Grotesk"],"headline-xl":["Space Grotesk"],"body-md":["Inter"],"headline-lg":["Space Grotesk"],"label-button":["Space Grotesk"],"headline-sm":["Space Grotesk"],"display-hero":["Space Grotesk"]},"fontSize":{"label-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"price-lg":["24px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-ui":["13px",{"lineHeight":"18px","fontWeight":"500"}],"price-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-button":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"display-hero":["64px",{"lineHeight":"72px","letterSpacing":"-0.03em","fontWeight":"700"}]}}}}</script><style>body{min-height:max(884px,100dvh);}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body-md flex flex-col"><header class="fixed top-0 w-full z-50 bg-surface-primary/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center text-on-surface rounded-lg hover:bg-surface-container-low active:scale-95 transition-transform" onclick="history.back()" type="button"><span class="material-symbols-outlined">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Customer Account   Order Detail (Mobile)</h1></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="Cart" class="relative w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg" data-path="cart" href="#"><span class="material-symbols-outlined">shopping_bag</span></a></div></div></header><main class="flex flex-col relative w-full px-margin-mobile pt-16 pb-safe bg-surface"><div class="flex flex-col w-full pb-space-2xl gap-space-lg">
+<!-- Status Flash Banner (Delight/Urgency Pill) -->
+<div class="flex items-center justify-between bg-primary-fixed px-space-md py-space-sm rounded-xl">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="relative flex h-2.5 w-2.5 shrink-0">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<p class="font-body-sm text-body-sm text-on-primary-fixed truncate font-medium">In Transit: Scheduled for delivery tomorrow</p>
+</div>
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0">local_shipping</span>
+</div>
+<!-- Order Header Card -->
+<div class="flex flex-col bg-surface-container-lowest p-space-lg rounded-xl shadow-sm gap-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<span class="font-label-badge text-label-badge text-muted-text uppercase">Order Reference</span>
+<h2 class="font-price-md text-price-md text-on-surface tracking-tight truncate mt-0.5">#PK-2024-00847</h2>
+</div>
+<span class="inline-flex items-center gap-1 bg-primary text-on-primary font-label-badge text-label-badge px-2.5 py-1 rounded-full shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+        Shipped
+      </span>
+</div>
+<div class="flex items-center gap-space-xs text-muted-text pt-space-xs">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span class="font-body-sm text-body-sm">Placed on 15 Nov 2024 • 04:32 PM</span>
+</div>
+</div>
+<!-- Order Journey Tracker (Vertical Step-Flow) -->
+<div class="flex flex-col bg-surface-container-lowest p-space-lg rounded-xl shadow-sm gap-space-md">
+<div class="flex items-center justify-between pb-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tracking Journey</h3>
+<span class="font-label-badge text-label-badge text-primary bg-primary-fixed px-2 py-0.5 rounded-full">TCS Express</span>
+</div>
+<div class="flex flex-col relative pl-2">
+<!-- Continuous vertical track -->
+<div class="absolute left-[17px] top-3 bottom-5 w-0.5 bg-surface-container-high"></div>
+<!-- Step 1: Pending (Completed) -->
+<div class="flex items-start gap-space-md relative pb-space-lg">
+<div class="w-8 h-8 rounded-full bg-status-success text-on-primary flex items-center justify-center shrink-0 z-10 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0 pt-0.5">
+<span class="font-label-button text-label-button text-on-surface">Order Received</span>
+<span class="font-body-sm text-body-sm text-muted-text">Nov 15 • 04:32 PM</span>
+</div>
+</div>
+<!-- Step 2: Confirmed (Completed) -->
+<div class="flex items-start gap-space-md relative pb-space-lg">
+<div class="w-8 h-8 rounded-full bg-status-success text-on-primary flex items-center justify-center shrink-0 z-10 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0 pt-0.5">
+<span class="font-label-button text-label-button text-on-surface">Payment &amp; Stock Confirmed</span>
+<span class="font-body-sm text-body-sm text-muted-text">Nov 15 • 05:10 PM</span>
+</div>
+</div>
+<!-- Step 3: Processing (Completed) -->
+<div class="flex items-start gap-space-md relative pb-space-lg">
+<div class="w-8 h-8 rounded-full bg-status-success text-on-primary flex items-center justify-center shrink-0 z-10 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<div class="flex flex-col min-w-0 pt-0.5">
+<span class="font-label-button text-label-button text-on-surface">Packed &amp; Ready at Lahore Hub</span>
+<span class="font-body-sm text-body-sm text-muted-text">Nov 16 • 09:30 AM</span>
+</div>
+</div>
+<!-- Step 4: Shipped (Active Node) -->
+<div class="flex items-start gap-space-md relative pb-space-lg">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 z-10 shadow-md">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<div class="flex flex-col min-w-0 bg-surface-container-low p-space-md rounded-xl w-full">
+<div class="flex items-center justify-between">
+<span class="font-label-button text-label-button text-primary">In Transit</span>
+<span class="font-label-badge text-label-badge text-status-success font-semibold">Active</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">Dispatched via TCS Logistics</p>
+<div class="flex items-center justify-between mt-2 pt-2 bg-surface-container-lowest px-space-sm py-1.5 rounded-lg">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-muted-text">tag</span>
+<span class="font-body-sm text-body-sm font-semibold text-body-text tracking-wider truncate">TCS-992014</span>
+</div>
+<button class="text-primary hover:text-primary-hover font-label-badge text-label-badge flex items-center gap-0.5 shrink-0 active:scale-95 transition-transform" id="copyTrackingBtn" onclick="navigator.clipboard.writeText('TCS-992014'); this.innerText='COPIED!'; setTimeout(() =&gt; this.innerText='COPY', 1800);" type="button">
+              COPY
+            </button>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">schedule</span>
+            Arriving Tomorrow • By 4:00 PM
+          </span>
+</div>
+</div>
+<!-- Step 5: Delivered (Pending) -->
+<div class="flex items-start gap-space-md relative">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-muted-text flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+</div>
+<div class="flex flex-col min-w-0 pt-0.5 opacity-65">
+<span class="font-label-button text-label-button text-body-text">Out for Delivery &amp; Delivery</span>
+<span class="font-body-sm text-body-sm text-muted-text">Estimated 17 Nov 2024</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Items in Package Card -->
+<div class="flex flex-col bg-surface-container-lowest p-space-lg rounded-xl shadow-sm gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Items in Package</h3>
+<span class="bg-surface-container-high text-on-surface font-label-badge text-label-badge px-2 py-0.5 rounded-full">3</span>
+</div>
+<span class="font-label-badge text-label-badge text-muted-text">Standard Courier</span>
+</div>
+<!-- Item List -->
+<div class="flex flex-col gap-space-md">
+<!-- Item 1 -->
+<div class="flex items-center gap-space-md bg-surface-container-low/60 p-space-sm rounded-xl">
+<div class="w-16 h-20 rounded-lg overflow-hidden bg-surface-container-high shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="High-contrast studio editorial flatlay of a heavyweight streetwear hoodie in electric cobalt blue, premium french terry texture, subtle drop shadow, minimalist clean aesthetic with white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyCagvkBiMV8iR-W8kxrtFDaSawTjsak37ZMBbhfUxYzEW6y-OmoSXOOVpaikuNkQd4IciPy7Bm71z_bBrTUcBBv7v5fjISz9T_jn5Po7Eb_9O-W3ZPGg774YNh2cNt25RTjRU1S2nJQpklQZSoov5ABzVG79WtXSU9qIpKHskrl0qb85X0A1JMiqImn-JcmVUV9qQ5JM2fIK_6YJ8IP5Q940IlNGme6gkYwmk1L4"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 gap-0.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Kinetic Heavyweight Hoodie</h4>
+<span class="font-body-sm text-body-sm text-muted-text">Cobalt Blue • Size L</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-body-text">Qty: 1</span>
+<span class="font-price-md text-price-md text-on-surface font-bold">Rs. 3,499</span>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center gap-space-md bg-surface-container-low/60 p-space-sm rounded-xl">
+<div class="w-16 h-20 rounded-lg overflow-hidden bg-surface-container-high shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Modern technical fleece cargo joggers folded neatly in rich earthy olive green color, technical pocket zippers, matte fabric finish, editorial studio lighting, ultra-sharp detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW6HvXjK0_L3_kN8PMn--usVpYheWTqp2l6q0p0SP26WywndjkA-cvuBeKPKtbtd6mNdO4XnJTCq7Xlp8aMlDfR2Qdf6thshmPuXO7nJ1S5C4d8gbTYhnmdLnTiwDvv7QARkdIkkIgS9tEOfGj4fsOAFGsL-YONlGnrxgRQJttoNA2yAKGyWKRjUY0en7Vo0ChUxxjyY6oLLwWJdpLWnnc_InbF22PG0QyaNoih5I"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 gap-0.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Tech Fleece Cargo Joggers</h4>
+<span class="font-body-sm text-body-sm text-muted-text">Olive • Size 32</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-body-text">Qty: 1</span>
+<span class="font-price-md text-price-md text-on-surface font-bold">Rs. 2,850</span>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center gap-space-md bg-surface-container-low/60 p-space-sm rounded-xl">
+<div class="w-16 h-20 rounded-lg overflow-hidden bg-surface-container-high shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Close up architectural fashion shot of a structured twill baseball cap in deep jet black with reinforced brim, premium stitching, pure studio illumination, white backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKcbgXFYpEdqnGUoZTQGuKeWhugYOY61pU_YI3YydfzWYe-JlNXbhvAGkz4deUPpTOnaFyY9MlBrNqAuMXCAeJR7czOL7QO0sUv5a9uNvfkaPIgMDLsZbSw9kM-O72r4e7ybb2ZJbCQ-oNzKr--pjyraeilHdP_NtJ1l2bYrdwPbMs_qXyX1ZlsSoTZMKppi6YJTLG1ePQ8OgEPGV_NqXTNyGPu5iAuUx7_DXIKjE"/>
+</div>
+<div class="flex flex-col min-w-0 flex-1 gap-0.5">
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Structured Twill Cap</h4>
+<span class="font-body-sm text-body-sm text-muted-text">Jet Black • One Size</span>
+<div class="flex items-center justify-between mt-1">
+<span class="font-body-sm text-body-sm text-body-text">Qty: 1</span>
+<span class="font-price-md text-price-md text-on-surface font-bold">Rs. 1,450</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Delivery & Payment Information (Split Panels) -->
+<div class="flex flex-col gap-space-md">
+<!-- Shipping Address -->
+<div class="flex flex-col bg-surface-container-lowest p-space-lg rounded-xl shadow-sm gap-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Delivery Address</h3>
+</div>
+<div class="flex flex-col pt-space-xs">
+<span class="font-label-button text-label-button text-on-surface">Hamza Tariq</span>
+<p class="font-body-sm text-body-sm text-body-text mt-0.5 leading-relaxed">
+          House 42, Street 11, DHA Phase 6<br/>
+          Lahore, Punjab
+        </p>
+<div class="flex items-center gap-1.5 mt-2 text-muted-text">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span class="font-body-sm text-body-sm font-medium text-body-text">0300-1234567</span>
+</div>
+</div>
+</div>
+<!-- Payment Method & Summary -->
+<div class="flex flex-col bg-surface-container-lowest p-space-lg rounded-xl shadow-sm gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Payment Method</h3>
+</div>
+<span class="bg-status-success/10 text-status-success font-label-badge text-label-badge px-2.5 py-0.5 rounded-full font-semibold">COD Verified</span>
+</div>
+<div class="flex flex-col bg-surface-container-low p-space-md rounded-xl gap-space-xs">
+<div class="flex items-center justify-between font-body-sm text-body-sm text-muted-text">
+<span>Subtotal</span>
+<span>Rs. 7,799</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-status-sale">
+<span>Promotional Discount</span>
+<span>- Rs. 500</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-muted-text">
+<span>Standard Delivery</span>
+<span class="text-status-success font-medium">Free</span>
+</div>
+<div class="flex items-center justify-between pt-space-sm mt-space-xs border-t-0 bg-surface-container-highest/50 -mx-space-md -mb-space-md p-space-md rounded-b-xl">
+<div class="flex flex-col">
+<span class="font-label-button text-label-button text-on-surface">Cash on Delivery</span>
+<span class="font-body-sm text-body-sm text-muted-text">Pay upon arrival</span>
+</div>
+<span class="font-price-lg text-price-lg text-primary">Rs. 7,299</span>
+</div>
+</div>
+</div>
+</div>
+<!-- WhatsApp Customer Delight Card -->
+<div class="flex flex-col bg-surface-container-lowest p-space-lg rounded-xl shadow-sm gap-space-sm relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-brand-whatsapp/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-full bg-brand-whatsapp/15 flex items-center justify-center text-brand-whatsapp shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">chat</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Need to change delivery time?</h4>
+<p class="font-body-sm text-body-sm text-muted-text mt-0.5">Our Karachi &amp; Lahore coordinators can reschedule courier drop-off instantly.</p>
+</div>
+</div>
+<a class="mt-space-xs w-full bg-brand-whatsapp hover:brightness-105 active:scale-[0.98] transition-all text-on-primary font-label-button text-label-button py-3 px-space-lg rounded-xl flex items-center justify-center gap-2 shadow-sm" href="https://wa.me/923001234567?text=Hi%20Team%2C%20regarding%20Order%20%23PK-2024-00847%20I%20would%20like%20to%20reschedule%20delivery." rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">forum</span>
+      Chat with Support Team
+    </a>
+</div>
+<!-- Bottom Core Actions (Invoice & Reorder) -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<button class="w-full bg-primary-container hover:bg-primary-hover active:scale-[0.98] transition-all text-on-primary font-label-button text-label-button py-3.5 px-space-lg rounded-xl flex items-center justify-center gap-2 shadow-md" onclick="const original=this.innerHTML; this.innerHTML='&lt;span class=\'material-symbols-outlined animate-spin text-[18px]\'&gt;progress_activity&lt;/span&gt; Adding to Bag...'; setTimeout(()=&gt;{ this.innerHTML='&lt;span class=\'material-symbols-outlined text-[18px]\'&gt;check&lt;/span&gt; Items Added to Cart!'; setTimeout(()=&gt;this.innerHTML=original, 2200); }, 750);" type="button">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+      Reorder All Items
+    </button>
+<button class="w-full bg-surface-container-lowest hover:bg-surface-container-low active:scale-[0.98] transition-all text-primary font-label-button text-label-button py-3 px-space-lg rounded-xl flex items-center justify-center gap-2 shadow-sm" onclick="this.innerHTML='&lt;span class=\'material-symbols-outlined text-[18px]\'&gt;download_done&lt;/span&gt; Generating PDF...'; setTimeout(()=&gt;{ this.innerHTML='&lt;span class=\'material-symbols-outlined text-[18px]\'&gt;file_download&lt;/span&gt; Download Invoice PDF'; }, 1600);" type="button">
+<span class="material-symbols-outlined text-[18px]">file_download</span>
+      Download Invoice PDF
+    </button>
+</div>
+</div></main></body></html>

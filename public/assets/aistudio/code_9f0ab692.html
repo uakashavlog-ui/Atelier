@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary":"#006591","error-container":"#ffdad6","inverse-on-surface":"#eef0ff","tertiary-fixed":"#dce3ec","background":"#faf8ff","on-surface-variant":"#434655","tertiary-container":"#676e76","on-secondary":"#ffffff","outline":"#737686","surface-bright":"#faf8ff","surface-variant":"#dae2fd","on-secondary-fixed-variant":"#004c6e","outline-variant":"#c3c6d7","error":"#ba1a1a","on-error-container":"#93000a","muted-text":"#64748B","surface-container-lowest":"#ffffff","status-success":"#16A34A","primary":"#004ac6","surface-primary":"#FFFFFF","primary-fixed-dim":"#b4c5ff","on-primary-fixed":"#00174b","on-tertiary-fixed":"#151c23","surface-tint":"#0053db","inverse-primary":"#b4c5ff","on-primary-fixed-variant":"#003ea8","surface-container-high":"#e2e7ff","on-secondary-container":"#004666","surface-secondary":"#F8FAFF","surface-container-highest":"#dae2fd","status-warning":"#F59E0B","inverse-surface":"#283044","on-surface":"#131b2e","primary-container":"#2563eb","secondary-container":"#39b8fd","status-sale":"#DC2626","body-text":"#334155","primary-hover":"#1D4ED8","secondary-fixed-dim":"#89ceff","brand-whatsapp":"#25D366","on-primary-container":"#eeefff","on-background":"#131b2e","on-error":"#ffffff","on-tertiary":"#ffffff","on-primary":"#ffffff","surface-container-low":"#f2f3ff","tertiary":"#4e565d","border-subtle":"#E2E8F0","on-tertiary-container":"#eaf1fa","on-secondary-fixed":"#001e2f","surface":"#faf8ff","tertiary-fixed-dim":"#c0c7d0","on-tertiary-fixed-variant":"#40484f","primary-fixed":"#dbe1ff","surface-container":"#eaedff","surface-dim":"#d2d9f4","secondary-fixed":"#c9e6ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-2xl":"2.5rem","space-sm":"0.5rem","space-lg":"1rem","margin-mobile":"1rem","space-3xl":"5rem","space-xs":"0.25rem","margin":"2.5rem","space-md":"0.75rem","gutter-mobile":"0.75rem","gutter":"1.25rem","space-xl":"1.5rem"},"fontFamily":{"headline-md":["Space Grotesk"],"display-hero-mobile":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"label-ui":["Inter"],"label-button":["Space Grotesk"],"price-lg":["Space Grotesk"],"label-badge":["Inter"],"display-hero":["Space Grotesk"],"price-md":["Space Grotesk"],"body-md":["Inter"],"body-lg":["Inter"],"headline-sm":["Space Grotesk"],"body-sm":["Inter"],"headline-lg":["Space Grotesk"],"headline-xl":["Space Grotesk"]},"fontSize":{"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-ui":["13px",{"lineHeight":"18px","fontWeight":"500"}],"label-button":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"price-lg":["24px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"600"}],"display-hero":["64px",{"lineHeight":"72px","letterSpacing":"-0.03em","fontWeight":"700"}],"price-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface-secondary text-body-text antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-inverse-surface z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="px-space-xl py-space-xl"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">bolt</span></div><div class="leading-none"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-inverse-on-surface block">KINETIC PK</span><span class="font-label-badge text-label-badge uppercase tracking-widest text-outline-variant block mt-1">Admin Portal</span></div></div></div><nav class="flex-1 px-space-md space-y-1.5" data-active-classes="bg-primary-container text-on-primary font-bold shadow-sm"><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="admin-dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="admin-orders-list" href="#"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span>Orders</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="admin-products-list" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Products</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="categories" href="#"><span class="material-symbols-outlined text-[20px]">category</span><span>Categories</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="coupons" href="#"><span class="material-symbols-outlined text-[20px]">confirmation_number</span><span>Coupons</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="customers" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Customers</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="banners" href="#"><span class="material-symbols-outlined text-[20px]">view_carousel</span><span>Banners</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="p-space-md"><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-error/15 hover:text-error-container transition-all font-label-button text-label-button" data-path="logout" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-primary/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="relative w-full max-w-md"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-secondary text-body-sm font-body-sm text-on-surface placeholder:text-muted-text focus:outline-none focus:bg-surface-primary shadow-sm" placeholder="Search orders, inventory, customers (PKR)..." type="text"/></div></div><div class="flex items-center gap-space-lg"><a class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-lg bg-surface-variant/50 text-primary hover:bg-surface-variant hover:text-primary-hover transition-colors font-label-ui text-label-ui" href="#"><span class="material-symbols-outlined text-[16px]">open_in_new</span><span>View Storefront</span></a><button class="relative p-2 rounded-lg text-muted-text hover:bg-surface-secondary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-sale"></span></button><div class="flex items-center gap-space-md pl-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden lg:block text-left leading-tight"><span class="block font-headline-sm text-label-ui text-on-surface">Bilal Khan</span><span class="block font-label-badge text-label-badge text-muted-text uppercase tracking-wider">Super Admin</span></div></div></div></header><main class="w-full px-space-xl pt-16 min-h-screen bg-surface-secondary"><div class="flex flex-col w-full pb-space-3xl">
+<!-- Top Headline & Action Controls -->
+<div class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-lg mb-space-xl">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-badge text-label-badge uppercase tracking-widest">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Live Dispatch Network
+        </span>
+<span class="text-outline text-label-badge">TCS • Leopards • Call Courier</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Customer Orders</h1>
+<p class="font-body-md text-body-md text-muted-text mt-1">Manage, verify, and dispatch nationwide Cash on Delivery and prepaid orders across Pakistan.</p>
+</div>
+<div class="flex items-center gap-space-md flex-wrap">
+<button class="inline-flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-primary text-primary hover:bg-surface-container-low transition-all shadow-sm font-label-button text-label-button active:scale-95">
+<span class="material-symbols-outlined text-[19px]">file_download</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-xl py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary-hover shadow-sm transition-all font-label-button text-label-button active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>Create Manual Order</span>
+</button>
+</div>
+</div>
+<!-- Regional KPI Mini Sparks Bar -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md mb-space-xl">
+<div class="p-space-lg rounded-xl bg-surface-primary shadow-sm flex items-center justify-between">
+<div>
+<p class="font-label-badge text-label-badge uppercase tracking-wider text-muted-text">Awaiting COD Confirmation</p>
+<p class="font-headline-lg text-headline-lg text-status-warning mt-0.5">24 Orders</p>
+<span class="font-body-sm text-body-sm text-muted-text">Rs. 182,450 at risk</span>
+</div>
+<div class="w-11 h-11 rounded-lg bg-status-warning/10 flex items-center justify-center text-status-warning">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-primary shadow-sm flex items-center justify-between">
+<div>
+<p class="font-label-badge text-label-badge uppercase tracking-wider text-muted-text">Ready for TCS Pickup</p>
+<p class="font-headline-lg text-headline-lg text-primary-container mt-0.5">58 Parcels</p>
+<span class="font-body-sm text-body-sm text-muted-text">Manifest #MN-9924</span>
+</div>
+<div class="w-11 h-11 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[24px]">local_shipping</span>
+</div>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-primary shadow-sm flex items-center justify-between">
+<div>
+<p class="font-label-badge text-label-badge uppercase tracking-wider text-muted-text">COD Realization (30d)</p>
+<p class="font-headline-lg text-headline-lg text-status-success mt-0.5">92.4%</p>
+<span class="font-body-sm text-body-sm text-status-success">+3.2% vs last month</span>
+</div>
+<div class="w-11 h-11 rounded-lg bg-status-success/10 flex items-center justify-center text-status-success">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+</div>
+<div class="p-space-lg rounded-xl bg-surface-primary shadow-sm flex items-center justify-between">
+<div>
+<p class="font-label-badge text-label-badge uppercase tracking-wider text-muted-text">Return To Origin (RTO)</p>
+<p class="font-headline-lg text-headline-lg text-status-sale mt-0.5">2.7%</p>
+<span class="font-body-sm text-body-sm text-muted-text">Target: &lt; 3.5%</span>
+</div>
+<div class="w-11 h-11 rounded-lg bg-status-sale/10 flex items-center justify-center text-status-sale">
+<span class="material-symbols-outlined text-[24px]">assignment_return</span>
+</div>
+</div>
+</div>
+<!-- Status Filter Tabs -->
+<div class="bg-surface-primary rounded-xl p-1.5 shadow-sm mb-space-lg overflow-x-auto">
+<div class="flex items-center gap-1.5 min-w-max">
+<button class="inline-flex items-center gap-2 px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-label-button text-label-button shadow-sm transition-all">
+<span>All Orders</span>
+<span class="px-2 py-0.5 rounded-full bg-on-primary/20 text-on-primary font-label-badge text-label-badge">1,247</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface hover:bg-surface-secondary font-label-button text-label-button transition-all">
+<span>Pending Verification</span>
+<span class="px-2 py-0.5 rounded-full bg-status-warning/15 text-status-warning font-label-badge text-label-badge font-bold">24</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface hover:bg-surface-secondary font-label-button text-label-button transition-all">
+<span>Confirmed / Processing</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/30 text-secondary font-label-badge text-label-badge font-bold">58</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface hover:bg-surface-secondary font-label-button text-label-button transition-all">
+<span>Shipped / In Transit</span>
+<span class="px-2 py-0.5 rounded-full bg-primary/15 text-primary font-label-badge text-label-badge font-bold">89</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface hover:bg-surface-secondary font-label-button text-label-button transition-all">
+<span>Delivered</span>
+<span class="px-2 py-0.5 rounded-full bg-status-success/15 text-status-success font-label-badge text-label-badge font-bold">1,042</span>
+</button>
+<button class="inline-flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface hover:bg-surface-secondary font-label-button text-label-button transition-all">
+<span>Cancelled / Returned</span>
+<span class="px-2 py-0.5 rounded-full bg-status-sale/15 text-status-sale font-label-badge text-label-badge font-bold">34</span>
+</button>
+</div>
+</div>
+<!-- Search & Filter Controls Toolbar -->
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm mb-space-lg flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<div class="flex flex-col md:flex-row md:items-center gap-space-md flex-1">
+<!-- Search Input -->
+<div class="relative w-full md:w-[380px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-secondary text-body-sm font-body-sm text-on-surface placeholder:text-muted-text focus:outline-none focus:bg-surface-container-lowest shadow-sm transition-all" placeholder="Search by Order ID, customer, phone (03XX), or city..." type="text"/>
+</div>
+<!-- Couriers Filter -->
+<div class="relative min-w-[210px]">
+<select class="w-full appearance-none pl-3.5 pr-9 py-2.5 rounded-lg bg-surface-secondary text-body-sm font-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest shadow-sm transition-all cursor-pointer">
+<option>All Couriers (TCS / Leopards)</option>
+<option>TCS Express Priority</option>
+<option>Leopards Overland</option>
+<option>Call Courier (Special COD)</option>
+<option>Rider Self-Dispatch (LHE)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-text pointer-events-none text-[18px]">keyboard_arrow_down</span>
+</div>
+<!-- City Filter -->
+<div class="relative min-w-[190px]">
+<select class="w-full appearance-none pl-3.5 pr-9 py-2.5 rounded-lg bg-surface-secondary text-body-sm font-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest shadow-sm transition-all cursor-pointer">
+<option>All Cities (Nationwide)</option>
+<option>Lahore, Punjab</option>
+<option>Karachi, Sindh</option>
+<option>Islamabad, ICT</option>
+<option>Rawalpindi, Punjab</option>
+<option>Faisalabad, Punjab</option>
+<option>Multan, Punjab</option>
+<option>Peshawar, KP</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-text pointer-events-none text-[18px]">keyboard_arrow_down</span>
+</div>
+<!-- Date Range -->
+<div class="relative min-w-[150px]">
+<select class="w-full appearance-none pl-3.5 pr-9 py-2.5 rounded-lg bg-surface-secondary text-body-sm font-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest shadow-sm transition-all cursor-pointer">
+<option>Last 30 Days</option>
+<option>Today (15 Nov)</option>
+<option>Yesterday</option>
+<option>Last 7 Days</option>
+<option>This Month (Nov 2024)</option>
+<option>Custom Calendar...</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-text pointer-events-none text-[18px]">keyboard_arrow_down</span>
+</div>
+</div>
+<div class="flex items-center justify-between xl:justify-end gap-space-md text-muted-text font-body-sm text-body-sm">
+<span class="whitespace-nowrap font-medium text-on-surface">Showing 1–10 of 1,247 orders</span>
+<button class="p-2 rounded-lg bg-surface-secondary hover:bg-surface-container-low text-on-surface transition-colors" title="Reload List">
+<span class="material-symbols-outlined text-[18px] block">refresh</span>
+</button>
+</div>
+</div>
+<!-- Orders Data Table Container -->
+<div class="bg-surface-primary rounded-xl shadow-sm overflow-hidden mb-space-xl">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/70 font-label-button text-label-ui text-muted-text">
+<th class="py-3.5 pl-4 pr-3 w-12 text-center">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</th>
+<th class="py-3.5 px-3">Order ID</th>
+<th class="py-3.5 px-3">Customer &amp; Contact</th>
+<th class="py-3.5 px-3">Destination City</th>
+<th class="py-3.5 px-3">Order Date</th>
+<th class="py-3.5 px-3">Items</th>
+<th class="py-3.5 px-3">Total Amount</th>
+<th class="py-3.5 px-3">Payment Method</th>
+<th class="py-3.5 px-3">Order Status</th>
+<th class="py-3.5 pl-3 pr-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-sm text-body-sm">
+<!-- Row 1 (Selected Row) -->
+<tr class="bg-surface-container-low/30 hover:bg-surface-secondary transition-colors">
+<td class="py-3.5 pl-4 pr-3 text-center">
+<input checked="" class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<a class="font-headline-sm text-label-ui text-primary-container hover:underline block" href="#">#PK-2024-00847</a>
+<span class="font-label-badge text-label-badge text-muted-text">TCS: 7739102441</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Hamza Tariq</div>
+<div class="text-muted-text font-mono text-[12px] flex items-center gap-1">
+<span>0300-1234567</span>
+<span class="material-symbols-outlined text-[13px] text-brand-whatsapp">chat</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Lahore</div>
+<div class="text-muted-text text-[12px] truncate max-w-[130px]" title="DHA Phase 6">DHA Phase 6</div>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<div>15 Nov 2024</div>
+<div class="text-muted-text text-[12px]">04:32 PM</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-badge text-label-badge text-on-surface">3 items</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="font-price-md text-headline-sm text-on-surface">Rs. 7,917</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-secondary text-[12px] font-medium text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-muted-text">local_shipping</span>
+<span>Cash on Delivery</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-badge text-label-badge font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Shipped
+              </span>
+</td>
+<td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-label-ui text-[12px] transition-colors">
+                  View Detail
+                </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-whatsapp/15 text-brand-whatsapp hover:bg-brand-whatsapp/25 font-label-ui text-[12px] font-semibold transition-colors" title="Send WhatsApp Delivery Update">
+<span class="material-symbols-outlined text-[15px]">send</span>
+<span>Alert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-secondary transition-colors">
+<td class="py-3.5 pl-4 pr-3 text-center">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<a class="font-headline-sm text-label-ui text-primary-container hover:underline block" href="#">#PK-2024-00846</a>
+<span class="font-label-badge text-label-badge text-muted-text">Auto-Booked</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Zainab Raza</div>
+<div class="text-muted-text font-mono text-[12px] flex items-center gap-1">
+<span>0321-9876543</span>
+<span class="material-symbols-outlined text-[13px] text-brand-whatsapp">chat</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Karachi</div>
+<div class="text-muted-text text-[12px] truncate max-w-[130px]" title="Clifton Block 4">Clifton Block 4</div>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<div>15 Nov 2024</div>
+<div class="text-muted-text text-[12px]">02:15 PM</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-badge text-label-badge text-on-surface">2 items</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="font-price-md text-headline-sm text-on-surface">Rs. 5,498</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-secondary text-[12px] font-medium text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-muted-text">local_shipping</span>
+<span>Cash on Delivery</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 text-secondary font-label-badge text-label-badge font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Confirmed
+              </span>
+</td>
+<td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-label-ui text-[12px] transition-colors">
+                  View Detail
+                </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-whatsapp/15 text-brand-whatsapp hover:bg-brand-whatsapp/25 font-label-ui text-[12px] font-semibold transition-colors">
+<span class="material-symbols-outlined text-[15px]">send</span>
+<span>Alert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-secondary transition-colors">
+<td class="py-3.5 pl-4 pr-3 text-center">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<a class="font-headline-sm text-label-ui text-primary-container hover:underline block" href="#">#PK-2024-00845</a>
+<span class="font-label-badge text-label-badge text-status-warning font-semibold">COD Call Unanswered</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Bilal Ahmed</div>
+<div class="text-muted-text font-mono text-[12px] flex items-center gap-1">
+<span>0333-5551234</span>
+<span class="material-symbols-outlined text-[13px] text-muted-text">phone_in_talk</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Islamabad</div>
+<div class="text-muted-text text-[12px] truncate max-w-[130px]" title="Sector F-7/2">Sector F-7/2</div>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<div>15 Nov 2024</div>
+<div class="text-muted-text text-[12px]">11:20 AM</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-badge text-label-badge text-on-surface">1 item</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="font-price-md text-headline-sm text-on-surface">Rs. 3,499</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-secondary text-[12px] font-medium text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-muted-text">local_shipping</span>
+<span>Cash on Delivery</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-warning/15 text-status-warning font-label-badge text-label-badge font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-status-warning"></span>
+                Pending
+              </span>
+</td>
+<td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-label-ui text-[12px] transition-colors">
+                  View Detail
+                </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-status-warning/15 text-status-warning hover:bg-status-warning/25 font-label-ui text-[12px] font-semibold transition-colors">
+<span class="material-symbols-outlined text-[15px]">call</span>
+<span>Verify COD</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-secondary transition-colors">
+<td class="py-3.5 pl-4 pr-3 text-center">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<a class="font-headline-sm text-label-ui text-primary-container hover:underline block" href="#">#PK-2024-00844</a>
+<span class="font-label-badge text-label-badge text-status-success font-medium">Funds Remitted</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Ayesha Khan</div>
+<div class="text-muted-text font-mono text-[12px]">0301-4447890</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Rawalpindi</div>
+<div class="text-muted-text text-[12px] truncate max-w-[130px]" title="Bahria Town Ph 4">Bahria Town Ph 4</div>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<div>14 Nov 2024</div>
+<div class="text-muted-text text-[12px]">09:40 PM</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-badge text-label-badge text-on-surface">4 items</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="font-price-md text-headline-sm text-on-surface">Rs. 12,850</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-secondary text-[12px] font-medium text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-muted-text">local_shipping</span>
+<span>Cash on Delivery</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-success/15 text-status-success font-label-badge text-label-badge font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success"></span>
+                Delivered
+              </span>
+</td>
+<td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-label-ui text-[12px] transition-colors">
+                  View Detail
+                </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-variant text-on-surface font-label-ui text-[12px] font-medium transition-colors">
+<span class="material-symbols-outlined text-[15px]">receipt_long</span>
+<span>Invoice</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-secondary transition-colors">
+<td class="py-3.5 pl-4 pr-3 text-center">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<a class="font-headline-sm text-label-ui text-primary-container hover:underline block" href="#">#PK-2024-00843</a>
+<span class="font-label-badge text-label-badge text-muted-text">TCS Hub FSD</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Usman Farooq</div>
+<div class="text-muted-text font-mono text-[12px]">0345-2223344</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Faisalabad</div>
+<div class="text-muted-text text-[12px] truncate max-w-[130px]" title="Madina Town">Madina Town</div>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<div>14 Nov 2024</div>
+<div class="text-muted-text text-[12px]">06:10 PM</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-badge text-label-badge text-on-surface">2 items</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="font-price-md text-headline-sm text-on-surface">Rs. 6,299</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-secondary text-[12px] font-medium text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-muted-text">local_shipping</span>
+<span>Cash on Delivery</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary/10 text-primary font-label-badge text-label-badge font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Shipped
+              </span>
+</td>
+<td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-label-ui text-[12px] transition-colors">
+                  View Detail
+                </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 font-label-ui text-[12px] font-semibold transition-colors">
+<span class="material-symbols-outlined text-[15px]">near_me</span>
+<span>Track TCS</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-secondary transition-colors">
+<td class="py-3.5 pl-4 pr-3 text-center">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<a class="font-headline-sm text-label-ui text-primary-container hover:underline block" href="#">#PK-2024-00842</a>
+<span class="font-label-badge text-label-badge text-muted-text">Label Generated</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Mehwish Hayat</div>
+<div class="text-muted-text font-mono text-[12px]">0312-7778899</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Lahore</div>
+<div class="text-muted-text text-[12px] truncate max-w-[130px]" title="Gulberg III">Gulberg III</div>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<div>14 Nov 2024</div>
+<div class="text-muted-text text-[12px]">01:05 PM</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-badge text-label-badge text-on-surface">1 item</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="font-price-md text-headline-sm text-on-surface">Rs. 1,499</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-secondary text-[12px] font-medium text-on-surface">
+<span class="material-symbols-outlined text-[14px] text-muted-text">local_shipping</span>
+<span>Cash on Delivery</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-badge text-label-badge font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-hover"></span>
+                Processing
+              </span>
+</td>
+<td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-label-ui text-[12px] transition-colors">
+                  View Detail
+                </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary-hover font-label-ui text-[12px] font-semibold transition-colors">
+<span class="material-symbols-outlined text-[15px]">inventory</span>
+<span>Dispatch</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-surface-secondary transition-colors">
+<td class="py-3.5 pl-4 pr-3 text-center">
+<input class="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-3">
+<a class="font-headline-sm text-label-ui text-primary-container hover:underline block" href="#">#PK-2024-00841</a>
+<span class="font-label-badge text-label-badge text-error font-medium">Customer Refused OTP</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Daniyal Malik</div>
+<div class="text-muted-text font-mono text-[12px]">0302-6665544</div>
+</td>
+<td class="py-3.5 px-3">
+<div class="font-medium text-on-surface">Multan</div>
+<div class="text-muted-text text-[12px] truncate max-w-[130px]" title="Cantt Officers Colony">Cantt Officers Colony</div>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<div>13 Nov 2024</div>
+<div class="text-muted-text text-[12px]">08:30 PM</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container font-label-badge text-label-badge text-on-surface">2 items</span>
+</td>
+<td class="py-3.5 px-3 whitespace-nowrap">
+<span class="font-price-md text-headline-sm text-muted-text line-through">Rs. 4,998</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-secondary text-[12px] font-medium text-muted-text">
+<span class="material-symbols-outlined text-[14px]">local_shipping</span>
+<span>Cash on Delivery</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-status-sale/15 text-status-sale font-label-badge text-label-badge font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-status-sale"></span>
+                Cancelled
+              </span>
+</td>
+<td class="py-3.5 pl-3 pr-4 text-right whitespace-nowrap">
+<div class="inline-flex items-center gap-1">
+<button class="px-2.5 py-1.5 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-label-ui text-[12px] transition-colors">
+                  View Detail
+                </button>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-error/10 text-error hover:bg-error/20 font-label-ui text-[12px] font-semibold transition-colors">
+<span class="material-symbols-outlined text-[15px]">info</span>
+<span>Reason</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Footer Pagination & Bulk Operations Bar -->
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<!-- Left Bulk Action Control -->
+<div class="flex items-center gap-space-sm w-full md:w-auto">
+<span class="font-label-badge text-label-badge text-muted-text uppercase tracking-wider whitespace-nowrap">Bulk Action (1 selected):</span>
+<div class="relative min-w-[220px]">
+<select class="w-full appearance-none pl-3 pr-8 py-2 rounded-lg bg-surface-secondary text-body-sm font-body-sm text-on-surface focus:outline-none focus:bg-surface-container-lowest shadow-sm cursor-pointer">
+<option>Update Status to Shipped</option>
+<option>Print TCS Courier Consignments</option>
+<option>Send Bulk WhatsApp Tracking</option>
+<option>Mark Verified for Dispatch</option>
+<option>Cancel &amp; Restock Inventory</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-text pointer-events-none text-[18px]">keyboard_arrow_down</span>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-surface-variant hover:bg-surface-variant/80 text-primary font-label-button text-label-button transition-colors active:scale-95">
+        Apply
+      </button>
+</div>
+<!-- Right Pagination Bar -->
+<div class="flex items-center gap-1.5 w-full md:w-auto justify-end">
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-secondary text-muted-text hover:bg-surface-container text-body-sm font-body-sm transition-colors" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+<span class="hidden sm:inline">Previous</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-headline-sm text-label-ui flex items-center justify-center shadow-sm">
+          1
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-headline-sm text-label-ui flex items-center justify-center transition-colors">
+          2
+        </button>
+<button class="w-8 h-8 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-headline-sm text-label-ui flex items-center justify-center transition-colors">
+          3
+        </button>
+<span class="w-8 h-8 flex items-center justify-center text-muted-text font-body-sm">…</span>
+<button class="w-8 h-8 rounded-lg bg-surface-secondary hover:bg-surface-container text-on-surface font-headline-sm text-label-ui flex items-center justify-center transition-colors">
+          125
+        </button>
+</div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-secondary text-on-surface hover:bg-surface-container text-body-sm font-body-sm transition-colors">
+<span class="hidden sm:inline">Next</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Quick Regional Courier Status Note -->
+<div class="mt-space-lg flex items-center justify-between text-muted-text text-[12px] font-label-ui px-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-status-success inline-block"></span>
+<span>TCS Express API v2: Connected (Lahore Air Hub Normal Operations)</span>
+</div>
+<div class="flex items-center gap-4">
+<span>Auto-SMS OTP Gateway: 99.8% Delivered</span>
+<span>Current Currency Base: PKR (Rs.)</span>
+</div>
+</div>
+</div>
+<script>
+  // Simple table row interaction showcase
+  document.querySelectorAll('tbody tr').forEach(row => {
+    row.addEventListener('click', (e) => {
+      // Avoid firing if buttons, links or inputs are clicked
+      if (['BUTTON', 'A', 'INPUT', 'SPAN'].includes(e.target.tagName)) return;
+      const chk = row.querySelector('input[type="checkbox"]');
+      if (chk) {
+        chk.checked = !chk.checked;
+        if (chk.checked) {
+          row.classList.add('bg-surface-container-low/30');
+        } else {
+          row.classList.remove('bg-surface-container-low/30');
+        }
+      }
+    });
+  });
+</script></main></div></body></html>

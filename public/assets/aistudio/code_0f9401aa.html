@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><title>KINETIC PK ADMIN</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "error-container": "#ffdad6", "tertiary-fixed-dim": "#c0c7d0", "status-warning": "#F59E0B", "primary-fixed": "#dbe1ff", "surface-container-lowest": "#ffffff", "outline-variant": "#c3c6d7", "secondary-fixed-dim": "#89ceff", "brand-whatsapp": "#25D366", "tertiary": "#4e565d", "on-tertiary-fixed": "#151c23", "tertiary-fixed": "#dce3ec", "on-surface-variant": "#434655", "surface-secondary": "#F8FAFF", "on-error": "#ffffff", "on-secondary-fixed": "#001e2f", "on-error-container": "#93000a", "surface-bright": "#faf8ff", "on-secondary-fixed-variant": "#004c6e", "tertiary-container": "#676e76", "on-surface": "#131b2e", "secondary": "#006591", "surface-tint": "#0053db", "surface-dim": "#d2d9f4", "surface-container-high": "#e2e7ff", "on-background": "#131b2e", "outline": "#737686", "surface-primary": "#FFFFFF", "on-primary-fixed-variant": "#003ea8", "primary-fixed-dim": "#b4c5ff", "surface-container": "#eaedff", "status-success": "#16A34A", "primary-container": "#2563eb", "inverse-primary": "#b4c5ff", "inverse-surface": "#283044", "surface-container-low": "#f2f3ff", "on-secondary": "#ffffff", "surface": "#faf8ff", "on-tertiary-fixed-variant": "#40484f", "primary-hover": "#1D4ED8", "secondary-fixed": "#c9e6ff", "surface-variant": "#dae2fd", "on-primary": "#ffffff", "on-tertiary-container": "#eaf1fa", "on-primary-container": "#eeefff", "inverse-on-surface": "#eef0ff", "secondary-container": "#39b8fd", "on-secondary-container": "#004666", "body-text": "#334155", "background": "#faf8ff", "error": "#ba1a1a", "on-primary-fixed": "#00174b", "muted-text": "#64748B", "status-sale": "#DC2626", "border-subtle": "#E2E8F0", "primary": "#004ac6", "on-tertiary": "#ffffff", "surface-container-highest": "#dae2fd" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.25rem", "margin": "2.5rem", "margin-mobile": "1rem", "space-2xl": "2.5rem", "space-xs": "0.25rem", "gutter-mobile": "0.75rem", "space-3xl": "5rem", "space-sm": "0.5rem", "space-lg": "1rem", "space-md": "0.75rem", "space-xl": "1.5rem" }, "fontFamily": { "headline-xl": ["Space Grotesk"], "label-button": ["Space Grotesk"], "body-sm": ["Inter"], "label-badge": ["Inter"], "headline-sm": ["Space Grotesk"], "display-hero-mobile": ["Space Grotesk"], "body-lg": ["Inter"], "body-md": ["Inter"], "headline-lg": ["Space Grotesk"], "display-hero": ["Space Grotesk"], "price-lg": ["Space Grotesk"], "label-ui": ["Inter"], "headline-md": ["Space Grotesk"], "headline-xl-mobile": ["Space Grotesk"], "price-md": ["Space Grotesk"] }, "fontSize": { "headline-xl": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-button": ["15px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}], "label-badge": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}], "headline-sm": ["16px", {"lineHeight": "24px", "fontWeight": "600"}], "display-hero-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}], "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "display-hero": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700"}], "price-lg": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "label-ui": ["13px", {"lineHeight": "18px", "fontWeight": "500"}], "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "headline-xl-mobile": ["26px", {"lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "price-md": ["18px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface-secondary text-body-text font-body-md text-body-md min-h-full flex flex-col antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-primary/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><button aria-label="Open Admin Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary uppercase tracking-tight leading-none">KINETIC PK ADMIN</span><span class="font-label-badge text-label-badge text-muted-text tracking-wider uppercase mt-0.5">Categories</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low active:scale-95 transition-all" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-status-sale ring-2 ring-surface-primary"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm ml-space-xs"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface-secondary"><div class="flex flex-col w-full pb-8">
+<!-- Sticky Sub-Header Action Bar -->
+<section class="px-margin-mobile pt-space-md pb-space-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Categories &amp; Taxonomy</h1>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-badge text-label-badge font-semibold">
+          8 Active
+        </span>
+</div>
+<button class="h-9 px-space-md flex items-center justify-center gap-1.5 rounded-full bg-primary text-on-primary hover:bg-primary-hover active:scale-95 transition-all shadow-sm" onclick="openCategoryDrawer()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="font-label-button text-label-button text-[13px]">Add</span>
+</button>
+</div>
+<!-- Search Input Bar -->
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-text">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full h-11 pl-10 pr-10 rounded-xl bg-surface-container-lowest text-body-text placeholder:text-muted-text font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary/20 shadow-sm" id="categorySearchInput" oninput="handleCategorySearch(event)" placeholder="Search categories or sub-tags..." type="text"/>
+<button class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-muted-text hover:text-on-surface" id="clearSearchBtn" onclick="clearSearch()" type="button">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+</button>
+</div>
+<!-- Metric Pill Horizontal Strip -->
+<div class="w-full flex items-center gap-2 overflow-x-auto py-1 no-scrollbar">
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm shrink-0">
+<span class="material-symbols-outlined text-primary text-[16px]">folder_copy</span>
+<span class="font-label-badge text-label-badge text-on-surface font-semibold">8 Categories</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm shrink-0">
+<span class="material-symbols-outlined text-secondary text-[16px]">inventory_2</span>
+<span class="font-label-badge text-label-badge text-body-text">186 Total SKUs</span>
+</div>
+<span class="text-outline-variant">•</span>
+<div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest shadow-sm shrink-0">
+<span class="material-symbols-outlined text-status-success text-[16px]">check_circle</span>
+<span class="font-label-badge text-label-badge text-status-success font-semibold">100% In Stock</span>
+</div>
+</div>
+</section>
+<!-- Categories Draggable List Container -->
+<section class="px-margin-mobile flex flex-col gap-space-sm mt-space-xs" id="categoryListContainer">
+<!-- Card 1: Hoodies & Sweatshirts -->
+<div class="group relative flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center text-outline cursor-grab active:cursor-grabbing p-1 -ml-1 text-muted-text hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Premium oversized heavyweight fleece hoodie in deep heather cobalt draped against a clean high-contrast studio backdrop, minimalist Pakistani designer apparel aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD15YSKONcaoAmxd0mPmFasjl4b3psBVpeUOxDuqlUnXfaYgSe8G133RgcgOEuIQzuOSPzXvZaX_g3t3q29gUKqmxRBUYn15UWtrdeFQRNsoyaKWElRYXhiJi4glhG1QwbM2iKgbnlPV1JrXtPMPIhi-z9g7LyobjZiN6wbqcnEJ5flIfE_X8epXCTGNQPU5n2ZnXoc1vXlyJ6ah6ThSwH8BH5YvY_6rZoYZNUjTng"/>
+</div>
+<div class="flex flex-col min-w-0 pr-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Hoodies &amp; Sweatshirts</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-success/10 text-status-success font-label-badge text-label-badge font-semibold">Active</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text truncate mt-0.5">42 products • 6 subcategories</span>
+<span class="font-label-badge text-label-badge text-secondary font-medium tracking-tight mt-0.5">PKR 4,500 – 11,200</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 ml-2">
+<button aria-label="Edit Hoodies &amp; Sweatshirts" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-primary hover:bg-surface-container active:scale-95 transition-all" onclick="openCategoryDrawer('Hoodies &amp; Sweatshirts', 'hoodies-sweatshirts')" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete Category" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-status-sale hover:bg-error-container/30 active:scale-95 transition-all" onclick="confirmDelete(this, 'Hoodies &amp; Sweatshirts')" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Pants & Cargoes -->
+<div class="group relative flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center text-outline cursor-grab active:cursor-grabbing p-1 -ml-1 text-muted-text hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Tactical relaxed fit modular ripstop cargo trousers in deep olive and slate black with metallic buckle strap details on architectural white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEF84_bzbSXnQyGepEvqfMbF0agKPcYMFp4AWefzuL5_PPKFS0DzA1RpqFZkC6jR9DAsTopcWE4Z7MjPtLqgZsYOpDxABbkoiZqM79qB3ki2ioEXF7msX8fazuC75x0REIzrNHC80eiHojJkJvYcnXdpie-mEcOW1dEgJRbmbQ6r8Sw8_HOA6MfbSnVU4uIbEA3rJClAoOWslBGKKfzUmaqRsRVgtEGU2eWUvTUdY"/>
+</div>
+<div class="flex flex-col min-w-0 pr-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Pants &amp; Cargoes</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-success/10 text-status-success font-label-badge text-label-badge font-semibold">Active</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text truncate mt-0.5">38 products • 4 subcategories</span>
+<span class="font-label-badge text-label-badge text-secondary font-medium tracking-tight mt-0.5">PKR 3,950 – 8,500</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 ml-2">
+<button aria-label="Edit Pants &amp; Cargoes" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-primary hover:bg-surface-container active:scale-95 transition-all" onclick="openCategoryDrawer('Pants &amp; Cargoes', 'pants-cargoes')" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete Category" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-status-sale hover:bg-error-container/30 active:scale-95 transition-all" onclick="confirmDelete(this, 'Pants &amp; Cargoes')" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Footwear Tech -->
+<div class="group relative flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center text-outline cursor-grab active:cursor-grabbing p-1 -ml-1 text-muted-text hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Futuristic kinetic athletic runner shoe with sculpted transparent air sole unit, vivid cobalt accents, studio lighting with sharp athletic shadow play" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCld1NrM05Sjqa-PYJkiS93fxxyqjYG5hm4OUJprnC_GXyOv0yp5mHmvfqV1SBdffTuCHKUU7eFsrIS7_Z0dhIXQXS0FsC52fgtn3oomssIeQgnNCLP9WvfXow5hWGXBHo5fnqUXX6ETYJUIYbuEGyB_940-qp4VTDMXFcPIPf1RkWvskLMSJajjyIVOVUBfhVelff6kMjMSu1D8YR4jLCNMQfyfPrsbjKFJ_kp-b4"/>
+</div>
+<div class="flex flex-col min-w-0 pr-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Footwear Tech</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-success/10 text-status-success font-label-badge text-label-badge font-semibold">Active</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text truncate mt-0.5">24 products • 3 subcategories</span>
+<span class="font-label-badge text-label-badge text-secondary font-medium tracking-tight mt-0.5">PKR 8,900 – 19,500</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 ml-2">
+<button aria-label="Edit Footwear Tech" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-primary hover:bg-surface-container active:scale-95 transition-all" onclick="openCategoryDrawer('Footwear Tech', 'footwear-tech')" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete Category" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-status-sale hover:bg-error-container/30 active:scale-95 transition-all" onclick="confirmDelete(this, 'Footwear Tech')" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 4: Caps & Headwear -->
+<div class="group relative flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center text-outline cursor-grab active:cursor-grabbing p-1 -ml-1 text-muted-text hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist structured 6-panel tech cap in matte deep navy with high density silicone kinetic typography embroidery on clean light surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYDBP6x0Wu57tMsCMNHRtsPiqaBxP-NthOhQi_R-NAB-E2PxJDf7jg5ky2gPj_YHe6Z-FxxzhWDq6NYbcYsjn6RBA6603dCOchfTf-scJgD7g5Q4Ft4xRjhV4xLrkBSmKj1yw5pzjDoeSv8of-K2HM5KjdFiGxJ_L_A-wclJzOqnDnO1ERqMTnPwid9u4GNFv3hbV56IqVGYGIYQ5y3p_fZ7OwWfPdHg8vXCFld2Y"/>
+</div>
+<div class="flex flex-col min-w-0 pr-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Caps &amp; Headwear</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-success/10 text-status-success font-label-badge text-label-badge font-semibold">Active</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text truncate mt-0.5">19 products • 2 subcategories</span>
+<span class="font-label-badge text-label-badge text-secondary font-medium tracking-tight mt-0.5">PKR 1,850 – 3,200</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 ml-2">
+<button aria-label="Edit Caps &amp; Headwear" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-primary hover:bg-surface-container active:scale-95 transition-all" onclick="openCategoryDrawer('Caps &amp; Headwear', 'caps-headwear')" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete Category" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-status-sale hover:bg-error-container/30 active:scale-95 transition-all" onclick="confirmDelete(this, 'Caps &amp; Headwear')" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 5: Jackets & Outerwear -->
+<div class="group relative flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center text-outline cursor-grab active:cursor-grabbing p-1 -ml-1 text-muted-text hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Matte technical windbreaker bomber jacket folded neatly, taped weather-sealed cobalt blue zippers, architectural minimalist sportswear framing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7z0esW-m2RtomjGzO_AP6_0DprEIdEXrh_83MTT8uOqY857zlRdyK5VmA4Vhg7bQn_rk5OqqjtjDDt8wrVHy7qf37QGyLQcHsFt3frZnZrxKFZyH_lBOjN9lGbVXU4f4QoovxaoQAxtXvf2jfD8DeLyx4rhl8niLDj3z4co2Uj52juHPL7-bIpabcDhl7Ev1ITQPQ2WAamPndSKR615E8_zc2FV6V2Ii-xT7rhUg"/>
+</div>
+<div class="flex flex-col min-w-0 pr-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Jackets &amp; Outerwear</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-success/10 text-status-success font-label-badge text-label-badge font-semibold">Active</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text truncate mt-0.5">31 products • 5 subcategories</span>
+<span class="font-label-badge text-label-badge text-secondary font-medium tracking-tight mt-0.5">PKR 9,500 – 24,000</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 ml-2">
+<button aria-label="Edit Jackets &amp; Outerwear" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-primary hover:bg-surface-container active:scale-95 transition-all" onclick="openCategoryDrawer('Jackets &amp; Outerwear', 'jackets-outerwear')" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete Category" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-status-sale hover:bg-error-container/30 active:scale-95 transition-all" onclick="confirmDelete(this, 'Jackets &amp; Outerwear')" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Card 6: Streetwear Denim -->
+<div class="group relative flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex items-center text-outline cursor-grab active:cursor-grabbing p-1 -ml-1 text-muted-text hover:text-on-surface">
+<span class="material-symbols-outlined text-[20px]">drag_indicator</span>
+</div>
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shrink-0 shadow-inner">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Raw Japanese selvedge denim straight cut jeans with contrast white chainstitch hem placed artistically beside brushed steel industrial prop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRSWd_xwiJzmS-qasgTwXVs9TS4Vdkymk25OhXiGiCPaArsPCSiqermkQiHytULIu39SpTTIlS2kIxTlj8wnSGOwjpkaBO07tIeA9_5YbjQZTZgG5YCaApdS9vn1GC0oePsU21vowmSIkhMmp4EM1yV6JeqluD9o_S2EGWoDSeLqBFE9FYaaFdpZeHhzJu3CYykJ7iJCDOK-g8fitXeku0BHsv3deS21S4oTiCHcA"/>
+</div>
+<div class="flex flex-col min-w-0 pr-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">Streetwear Denim</h2>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-status-success/10 text-status-success font-label-badge text-label-badge font-semibold">Active</span>
+</div>
+<span class="font-body-sm text-body-sm text-muted-text truncate mt-0.5">18 products • 3 subcategories</span>
+<span class="font-label-badge text-label-badge text-secondary font-medium tracking-tight mt-0.5">PKR 5,200 – 12,500</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 ml-2">
+<button aria-label="Edit Streetwear Denim" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-primary hover:bg-surface-container active:scale-95 transition-all" onclick="openCategoryDrawer('Streetwear Denim', 'streetwear-denim')" type="button">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button aria-label="Delete Category" class="w-9 h-9 flex items-center justify-center rounded-lg text-muted-text hover:text-status-sale hover:bg-error-container/30 active:scale-95 transition-all" onclick="confirmDelete(this, 'Streetwear Denim')" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Empty Search State Placeholder (Hidden initially) -->
+<div class="hidden flex-col items-center justify-center py-12 px-6 text-center bg-surface-container-lowest rounded-2xl shadow-sm" id="noResultsState">
+<div class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center text-primary mb-3">
+<span class="material-symbols-outlined text-[32px]">manage_search</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">No Taxonomy Match</h3>
+<p class="font-body-sm text-body-sm text-muted-text mt-1 max-w-xs">We couldn't find categories matching your query. Tap below to create this category.</p>
+<button class="mt-4 px-4 py-2 rounded-xl bg-primary text-on-primary font-label-button text-label-button text-[13px] hover:bg-primary-hover active:scale-95 transition-all" onclick="openCategoryDrawer()" type="button">
+        Create New Category
+      </button>
+</div>
+</section>
+<!-- Quick Reorder & COD Taxonomy Hint Banner -->
+<section class="px-margin-mobile mt-space-lg">
+<div class="p-3.5 rounded-xl bg-surface-container flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface text-[14px]">Storefront Organization Tip</span>
+<p class="font-body-sm text-body-sm text-muted-text text-[12px] leading-relaxed mt-0.5">
+          Top 3 categories receive 74% of mobile catalog clicks in Karachi and Lahore. Drag handles to instantly refresh customer navbar priority.
+        </p>
+</div>
+</div>
+</section>
+<!-- Floating Action Button for Quick Category Creation -->
+<div class="fixed bottom-20 right-4 z-40">
+<button aria-label="Add New Category" class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-[0_8px_24px_rgba(0,74,198,0.35)] hover:bg-primary-hover active:scale-90 transition-all" onclick="openCategoryDrawer()" type="button">
+<span class="material-symbols-outlined text-[28px]">add</span>
+</button>
+</div>
+<!-- Bottom Sheet Drawer Overlay: Add New Category -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm transition-opacity opacity-0 pointer-events-none duration-300" id="categoryDrawerBackdrop" onclick="closeCategoryDrawer()">
+</div>
+<div class="fixed inset-x-0 bottom-0 z-50 transform translate-y-full transition-transform duration-300 ease-out bg-surface-primary rounded-t-3xl max-h-[90vh] flex flex-col shadow-[0_-10px_40px_rgba(0,0,0,0.12)]" id="categoryDrawerSheet">
+<!-- Grabber Handle -->
+<div class="w-full flex items-center justify-center pt-3 pb-1 cursor-grab">
+<div class="w-10 h-1.5 rounded-full bg-surface-container-high"></div>
+</div>
+<!-- Drawer Header -->
+<div class="px-space-md py-3 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">category</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface" id="drawerTitle">Add New Category</h2>
+</div>
+<button class="w-9 h-9 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" onclick="closeCategoryDrawer()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Form Content (Scrollable) -->
+<form class="px-space-md py-2 overflow-y-auto flex flex-col gap-space-md pb-8" id="categoryForm" onsubmit="handleCategorySubmit(event)">
+<!-- Input: Category Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold flex items-center justify-between" for="catNameInput">
+<span>Category Name <span class="text-status-sale">*</span></span>
+<span class="text-muted-text font-normal text-[11px]">Max 40 chars</span>
+</label>
+<input class="h-12 px-4 rounded-xl bg-surface-container-lowest text-on-surface text-body-md font-body-md placeholder:text-muted-text focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="catNameInput" oninput="autoGenerateSlug(this.value)" placeholder="e.g. Streetwear Denim" required="" type="text"/>
+</div>
+<!-- Input: Slug -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold flex items-center justify-between" for="catSlugInput">
+<span>URL Slug</span>
+<span class="text-muted-text font-normal text-[11px]">kinetic.pk/category/...</span>
+</label>
+<div class="relative flex items-center">
+<span class="absolute left-3 text-muted-text text-[13px] font-mono pointer-events-none">/</span>
+<input class="w-full h-12 pl-7 pr-4 rounded-xl bg-surface-container-lowest text-on-surface text-body-md font-body-md placeholder:text-muted-text focus:outline-none focus:ring-2 focus:ring-primary shadow-sm font-mono text-[13px]" id="catSlugInput" placeholder="streetwear-denim" type="text"/>
+</div>
+</div>
+<!-- Image Upload Box -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-ui text-label-ui text-on-surface font-semibold">
+          Category Hero Banner
+        </label>
+<div class="relative w-full h-36 rounded-2xl bg-surface-container-low flex flex-col items-center justify-center gap-2 p-4 text-center cursor-pointer hover:bg-surface-container transition-colors group" id="imageDropzone" onclick="triggerImageUpload()">
+<input accept="image/*" class="hidden" id="catImageFileInput" onchange="previewUploadedImage(event)" type="file"/>
+<div class="flex flex-col items-center gap-1.5" id="dropzoneEmpty">
+<div class="w-11 h-11 rounded-full bg-surface-container-lowest text-primary flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[24px]">cloud_upload</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface text-[14px]">Tap to upload banner</span>
+<span class="font-body-sm text-body-sm text-muted-text text-[11px]">JPG, PNG or WEBP (Ratio 16:9 • Max 3MB)</span>
+</div>
+</div>
+<div class="hidden absolute inset-0 w-full h-full rounded-2xl overflow-hidden" id="dropzonePreview">
+<img class="w-full h-full object-cover" data-alt="High resolution minimalist fashion photoshoot preview representing modern urban Pakistani apparel category banner" id="previewImgElement" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaeKUldPScCPv5ks5jBJtkN2o4u8UPoR1lXO4G25R-yloWZd4OH4W7Bxnx7Kjfq4eBj0TvQa4hxGrNxRLhm4nOD1ZH61K9kQT6YlBhLaRMrn1bCWWUDkbzqPPNFWVczDcyaQBT4a534m12p5AvuCThppga5GRyvG6an14tpLzrUtw0GhA_yyzBW8Wr2vSXL7C5dhNWI8_eb0vKNnc3NASvOyjUiZremU8J0lB_56U"/>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-on-surface/70 text-surface-primary flex items-center justify-center hover:bg-on-surface" onclick="event.stopPropagation(); removeUploadedImage()" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toggle: Show in Storefront Menu -->
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex flex-col pr-3">
+<span class="font-headline-sm text-headline-sm text-on-surface text-[14px]">Show in Storefront Menu</span>
+<span class="font-body-sm text-body-sm text-muted-text text-[12px]">Display in primary header and navigation drawer</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" id="menuToggleCheckbox" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Quick Delivery / COD Badge Association (Pakistani Context) -->
+<div class="flex items-center justify-between p-3.5 rounded-xl bg-surface-container-low shadow-sm">
+<div class="flex flex-col pr-3">
+<span class="font-headline-sm text-headline-sm text-on-surface text-[14px]">Enable COD Verification</span>
+<span class="font-body-sm text-body-sm text-muted-text text-[12px]">Eligible for Cash on Delivery nationwide</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer select-none">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-12 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface-primary after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-status-success"></div>
+</label>
+</div>
+<!-- Full-Width Save Button -->
+<div class="pt-2">
+<button class="w-full h-13 py-3 px-6 rounded-xl bg-primary text-on-primary font-label-button text-label-button text-[15px] flex items-center justify-center gap-2 hover:bg-primary-hover active:scale-[0.98] transition-all shadow-[0_4px_16px_rgba(0,74,198,0.25)]" id="saveCategoryBtn" type="submit">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Save Category</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Toast Notification Pill for Delight -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 transform -translate-y-12 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 px-4 py-2.5 rounded-full bg-on-surface text-surface-primary shadow-xl font-body-sm text-body-sm" id="toastNotification">
+<span class="material-symbols-outlined text-status-success text-[18px]">verified</span>
+<span id="toastMessage">Taxonomy updated successfully</span>
+</div>
+</div>
+<script>
+  function openCategoryDrawer(name = '', slug = '') {
+    const backdrop = document.getElementById('categoryDrawerBackdrop');
+    const sheet = document.getElementById('categoryDrawerSheet');
+    const nameInput = document.getElementById('catNameInput');
+    const slugInput = document.getElementById('catSlugInput');
+    const drawerTitle = document.getElementById('drawerTitle');
+
+    if (name) {
+      drawerTitle.textContent = 'Edit Category';
+      nameInput.value = name;
+      slugInput.value = slug;
+    } else {
+      drawerTitle.textContent = 'Add New Category';
+      nameInput.value = '';
+      slugInput.value = '';
+      removeUploadedImage();
+    }
+
+    backdrop.classList.remove('opacity-0', 'pointer-events-none');
+    backdrop.classList.add('opacity-100');
+    sheet.classList.remove('translate-y-full');
+    sheet.classList.add('translate-y-0');
+    nameInput.focus();
+  }
+
+  function closeCategoryDrawer() {
+    const backdrop = document.getElementById('categoryDrawerBackdrop');
+    const sheet = document.getElementById('categoryDrawerSheet');
+
+    backdrop.classList.remove('opacity-100');
+    backdrop.classList.add('opacity-0', 'pointer-events-none');
+    sheet.classList.remove('translate-y-0');
+    sheet.classList.add('translate-y-full');
+  }
+
+  function autoGenerateSlug(value) {
+    const slugInput = document.getElementById('catSlugInput');
+    if (!slugInput.dataset.manualEdited) {
+      slugInput.value = value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+  }
+
+  document.getElementById('catSlugInput').addEventListener('input', () => {
+    document.getElementById('catSlugInput').dataset.manualEdited = 'true';
+  });
+
+  function triggerImageUpload() {
+    document.getElementById('catImageFileInput').click();
+  }
+
+  function previewUploadedImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const emptyState = document.getElementById('dropzoneEmpty');
+      const previewState = document.getElementById('dropzonePreview');
+      const previewImg = document.getElementById('previewImgElement');
+
+      emptyState.classList.add('hidden');
+      previewState.classList.remove('hidden');
+      previewImg.src = URL.createObjectURL(file);
+    }
+  }
+
+  function removeUploadedImage() {
+    const fileInput = document.getElementById('catImageFileInput');
+    const emptyState = document.getElementById('dropzoneEmpty');
+    const previewState = document.getElementById('dropzonePreview');
+    const previewImg = document.getElementById('previewImgElement');
+
+    fileInput.value = '';
+    previewImg.src = 'placeholder';
+    previewState.classList.add('hidden');
+    emptyState.classList.remove('hidden');
+  }
+
+  function handleCategorySubmit(event) {
+    event.preventDefault();
+    const name = document.getElementById('catNameInput').value;
+    closeCategoryDrawer();
+    showToast(`Category "${name}" created & synchronized!`);
+  }
+
+  function confirmDelete(buttonElement, categoryName) {
+    if (confirm(`Remove "${categoryName}" from live navigation? Associated SKUs will become uncategorized.`)) {
+      const card = buttonElement.closest('.group');
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        card.remove();
+        showToast(`"${categoryName}" archived`);
+      }, 250);
+    }
+  }
+
+  function handleCategorySearch(event) {
+    const query = event.target.value.toLowerCase().trim();
+    const container = document.getElementById('categoryListContainer');
+    const cards = container.querySelectorAll('.group');
+    const emptyState = document.getElementById('noResultsState');
+    const clearBtn = document.getElementById('clearSearchBtn');
+
+    if (query.length > 0) {
+      clearBtn.classList.remove('hidden');
+    } else {
+      clearBtn.classList.add('hidden');
+    }
+
+    let matchCount = 0;
+    cards.forEach(card => {
+      const title = card.querySelector('h2').textContent.toLowerCase();
+      if (title.includes(query)) {
+        card.classList.remove('hidden');
+        matchCount++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    if (matchCount === 0 && query.length > 0) {
+      emptyState.classList.remove('hidden');
+      emptyState.classList.add('flex');
+    } else {
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+    }
+  }
+
+  function clearSearch() {
+    const input = document.getElementById('categorySearchInput');
+    input.value = '';
+    handleCategorySearch({ target: input });
+    input.focus();
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMessage');
+    toastMsg.textContent = message;
+
+    toast.classList.remove('-translate-y-12', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('-translate-y-12', 'opacity-0', 'pointer-events-none');
+    }, 2800);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-primary/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(37,99,235,0.06)]" data-active-classes="text-primary font-semibold"><div class="h-16 px-space-xs flex items-center justify-around"><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="overview" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-badge text-label-badge">Overview</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="orders" href="#"><span class="material-symbols-outlined text-[22px]">shopping_bag</span><span class="font-label-badge text-label-badge">Orders</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="products" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-badge text-label-badge">Products</span></a><a aria-current="page" class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 transition-colors active:scale-95 text-primary font-semibold" data-path="categories" href="#"><span class="material-symbols-outlined text-[22px]">category</span><span class="font-label-badge text-label-badge">Items</span></a><a class="flex-1 min-w-[44px] h-14 flex flex-col items-center justify-center gap-0.5 text-muted-text hover:text-primary transition-colors active:scale-95" data-path="settings" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span class="font-label-badge text-label-badge">Settings</span></a></div></nav></body></html>

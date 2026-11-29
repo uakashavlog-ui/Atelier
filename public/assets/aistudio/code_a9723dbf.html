@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"secondary":"#006591","error-container":"#ffdad6","inverse-on-surface":"#eef0ff","tertiary-fixed":"#dce3ec","background":"#faf8ff","on-surface-variant":"#434655","tertiary-container":"#676e76","on-secondary":"#ffffff","outline":"#737686","surface-bright":"#faf8ff","surface-variant":"#dae2fd","on-secondary-fixed-variant":"#004c6e","outline-variant":"#c3c6d7","error":"#ba1a1a","on-error-container":"#93000a","muted-text":"#64748B","surface-container-lowest":"#ffffff","status-success":"#16A34A","primary":"#004ac6","surface-primary":"#FFFFFF","primary-fixed-dim":"#b4c5ff","on-primary-fixed":"#00174b","on-tertiary-fixed":"#151c23","surface-tint":"#0053db","inverse-primary":"#b4c5ff","on-primary-fixed-variant":"#003ea8","surface-container-high":"#e2e7ff","on-secondary-container":"#004666","surface-secondary":"#F8FAFF","surface-container-highest":"#dae2fd","status-warning":"#F59E0B","inverse-surface":"#283044","on-surface":"#131b2e","primary-container":"#2563eb","secondary-container":"#39b8fd","status-sale":"#DC2626","body-text":"#334155","primary-hover":"#1D4ED8","secondary-fixed-dim":"#89ceff","brand-whatsapp":"#25D366","on-primary-container":"#eeefff","on-background":"#131b2e","on-error":"#ffffff","on-tertiary":"#ffffff","on-primary":"#ffffff","surface-container-low":"#f2f3ff","tertiary":"#4e565d","border-subtle":"#E2E8F0","on-tertiary-container":"#eaf1fa","on-secondary-fixed":"#001e2f","surface":"#faf8ff","tertiary-fixed-dim":"#c0c7d0","on-tertiary-fixed-variant":"#40484f","primary-fixed":"#dbe1ff","surface-container":"#eaedff","surface-dim":"#d2d9f4","secondary-fixed":"#c9e6ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-2xl":"2.5rem","space-sm":"0.5rem","space-lg":"1rem","margin-mobile":"1rem","space-3xl":"5rem","space-xs":"0.25rem","margin":"2.5rem","space-md":"0.75rem","gutter-mobile":"0.75rem","gutter":"1.25rem","space-xl":"1.5rem"},"fontFamily":{"headline-md":["Space Grotesk"],"display-hero-mobile":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"label-ui":["Inter"],"label-button":["Space Grotesk"],"price-lg":["Space Grotesk"],"label-badge":["Inter"],"display-hero":["Space Grotesk"],"price-md":["Space Grotesk"],"body-md":["Inter"],"body-lg":["Inter"],"headline-sm":["Space Grotesk"],"body-sm":["Inter"],"headline-lg":["Space Grotesk"],"headline-xl":["Space Grotesk"]},"fontSize":{"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-ui":["13px",{"lineHeight":"18px","fontWeight":"500"}],"label-button":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"price-lg":["24px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"600"}],"display-hero":["64px",{"lineHeight":"72px","letterSpacing":"-0.03em","fontWeight":"700"}],"price-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface-secondary text-body-text antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-inverse-surface z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col flex-1 overflow-y-auto"><div class="px-space-xl py-space-xl"><div class="flex items-center gap-space-sm"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[20px]">bolt</span></div><div class="leading-none"><span class="font-headline-sm text-headline-sm uppercase tracking-wider text-inverse-on-surface block">KINETIC PK</span><span class="font-label-badge text-label-badge uppercase tracking-widest text-outline-variant block mt-1">Admin Portal</span></div></div></div><nav class="flex-1 px-space-md space-y-1.5" data-active-classes="bg-primary-container text-on-primary font-bold shadow-sm"><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="admin-dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="admin-orders-list" href="#"><span class="material-symbols-outlined text-[20px]">shopping_bag</span><span>Orders</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="admin-products-list" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Products</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="categories" href="#"><span class="material-symbols-outlined text-[20px]">category</span><span>Categories</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="coupons" href="#"><span class="material-symbols-outlined text-[20px]">confirmation_number</span><span>Coupons</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="customers" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Customers</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="banners" href="#"><span class="material-symbols-outlined text-[20px]">view_carousel</span><span>Banners</span></a><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-surface-variant/10 hover:text-inverse-on-surface transition-all font-label-button text-label-button" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div><div class="p-space-md"><a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-outline-variant hover:bg-error/15 hover:text-error-container transition-all font-label-button text-label-button" data-path="logout" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Logout</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-primary/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-lg flex-1 max-w-xl"><div class="relative w-full max-w-md"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-secondary text-body-sm font-body-sm text-on-surface placeholder:text-muted-text focus:outline-none focus:bg-surface-primary shadow-sm" placeholder="Search orders, inventory, customers (PKR)..." type="text"/></div></div><div class="flex items-center gap-space-lg"><a class="inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-lg bg-surface-variant/50 text-primary hover:bg-surface-variant hover:text-primary-hover transition-colors font-label-ui text-label-ui" href="#"><span class="material-symbols-outlined text-[16px]">open_in_new</span><span>View Storefront</span></a><button class="relative p-2 rounded-lg text-muted-text hover:bg-surface-secondary hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-status-sale"></span></button><div class="flex items-center gap-space-md pl-2"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden lg:block text-left leading-tight"><span class="block font-headline-sm text-label-ui text-on-surface">Bilal Khan</span><span class="block font-label-badge text-label-badge text-muted-text uppercase tracking-wider">Super Admin</span></div></div></div></header><main class="w-full px-space-xl pt-16 min-h-screen bg-surface-secondary"><div class="flex flex-col w-full pb-space-3xl">
+<!-- Dynamic Ambient Glow Backdrop (contained) -->
+<div class="relative w-full">
+<div class="absolute -top-10 right-1/4 w-96 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-20 -left-12 w-80 h-40 bg-secondary-container/15 rounded-full blur-3xl pointer-events-none -z-10"></div>
+<!-- Page Header & Action Band -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg pt-space-lg pb-space-xl">
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-badge text-label-badge uppercase tracking-widest text-primary bg-primary-fixed px-2 py-0.5 rounded-full">INVENTORY HUB</span>
+<span class="text-outline-variant">•</span>
+<span class="font-label-badge text-label-badge text-muted-text uppercase tracking-wider">PKR Regional Pricing</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Products Catalog</h1>
+<p class="font-body-md text-body-md text-muted-text max-w-2xl">
+          Manage apparel inventory, multi-size color variants, Pakistani Rupee margins, and live storefront visibility.
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-md flex-shrink-0">
+<button class="flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-surface-primary text-on-surface font-label-button text-label-button shadow-sm hover:bg-surface-variant/40 transition-all active:scale-[0.98]" id="exportCsvBtn">
+<span class="material-symbols-outlined text-[19px] text-muted-text">download</span>
+<span>Export Catalog CSV</span>
+</button>
+<button class="flex items-center gap-2 px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary font-label-button text-label-button shadow-md hover:bg-primary-hover hover:-translate-y-0.5 transition-all active:scale-[0.97]">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add New Product</span>
+</button>
+</div>
+</div>
+<!-- Quick Inventory Metrics Deck -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md mb-space-xl">
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div>
+<span class="font-label-badge text-label-badge uppercase text-muted-text tracking-wider block">Live Products</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">186</span>
+<span class="font-label-badge text-label-badge text-status-success font-semibold flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> +12%
+            </span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">apparel</span>
+</div>
+</div>
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div>
+<span class="font-label-badge text-label-badge uppercase text-muted-text tracking-wider block">Low Stock Alerts</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-lg text-headline-lg text-status-warning">14</span>
+<span class="font-label-badge text-label-badge text-muted-text font-normal">items under 10</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-status-warning">
+<span class="material-symbols-outlined text-[22px]">warning</span>
+</div>
+</div>
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div>
+<span class="font-label-badge text-label-badge uppercase text-muted-text tracking-wider block">Out of Stock</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="font-headline-lg text-headline-lg text-status-sale">5</span>
+<span class="font-label-badge text-label-badge text-status-sale font-medium">Needs reorder</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-red-50 flex items-center justify-center text-status-sale">
+<span class="material-symbols-outlined text-[22px]">remove_shopping_cart</span>
+</div>
+</div>
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div>
+<span class="font-label-badge text-label-badge uppercase text-muted-text tracking-wider block">Total Catalog Value</span>
+<div class="flex items-baseline gap-1.5 mt-1">
+<span class="font-price-md text-price-md text-on-surface">PKR 3.42M</span>
+</div>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-variant/70 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+</div>
+</div>
+<!-- Filter Control Card -->
+<div class="bg-surface-primary rounded-xl p-space-md shadow-sm mb-space-lg space-y-space-md">
+<!-- Top Row: Search & Dropdowns -->
+<div class="flex flex-col lg:flex-row gap-space-md items-center justify-between">
+<div class="relative w-full lg:max-w-md">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-text text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-secondary text-body-sm font-body-sm text-on-surface placeholder:text-muted-text focus:outline-none focus:bg-surface-container-lowest shadow-sm" placeholder="Search products by name, SKU, or category..." type="text"/>
+</div>
+<div class="flex items-center gap-space-sm w-full lg:w-auto justify-end">
+<!-- Stock Filter Dropdown -->
+<div class="relative min-w-[170px]">
+<select class="appearance-none w-full bg-surface-secondary text-on-surface py-2.5 pl-3.5 pr-9 rounded-lg font-label-ui text-label-ui shadow-sm focus:outline-none focus:bg-surface-container-lowest cursor-pointer">
+<option value="all">All Stock Levels</option>
+<option value="in_stock">In Stock (&gt;10)</option>
+<option value="low_stock">Low Stock (≤10)</option>
+<option value="out_of_stock">Out of Stock (0)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-text pointer-events-none text-[18px]">expand_more</span>
+</div>
+<!-- Sort Dropdown -->
+<div class="relative min-w-[160px]">
+<select class="appearance-none w-full bg-surface-secondary text-on-surface py-2.5 pl-3.5 pr-9 rounded-lg font-label-ui text-label-ui shadow-sm focus:outline-none focus:bg-surface-container-lowest cursor-pointer">
+<option value="newest">Newest First</option>
+<option value="price_asc">Price: Low to High</option>
+<option value="price_desc">Price: High to Low</option>
+<option value="stock_desc">Highest Stock</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-text pointer-events-none text-[18px]">sort</span>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Category Chips with active states -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 text-nowrap">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-badge text-label-badge shadow-sm transition-all hover:bg-primary-hover flex items-center gap-1.5">
+<span>All</span>
+<span class="bg-on-primary/20 text-on-primary px-1.5 py-0.5 rounded-full text-[10px]">186</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-secondary text-body-text font-label-badge text-label-badge hover:bg-surface-variant transition-all flex items-center gap-1.5">
+<span>Hoodies</span>
+<span class="text-muted-text text-[10px]">42</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-secondary text-body-text font-label-badge text-label-badge hover:bg-surface-variant transition-all flex items-center gap-1.5">
+<span>Pants &amp; Joggers</span>
+<span class="text-muted-text text-[10px]">38</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-secondary text-body-text font-label-badge text-label-badge hover:bg-surface-variant transition-all flex items-center gap-1.5">
+<span>Caps &amp; Headwear</span>
+<span class="text-muted-text text-[10px]">24</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-secondary text-body-text font-label-badge text-label-badge hover:bg-surface-variant transition-all flex items-center gap-1.5">
+<span>Footwear</span>
+<span class="text-muted-text text-[10px]">30</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-secondary text-body-text font-label-badge text-label-badge hover:bg-surface-variant transition-all flex items-center gap-1.5">
+<span>Jackets</span>
+<span class="text-muted-text text-[10px]">28</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-secondary text-body-text font-label-badge text-label-badge hover:bg-surface-variant transition-all flex items-center gap-1.5">
+<span>T-Shirts</span>
+<span class="text-muted-text text-[10px]">24</span>
+</button>
+</div>
+</div>
+<!-- Products Data Table Section -->
+<div class="bg-surface-primary rounded-xl shadow-sm overflow-hidden">
+<!-- Selected Items Toolbar (Interactive helper) -->
+<div class="hidden px-space-md py-2.5 bg-primary-fixed text-on-primary-fixed flex items-center justify-between font-label-ui text-label-ui" id="selectionBanner">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_box</span>
+<span id="selectedCountText">3 products selected</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-2.5 py-1 rounded bg-surface-primary text-primary text-[12px] font-semibold hover:bg-surface-container">Archive</button>
+<button class="px-2.5 py-1 rounded bg-surface-primary text-status-sale text-[12px] font-semibold hover:bg-red-50">Bulk Delete</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-secondary font-label-badge text-label-badge uppercase tracking-wider text-muted-text">
+<th class="py-3.5 pl-space-md pr-2 w-10">
+<input class="w-4 h-4 rounded text-primary bg-surface-primary focus:ring-0 cursor-pointer" id="selectAllCheckbox" type="checkbox"/>
+</th>
+<th class="py-3.5 px-4 font-headline-sm text-body-sm text-on-surface">Product &amp; Variants</th>
+<th class="py-3.5 px-3 font-headline-sm text-body-sm text-on-surface">SKU</th>
+<th class="py-3.5 px-3 font-headline-sm text-body-sm text-on-surface">Category</th>
+<th class="py-3.5 px-3 font-headline-sm text-body-sm text-on-surface">Retail Price</th>
+<th class="py-3.5 px-3 font-headline-sm text-body-sm text-on-surface">Sale Price</th>
+<th class="py-3.5 px-3 font-headline-sm text-body-sm text-on-surface">Stock Units</th>
+<th class="py-3.5 px-3 font-headline-sm text-body-sm text-on-surface">Status</th>
+<th class="py-3.5 pr-space-md pl-3 text-right font-headline-sm text-body-sm text-on-surface">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-secondary font-body-sm text-body-sm">
+<!-- Row 1: Kinetic Heavyweight Hoodie -->
+<tr class="hover:bg-surface-variant/20 transition-colors group">
+<td class="py-3.5 pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded text-primary bg-surface-secondary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-14 rounded-lg overflow-hidden bg-surface-container flex-shrink-0 relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Editorial studio shot of a premium Kinetic heavyweight oversized streetwear hoodie in deep cobalt navy and charcoal gray, structured 450 GSM cotton fleece against an architectural light background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHd9kc5ifM2_WC3SsxO9d-MAxUL4CrK-qt8ZKKU10l1V-kN2AF982BbWi_28j1dX2Icq6g8YQsg5rCadNIlaVE3u8CR0h1UW0Yx_VyLOPh6Z8j5o3liByBoukYoq5-DB9xHFC-CrU22o_cB-NS1c1Xc1W0Cb5byDsSxErie0WSekYuwGZoKitsgFj8YZArlCcoGKZpSm7VK2UmKpa-0LbbPPLb3s2Pgk5fnBG32n8"/>
+</div>
+<div class="min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Kinetic Heavyweight Hoodie</span>
+<span class="font-label-badge text-label-badge text-muted-text">Cobalt Navy, Charcoal, Heather</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-label-ui text-label-ui bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-mono">KNT-HD-09</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-body-text">Hoodies</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-muted-text line-through font-label-ui text-label-ui">Rs. 4,800</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 3,499</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5 text-status-success font-semibold">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span>48 in stock</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-green-50 text-status-success font-label-badge text-label-badge uppercase tracking-wider font-semibold">
+                  Active
+                </span>
+</td>
+<td class="py-3.5 pr-space-md pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-muted-text hover:text-primary hover:bg-surface-secondary transition-colors" title="Edit Product">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-text hover:text-status-sale hover:bg-red-50 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Tech Fleece Cargo Joggers -->
+<tr class="hover:bg-surface-variant/20 transition-colors group">
+<td class="py-3.5 pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded text-primary bg-surface-secondary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-14 rounded-lg overflow-hidden bg-surface-container flex-shrink-0 relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist product portrait of tailored athletic tech fleece cargo joggers in matte military olive green with ergonomic zip pockets and tapered ankle cuffs on clean white studio pedestal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPuE8T0u1JaOv_SUXeuQllQqIosKnnnbhwnvA6JiyCkRqVX59Nor524OZTw3kGWxaAtVEwA6GJZAR_0H4pS749dJ7p7KK1OwSUjq9d2SwlLhqnIwbMECzCAZueUy4aT6NdKG5Z-jjl7Asl2S9mWr9xLEifrQoeMt4LF0u9iXgIIwNxLKp5QIuPL-bpF50Vloq0a106kiN-0indXfuzq95zYnMkYrD031yTXBA8JdE"/>
+</div>
+<div class="min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Tech Fleece Cargo Joggers</span>
+<span class="font-label-badge text-label-badge text-muted-text">Olive, Black</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-label-ui text-label-ui bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-mono">KNT-CRG-32</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-body-text">Pants</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-muted-text line-through font-label-ui text-label-ui">Rs. 4,200</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 3,799</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5 text-status-success font-semibold">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span>14 in stock</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-green-50 text-status-success font-label-badge text-label-badge uppercase tracking-wider font-semibold">
+                  Active
+                </span>
+</td>
+<td class="py-3.5 pr-space-md pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-muted-text hover:text-primary hover:bg-surface-secondary transition-colors" title="Edit Product">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-text hover:text-status-sale hover:bg-red-50 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Structured Twill Cap -->
+<tr class="hover:bg-surface-variant/20 transition-colors group bg-red-50/20">
+<td class="py-3.5 pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded text-primary bg-surface-secondary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-14 rounded-lg overflow-hidden bg-surface-container flex-shrink-0 relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Close up product photography of an architectural six panel twill baseball cap in deep jet black with subtle metallic cobalt Kinetic emblem embroidery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuARWvDRRMosCE_QdI0XZ3ohtROoNlmvo2wsSX2Nbz1_yC8qAZqrBqS5UwkHcg2aQ_OrGqEeEMtfExALN-A7BGhHc5p3RQX0-YNRrwGHtsCJaqzGwYHYp2gHnF9-vXcOZ8Cg4yeMHyArY4a-vr-wJQ-3mIOr95aZqi7Y21qKYUTPbqUTmkfUHXlMCIWwI3xt14qMExD3d_TiRPPElSUoFSqXGeS92lfAYfcq1kkCpvU"/>
+</div>
+<div class="min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Structured Twill Cap</span>
+<span class="font-label-badge text-label-badge text-muted-text">Jet Black</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-label-ui text-label-ui bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-mono">KNT-CAP-01</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-body-text">Caps</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-muted-text line-through font-label-ui text-label-ui">Rs. 1,800</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 1,499</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5 text-status-sale font-semibold">
+<span class="w-2 h-2 rounded-full bg-status-sale"></span>
+<span>0 units</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-red-100 text-status-sale font-label-badge text-label-badge uppercase tracking-wider font-semibold">
+                  Out of Stock
+                </span>
+</td>
+<td class="py-3.5 pr-space-md pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-muted-text hover:text-primary hover:bg-surface-secondary transition-colors" title="Edit Product">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-text hover:text-status-sale hover:bg-red-50 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Kinetic Phase 1 Runner Sneakers -->
+<tr class="hover:bg-surface-variant/20 transition-colors group">
+<td class="py-3.5 pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded text-primary bg-surface-secondary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-14 rounded-lg overflow-hidden bg-surface-container flex-shrink-0 relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Editorial side profile footwear photography of streamlined athletic runner sneakers in pure chalk white with cobalt blue aerodynamic overlays and sculpted midsole." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_ZERM7zLpJnVcIWWsKlVyWze1or-31gI5NYMWmilvg1z3H-8TL19zSoQoKmZP329EQeE4dJyRKsHAEWVnRtyxyx1CB440w04_WFNI8kPQgwzijBLAfcUtMtigcHfs02aPeqgfmG3pJA3vNfm5k02ontDb5S8mNtC_5ywN0YCIFztpHZtreKYbqlOcqe9qbWgfUnQUUWSd8SrFACyDqq0aBewv8O7Jvwge0cqrRVk"/>
+</div>
+<div class="min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Kinetic Phase 1 Runner Sneakers</span>
+<span class="font-label-badge text-label-badge text-muted-text">White / Cobalt</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-label-ui text-label-ui bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-mono">KNT-SH-04</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-body-text">Footwear</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-muted-text line-through font-label-ui text-label-ui">Rs. 7,499</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 5,999</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5 text-status-warning font-semibold">
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+<span>6 units left</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-amber-50 text-status-warning font-label-badge text-label-badge uppercase tracking-wider font-semibold">
+                  Low Stock
+                </span>
+</td>
+<td class="py-3.5 pr-space-md pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-muted-text hover:text-primary hover:bg-surface-secondary transition-colors" title="Edit Product">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-text hover:text-status-sale hover:bg-red-50 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Urban Bomber Jacket -->
+<tr class="hover:bg-surface-variant/20 transition-colors group">
+<td class="py-3.5 pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded text-primary bg-surface-secondary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-14 rounded-lg overflow-hidden bg-surface-container flex-shrink-0 relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Editorial commercial product shot of an urban satin finish bomber jacket in muted olive green with heavy duty silver hardware and rib knit collar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0Rj83DuSrHKFeUf5OY2tza-cj3deT20o3XDOcxfTKc2TIXfwJ_95ZsZ5KsuyWKlHsVNv8l0wchH_YhRNsCV9O8boA0BAYv8yYoHSWkUPUk6hlY1nl5e9L8tH4amf1NIUF43f7JuQaR63EuL3zz3QiaVeidvtR9DwcmOLrJ4_XeNVlPqWSaQHejc62YDle2AW9nxNtyDZD4lFtRWyO7cEUdzw8XONwGIDSQkFZfHE"/>
+</div>
+<div class="min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Urban Bomber Jacket</span>
+<span class="font-label-badge text-label-badge text-muted-text">Olive Satin</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-label-ui text-label-ui bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-mono">KNT-JK-12</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-body-text">Jackets</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-muted-text line-through font-label-ui text-label-ui">Rs. 6,800</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 5,499</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5 text-status-success font-semibold">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span>22 in stock</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-green-50 text-status-success font-label-badge text-label-badge uppercase tracking-wider font-semibold">
+                  Active
+                </span>
+</td>
+<td class="py-3.5 pr-space-md pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-muted-text hover:text-primary hover:bg-surface-secondary transition-colors" title="Edit Product">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-text hover:text-status-sale hover:bg-red-50 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Oversized Graphic Boxy Tee -->
+<tr class="hover:bg-surface-variant/20 transition-colors group">
+<td class="py-3.5 pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded text-primary bg-surface-secondary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-14 rounded-lg overflow-hidden bg-surface-container flex-shrink-0 relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Flat lay product shot of a washed vintage black heavyweight oversized boxy t-shirt with subtle typographic back print, crisp studio daylight lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArqYtPPoiJnUBoswekWVZP0sIGMvDGn0FFirkiunK6fpi5L5K0zLbkauV5IQV5aqbMNZMIlPs0cBzKpajpHNipDMJVfVddFG0r9JHXdta285w4qYjDX9cD3JcPPk0qz0nenuzwyndfDkbAtwLJlJ3Pe7tjGK-kglm33Btnn1MkgQa8lSyXVG9GLgQuR8bzOwr5HsJrisjIBtwxqqk9lcVCHf0YfP-Ot_hflgHCfQc"/>
+</div>
+<div class="min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">Oversized Graphic Boxy Tee</span>
+<span class="font-label-badge text-label-badge text-muted-text">Washed Black</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-label-ui text-label-ui bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-mono">KNT-TS-08</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-body-text">T-Shirts</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-muted-text line-through font-label-ui text-label-ui">Rs. 2,400</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 1,899</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5 text-status-success font-semibold">
+<span class="w-2 h-2 rounded-full bg-status-success"></span>
+<span>55 in stock</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-green-50 text-status-success font-label-badge text-label-badge uppercase tracking-wider font-semibold">
+                  Active
+                </span>
+</td>
+<td class="py-3.5 pr-space-md pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-muted-text hover:text-primary hover:bg-surface-secondary transition-colors" title="Edit Product">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-text hover:text-status-sale hover:bg-red-50 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 7: All-Weather Technical Parka -->
+<tr class="hover:bg-surface-variant/20 transition-colors group">
+<td class="py-3.5 pl-space-md pr-2">
+<input class="row-checkbox w-4 h-4 rounded text-primary bg-surface-secondary focus:ring-0 cursor-pointer" type="checkbox"/>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-14 rounded-lg overflow-hidden bg-surface-container flex-shrink-0 relative shadow-sm">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Editorial outdoor technical performance apparel, deep navy hooded all-weather parka with taped waterproof seams on minimalist mannequin." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5rGnZ0sj-F65IOrQstBWXJ3D3cHDnea3zICJWErxyAifG3lVy403629s4YixLWL-c0ncPkvRC5lGYcnO296QeqC93N40z3Ir1Cqsx-QjAgL2eJXK-nJrVxHNZPCodqouHlKY6R5DSY0-dE7vCM4BKV4VB4ygGLWpDFbM90_TQU-YXA2P_yj_RUy75xzjnWTRqS6RSt4f6az-bezcJMXXeL6GZwoWlxO-P-ojoxns"/>
+</div>
+<div class="min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate block">All-Weather Technical Parka</span>
+<span class="font-label-badge text-label-badge text-muted-text">Deep Navy</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-label-ui text-label-ui bg-surface-container px-2 py-0.5 rounded text-on-surface-variant font-mono">KNT-JK-18</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-body-text">Jackets</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="text-muted-text line-through font-label-ui text-label-ui">Rs. 9,999</span>
+</td>
+<td class="py-3.5 px-3">
+<span class="font-headline-sm text-headline-sm text-on-surface">Rs. 7,999</span>
+</td>
+<td class="py-3.5 px-3">
+<div class="flex items-center gap-1.5 text-status-warning font-semibold">
+<span class="w-2 h-2 rounded-full bg-status-warning"></span>
+<span>8 units left</span>
+</div>
+</td>
+<td class="py-3.5 px-3">
+<span class="px-2.5 py-1 rounded-full bg-amber-50 text-status-warning font-label-badge text-label-badge uppercase tracking-wider font-semibold">
+                  Low Stock
+                </span>
+</td>
+<td class="py-3.5 pr-space-md pl-3 text-right">
+<div class="inline-flex items-center gap-1">
+<button class="p-1.5 rounded-lg text-muted-text hover:text-primary hover:bg-surface-secondary transition-colors" title="Edit Product">
+<span class="material-symbols-outlined text-[19px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-muted-text hover:text-status-sale hover:bg-red-50 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[19px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Bulk Actions & Pagination Footer -->
+<div class="px-space-md py-space-md bg-surface-primary flex flex-col md:flex-row items-center justify-between gap-4">
+<!-- Left: Bulk Actions -->
+<div class="flex items-center gap-space-sm w-full md:w-auto">
+<div class="relative min-w-[210px]">
+<select class="appearance-none w-full bg-surface-secondary text-body-text py-2 pl-3 pr-8 rounded-lg font-label-ui text-label-ui shadow-sm focus:outline-none cursor-pointer">
+<option value="">Bulk Action: Change Status</option>
+<option value="set_active">Set as Active</option>
+<option value="set_draft">Set as Draft</option>
+<option value="mark_clearance">Mark for Clearance</option>
+<option value="delete">Delete Selected</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-text pointer-events-none text-[16px]">expand_more</span>
+</div>
+<button class="px-4 py-2 rounded-lg bg-surface-secondary text-on-surface hover:bg-surface-variant font-label-button text-label-button shadow-sm transition-all active:scale-[0.98]">
+            Apply
+          </button>
+<span class="font-body-sm text-body-sm text-muted-text pl-2 hidden lg:inline">Showing 1 to 7 of 186 items</span>
+</div>
+<!-- Right: Pagination -->
+<div class="flex items-center gap-1.5 w-full md:w-auto justify-end">
+<button class="flex items-center justify-center w-8 h-8 rounded-lg bg-surface-secondary text-muted-text hover:bg-surface-variant hover:text-on-surface transition-colors disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-label-button text-label-button shadow-sm">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-secondary text-on-surface font-label-button text-label-button hover:bg-surface-variant transition-colors">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-secondary text-on-surface font-label-button text-label-button hover:bg-surface-variant transition-colors">3</button>
+<span class="px-1 text-muted-text font-body-sm">…</span>
+<button class="w-8 h-8 rounded-lg bg-surface-secondary text-on-surface font-label-button text-label-button hover:bg-surface-variant transition-colors">19</button>
+<button class="flex items-center justify-center w-8 h-8 rounded-lg bg-surface-secondary text-muted-text hover:bg-surface-variant hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Simple table interaction for select all and action banner
+  const selectAll = document.getElementById('selectAllCheckbox');
+  const checkboxes = document.querySelectorAll('.row-checkbox');
+  const selectionBanner = document.getElementById('selectionBanner');
+  const selectedCountText = document.getElementById('selectedCountText');
+
+  function updateBanner() {
+    const checkedCount = document.querySelectorAll('.row-checkbox:checked').length;
+    if (checkedCount > 0) {
+      selectionBanner.classList.remove('hidden');
+      selectedCountText.textContent = `${checkedCount} product${checkedCount > 1 ? 's' : ''} selected`;
+    } else {
+      selectionBanner.classList.add('hidden');
+    }
+  }
+
+  if (selectAll) {
+    selectAll.addEventListener('change', (e) => {
+      checkboxes.forEach(cb => cb.checked = e.target.checked);
+      updateBanner();
+    });
+  }
+
+  checkboxes.forEach(cb => {
+    cb.addEventListener('change', () => {
+      updateBanner();
+      if (!cb.checked && selectAll) {
+        selectAll.checked = false;
+      }
+    });
+  });
+
+  const exportBtn = document.getElementById('exportCsvBtn');
+  if (exportBtn) {
+    exportBtn.addEventListener('click', () => {
+      exportBtn.classList.add('opacity-70');
+      const originalText = exportBtn.innerHTML;
+      exportBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[19px]">refresh</span> Generating CSV...';
+      setTimeout(() => {
+        exportBtn.innerHTML = originalText;
+        exportBtn.classList.remove('opacity-70');
+      }, 1000);
+    });
+  }
+</script></main></div></body></html>

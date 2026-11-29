@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"error":"#ba1a1a","surface-dim":"#d2d9f4","on-background":"#131b2e","surface-container-lowest":"#ffffff","primary":"#004ac6","background":"#faf8ff","primary-hover":"#1D4ED8","inverse-on-surface":"#eef0ff","brand-whatsapp":"#25D366","secondary":"#006591","surface-tint":"#0053db","on-tertiary-fixed-variant":"#40484f","on-primary-fixed-variant":"#003ea8","tertiary-container":"#676e76","on-surface-variant":"#434655","inverse-surface":"#283044","status-warning":"#F59E0B","on-tertiary":"#ffffff","on-primary-container":"#eeefff","secondary-fixed":"#c9e6ff","primary-fixed":"#dbe1ff","muted-text":"#64748B","on-secondary-fixed-variant":"#004c6e","secondary-fixed-dim":"#89ceff","on-error-container":"#93000a","secondary-container":"#39b8fd","status-sale":"#DC2626","outline":"#737686","surface-secondary":"#F8FAFF","border-subtle":"#E2E8F0","primary-fixed-dim":"#b4c5ff","on-secondary":"#ffffff","on-tertiary-fixed":"#151c23","surface":"#faf8ff","primary-container":"#2563eb","surface-container-high":"#e2e7ff","on-surface":"#131b2e","on-secondary-container":"#004666","surface-bright":"#faf8ff","surface-variant":"#dae2fd","tertiary":"#4e565d","tertiary-fixed":"#dce3ec","on-primary-fixed":"#00174b","error-container":"#ffdad6","body-text":"#334155","surface-container-highest":"#dae2fd","on-secondary-fixed":"#001e2f","tertiary-fixed-dim":"#c0c7d0","inverse-primary":"#b4c5ff","surface-primary":"#FFFFFF","on-primary":"#ffffff","on-error":"#ffffff","outline-variant":"#c3c6d7","surface-container":"#eaedff","on-tertiary-container":"#eaf1fa","status-success":"#16A34A","surface-container-low":"#f2f3ff"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xs":"0.25rem","space-2xl":"2.5rem","gutter":"1.25rem","margin":"2.5rem","gutter-mobile":"0.75rem","space-sm":"0.5rem","space-lg":"1rem","space-3xl":"5rem","space-xl":"1.5rem","space-md":"0.75rem","margin-mobile":"1rem"},"fontFamily":{"label-badge":["Inter"],"display-hero-mobile":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"headline-md":["Space Grotesk"],"price-lg":["Space Grotesk"],"body-sm":["Inter"],"body-lg":["Inter"],"label-ui":["Inter"],"price-md":["Space Grotesk"],"headline-xl":["Space Grotesk"],"body-md":["Inter"],"headline-lg":["Space Grotesk"],"label-button":["Space Grotesk"],"headline-sm":["Space Grotesk"],"display-hero":["Space Grotesk"]},"fontSize":{"label-badge":["11px",{"lineHeight":"14px","letterSpacing":"0.05em","fontWeight":"600"}],"display-hero-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-xl-mobile":["26px",{"lineHeight":"34px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","fontWeight":"600"}],"price-lg":["24px",{"lineHeight":"30px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-ui":["13px",{"lineHeight":"18px","fontWeight":"500"}],"price-md":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-button":["15px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"display-hero":["64px",{"lineHeight":"72px","letterSpacing":"-0.03em","fontWeight":"700"}]}}}}</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface text-on-surface font-body-md flex flex-col"><header class="fixed top-0 w-full z-50 bg-surface-primary/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-24 flex flex-col w-full"><div class="h-8 bg-primary-container text-on-primary flex items-center justify-center px-margin-mobile"><span class="font-label-badge text-label-badge truncate">Free Delivery on Orders Above Rs. 2000 | Cash on Delivery Available</span></div><div class="h-16 px-margin-mobile flex items-center justify-between gap-space-xs"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Menu" class="w-11 h-11 flex items-center justify-center text-on-surface rounded-lg hover:bg-surface-container-low" type="button"><span class="material-symbols-outlined">menu</span></button><img alt="Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPJAmkTws7PSfgQlbNmW9uFW-g2Y_T07WvLC6Y3AKm2X9wQdUb26maFcx_iub8uSai5i_9B9WpnxrIDQ_mXqq0i9PxUgDDoMrRxV7_snGxBegcqeez9RbZN68Qcx_CF9HA-DUkGpIgk2s-pWbFUiHX5cHaDBiYlBqLxPWqQSdBLyiell_ty8NGP_hLW6aaBffhB6k_-D4eSySTdcgKKtN5ozKCR7bEBQ-6a1SCwkI"/><span class="font-headline-sm text-headline-sm text-on-surface truncate">Home</span></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="Search" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg" data-path="search" href="#"><span class="material-symbols-outlined">search</span></a><a aria-label="Wishlist" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg" data-path="wishlist" href="#"><span class="material-symbols-outlined">favorite</span></a><a aria-label="Cart" class="relative w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface rounded-lg" data-path="cart" href="#"><span class="material-symbols-outlined">shopping_bag</span><span class="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-primary-container text-on-primary font-label-badge text-label-badge flex items-center justify-center">2</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="flex flex-col relative w-full px-margin-mobile pt-24 pb-24 bg-surface"><div class="flex flex-col w-full pb-36">
+<!-- Micro Navigation Bar (Contextual In-Page Header) -->
+<div class="sticky top-0 z-40 flex items-center justify-between py-space-sm bg-surface-primary/95 backdrop-blur-md -mx-margin-mobile px-margin-mobile shadow-sm">
+<button aria-label="Go Back" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface active:scale-95 transition-transform" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Product Details</span>
+<span class="font-label-badge text-label-badge text-status-success flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-status-success animate-pulse"></span>
+        Fast Shipping
+      </span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button aria-label="Add to wishlist" class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface-variant hover:text-status-sale active:scale-90 transition-all" id="pdp-wishlist-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">favorite</span>
+</button>
+<a aria-label="View shopping bag" class="relative w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-low text-on-surface active:scale-95 transition-transform" href="#">
+<span class="material-symbols-outlined text-[22px]">shopping_bag</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</a>
+</div>
+</div>
+<!-- Breadcrumb Navigation -->
+<nav aria-label="Breadcrumb" class="py-space-sm overflow-x-auto whitespace-nowrap scrollbar-none flex items-center gap-1.5 text-on-surface-variant">
+<a class="font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="font-body-sm text-body-sm hover:text-primary transition-colors" href="#">Men</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold truncate max-w-[150px]">Premium Cotton Hoodie</span>
+</nav>
+<!-- Hero Image Showcase Gallery -->
+<div class="relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-surface-container shadow-md group mt-space-xs">
+<div class="w-full h-full flex transition-transform duration-300 ease-out" id="image-carousel-track">
+<div class="w-full h-full shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Close-up studio editorial shot of a cobalt blue heavyweight 400 GSM cotton streetwear hoodie on athletic male model against clean minimalist architectural background, cinematic softbox lighting, high texture detail, Pakistan luxury streetwear aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZEN8XUqoEvBoxbw65bXXUHZwQ53gAeZRl4F2Y29aqbMbfIqFlhFKrjICAkwb8ABOIKCJPui5nwrAufRjD-UscyYsPACgPuagfzA4KntgcVWyl0Yd4qy8JjWCetWhXX-wXhk9XdmJegVq6YejZHkNXAvI-AJdNS17S83uj7LVS9BuMgJ-ljV-hwJEL4bH8jTtn4rp0IPXayp0goasyV_cTU1mys_Ze3A1wrK5dNNE"/>
+</div>
+<div class="w-full h-full shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Rear angle showcase of the premium cobalt heavyweight hoodie highlighting the reinforced double-layered structured hood and rib knit dropped shoulder seams on studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuRoaBd2b4I7NtVutaCLgFEeu3kZJZTy6z9d1Au7HTbFBdaa3aW_YUo4CVmgFmdgIz3yHYBbrTRYQKmru4BNaWJItT7BdHlK-EX8FxDWdgSSbXbQxWN5mroUK81PASFKU_55GA8viuBvwVDotxyNpPt6v10M-KcfkBCTBTra7MzTuFQ9_ORadYMiBoLWzndURpscOHxCt_A96PMcQXxNvFH6uxSAUIikf2c7t3NIc"/>
+</div>
+<div class="w-full h-full shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Macro textural photography of the 400 GSM French terry interior fabric weave and immaculate dense stitching of cobalt blue cotton sweatshirt garment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAybPZnxs7xYk3P0dXFs3Zr_2pj7dU-VQEUE3--7WMU8V6-vt88elMvrhqTpVuiQIZOaqLftvOA335ytwSWpsFu5-WvMjmtTM-ILJsu6p6VP8NljGYWE1g1s3WVkyviV3TjD4BCkiOc93oGfu3sP8j1BMn-Ql7uWpBtrsyuIGyKm0jzRNemiN7DszpsvIHM-YYSsS1LERHajhiRZQTyMO8rqTfi60tKNW3CjBsnI4"/>
+</div>
+<div class="w-full h-full shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Full body street-style shot of male model in Lahore old city wearing cobalt blue hoodie paired with relaxed fit charcoal cargo trousers in warm evening sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD33dWhFMxvZYWZl288NqAzZWrWCsPGkepmu4U3sh9VAxI_aseEzDAcDraZSpvX6o9-Sk3DRE1afcMiAcNcxCi_cyqiWhxQ4FdD2HALp0BC0m_UmTrjaXoZcKZpyhiQTjUfKhnMwHtRVlt627ei5mCw0GoNGz40sZc6nAbnOsVUpLYVihpxr3Mxs-MGFVd5q4atjeH_ZSO_dtc6r9WgGbAfMyvUjkbyt8ig2IO0zTA"/>
+</div>
+</div>
+<!-- Badges Overlay -->
+<div class="absolute top-space-md left-space-md flex flex-col gap-1.5 z-10 pointer-events-none">
+<span class="bg-status-sale text-on-error font-label-badge text-label-badge px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">local_fire_department</span>
+        Sale -27%
+      </span>
+<span class="bg-primary text-on-primary font-label-badge text-label-badge px-2.5 py-1 rounded-full shadow-sm">
+        Best Seller
+      </span>
+</div>
+<!-- Quick Zoom Preview Trigger -->
+<button aria-label="Enlarge image" class="absolute top-space-md right-space-md w-9 h-9 rounded-full bg-surface-primary/80 backdrop-blur-sm text-on-surface flex items-center justify-center shadow-sm active:scale-90 transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+</button>
+<!-- Pagination & Counter Pill -->
+<div class="absolute bottom-space-md inset-x-0 flex items-center justify-between px-space-md pointer-events-none">
+<div class="flex items-center gap-1.5 bg-surface-primary/80 backdrop-blur-md px-2.5 py-1 rounded-full shadow-sm">
+<span class="w-5 h-1.5 rounded-full bg-primary transition-all duration-300" id="indicator-0"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest transition-all duration-300" id="indicator-1"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest transition-all duration-300" id="indicator-2"></span>
+<span class="w-1.5 h-1.5 rounded-full bg-surface-container-highest transition-all duration-300" id="indicator-3"></span>
+</div>
+<div class="bg-surface-primary/90 backdrop-blur-md px-2.5 py-1 rounded-full text-on-surface font-label-badge text-label-badge shadow-sm flex items-center gap-1">
+<span class="font-headline-sm text-[12px] text-primary" id="gallery-counter">1</span>
+<span class="text-muted-text">/ 4</span>
+</div>
+</div>
+</div>
+<!-- Primary Product Information Bento Container -->
+<div class="mt-space-lg flex flex-col gap-space-md">
+<!-- Title & Status Header -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-badge text-label-badge text-primary uppercase tracking-widest">Heritage Series • FW24</span>
+<span class="inline-flex items-center gap-1 font-label-badge text-label-badge bg-surface-container-low text-status-success px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+          Verified COD Available
+        </span>
+</div>
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile text-on-surface leading-tight tracking-tight">
+        Premium Heavyweight Cotton Hoodie
+      </h1>
+<!-- Rating and Social Proof Review Strip -->
+<div class="flex items-center gap-2 mt-0.5">
+<div class="flex items-center text-status-warning">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<span class="font-headline-sm text-[14px] text-on-surface font-semibold">4.8</span>
+<span class="text-muted-text text-body-sm font-body-sm">(128 reviews)</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-status-success font-medium">97% would buy again</span>
+</div>
+</div>
+<!-- Pricing & Warehouse Stock Card -->
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between flex-wrap gap-2">
+<div class="flex items-baseline gap-2.5">
+<span class="font-price-lg text-price-lg text-primary tracking-tight">Rs. 3,499</span>
+<span class="font-headline-sm text-headline-sm text-muted-text line-through decoration-status-sale/70">Rs. 4,800</span>
+</div>
+<span class="bg-status-sale/10 text-status-sale font-label-badge text-label-badge px-2 py-1 rounded-md font-semibold">
+          Save Rs. 1,301
+        </span>
+</div>
+<div class="flex items-center justify-between pt-space-xs bg-surface-container-low/50 p-2.5 rounded-lg">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-success opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-status-success"></span>
+</span>
+<span class="font-label-ui text-label-ui text-status-success font-semibold">In Stock (Lahore Warehouse)</span>
+</div>
+<span class="font-label-badge text-label-badge text-muted-text">Dispatches in 24h</span>
+</div>
+</div>
+<!-- Color Selector Interactive Component -->
+<div class="flex flex-col gap-space-xs p-space-md bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface">Color</span>
+<span class="font-body-sm text-body-sm text-primary font-semibold" id="selected-color-label">Cobalt Blue</span>
+</div>
+<div class="flex items-center gap-3 pt-1">
+<!-- Active Cobalt -->
+<button aria-label="Select Cobalt Blue" class="color-swatch relative w-10 h-10 rounded-full bg-primary-container p-0.5 ring-2 ring-primary ring-offset-2 ring-offset-surface transition-transform active:scale-95 shadow-sm" onclick="selectColor('Cobalt Blue', this)" type="button">
+<span class="w-full h-full rounded-full bg-[#1e40af] flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</button>
+<!-- Pitch Black -->
+<button aria-label="Select Onyx Black" class="color-swatch relative w-10 h-10 rounded-full p-0.5 transition-transform active:scale-95 shadow-sm" onclick="selectColor('Onyx Black', this)" type="button">
+<span class="w-full h-full rounded-full bg-[#111827] flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</button>
+<!-- Heather Grey -->
+<button aria-label="Select Heather Grey" class="color-swatch relative w-10 h-10 rounded-full p-0.5 transition-transform active:scale-95 shadow-sm" onclick="selectColor('Heather Grey', this)" type="button">
+<span class="w-full h-full rounded-full bg-[#9ca3af] flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</button>
+<!-- Vintage Olive -->
+<button aria-label="Select Vintage Olive" class="color-swatch relative w-10 h-10 rounded-full p-0.5 transition-transform active:scale-95 shadow-sm" onclick="selectColor('Vintage Olive', this)" type="button">
+<span class="w-full h-full rounded-full bg-[#3f4a3c] flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</span>
+</button>
+</div>
+</div>
+<!-- Size Selector with Size Guide Modal Trigger -->
+<div class="flex flex-col gap-space-xs p-space-md bg-surface-container-lowest rounded-xl shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-on-surface">Select Size</span>
+<span class="font-label-badge text-label-badge bg-surface-container text-secondary px-2 py-0.5 rounded-full font-medium" id="fit-recommendation">Relaxed Fit</span>
+</div>
+<button class="font-label-ui text-label-ui text-primary font-semibold hover:underline flex items-center gap-0.5" onclick="document.getElementById('size-guide-modal').classList.remove('hidden')" type="button">
+<span class="material-symbols-outlined text-[16px]">straighten</span>
+          Size Guide
+        </button>
+</div>
+<!-- Size Chips Grid -->
+<div class="grid grid-cols-5 gap-2 pt-1" id="size-chip-container">
+<button class="size-chip h-11 rounded-lg bg-surface-container text-body-text font-headline-sm text-headline-sm flex items-center justify-center active:scale-95 transition-all" onclick="selectSize('S', this)" type="button">
+          S
+        </button>
+<button class="size-chip h-11 rounded-lg bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center shadow-sm ring-2 ring-primary ring-offset-2 ring-offset-surface active:scale-95 transition-all" onclick="selectSize('M', this)" type="button">
+          M
+        </button>
+<button class="size-chip h-11 rounded-lg bg-surface-container text-body-text font-headline-sm text-headline-sm flex items-center justify-center active:scale-95 transition-all" onclick="selectSize('L', this)" type="button">
+          L
+        </button>
+<button class="size-chip h-11 rounded-lg bg-surface-container text-body-text font-headline-sm text-headline-sm flex items-center justify-center active:scale-95 transition-all" onclick="selectSize('XL', this)" type="button">
+          XL
+        </button>
+<button class="size-chip h-11 rounded-lg bg-surface-container text-body-text font-headline-sm text-headline-sm flex items-center justify-center active:scale-95 transition-all" onclick="selectSize('XXL', this)" type="button">
+          XXL
+        </button>
+</div>
+<div class="flex items-center gap-1.5 text-muted-text font-body-sm text-body-sm pt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+        Model is 6'1" wearing size Medium (True to size)
+      </div>
+</div>
+<!-- Quantity Selector & Trust Metrics -->
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Quantity</span>
+<span class="font-label-badge text-label-badge text-muted-text">Maximum 5 per customer</span>
+</div>
+<div class="flex items-center bg-surface-container-low rounded-lg p-1">
+<button class="w-9 h-9 flex items-center justify-center rounded-md bg-surface-container text-on-surface active:scale-90 transition-transform" id="qty-minus" type="button">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-10 text-center font-headline-md text-headline-md text-on-surface" id="qty-val">1</span>
+<button class="w-9 h-9 flex items-center justify-center rounded-md bg-surface-container text-on-surface active:scale-90 transition-transform" id="qty-plus" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+</div>
+<!-- Interactive Tabs / Accordion Bento Section -->
+<div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden divide-y divide-surface-container">
+<!-- Accordion Item 1: Description -->
+<details class="group p-space-md cursor-pointer" open="">
+<summary class="flex items-center justify-between list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+            Product Description
+          </span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-space-sm text-body-md font-body-md text-body-text flex flex-col gap-2">
+<p>
+            Engineered for longevity and supreme structure. Cut from customized heavyweight loopback French Terry fleece, this hoodie holds a sharp, architectural silhouette without slouching. Pre-shrunk with an enzymatic wash for an ultra-soft vintage hand-feel.
+          </p>
+<ul class="flex flex-col gap-1.5 pt-1 text-body-sm font-body-sm">
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              Double-lined 3-piece structured hood (sits upright)
+            </li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              Heavy-gauge flat drawstring with matte metal aglets
+            </li>
+<li class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+              Concealed interior kangaroo phone security pocket
+            </li>
+</ul>
+</div>
+</details>
+<!-- Accordion Item 2: Fabric & Build Spec -->
+<details class="group p-space-md cursor-pointer">
+<summary class="flex items-center justify-between list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">layers</span>
+            Fabric Spec &amp; Details
+          </span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-space-sm text-body-md font-body-md text-body-text flex flex-col gap-2.5">
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col">
+<span class="font-label-badge text-label-badge text-muted-text">Fabric Weight</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">400 GSM Combed</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col">
+<span class="font-label-badge text-label-badge text-muted-text">Composition</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">100% Pure Cotton</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col">
+<span class="font-label-badge text-label-badge text-muted-text">Weave Type</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Diagonal French Terry</span>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-lg flex flex-col">
+<span class="font-label-badge text-label-badge text-muted-text">Pre-Shrunk</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">Zero-Shrink Guarantee</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-muted-text">
+            Care: Machine wash cold with like colors. Tumble dry low or air dry flat to preserve GSM tensile strength.
+          </p>
+</div>
+</details>
+<!-- Accordion Item 3: Nationwide Shipping & COD -->
+<details class="group p-space-md cursor-pointer">
+<summary class="flex items-center justify-between list-none">
+<span class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-status-success text-[20px]">local_shipping</span>
+            Nationwide Shipping &amp; COD Info
+          </span>
+<span class="material-symbols-outlined text-on-surface-variant transition-transform duration-200 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-space-sm text-body-md font-body-md text-body-text flex flex-col gap-2">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">verified_user</span>
+<div>
+<p class="font-headline-sm text-[14px] text-on-surface">Cash On Delivery (COD) Everywhere</p>
+<p class="font-body-sm text-body-sm text-muted-text">Pay comfortably at your doorstep when courier arrives. Exact amount change requested.</p>
+</div>
+</div>
+<div class="flex items-start gap-2.5 pt-1">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">schedule</span>
+<div>
+<p class="font-headline-sm text-[14px] text-on-surface">Delivery Timeline</p>
+<p class="font-body-sm text-body-sm text-muted-text">Lahore: 24–48 hours. Karachi, Islamabad &amp; Rawalpindi: 2–3 business days. Rest of Pakistan: 3–5 days via TCS/Trax.</p>
+</div>
+</div>
+<div class="flex items-start gap-2.5 pt-1">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">published_with_changes</span>
+<div>
+<p class="font-headline-sm text-[14px] text-on-surface">Hassle-Free 7-Day Size Exchange</p>
+<p class="font-body-sm text-body-sm text-muted-text">Doorstep reverse pickup available across major cities if sizing doesn't feel right.</p>
+</div>
+</div>
+</div>
+</details>
+</div>
+<!-- Related Products Section -->
+<div class="flex flex-col gap-space-sm mt-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-badge text-label-badge text-primary uppercase">Curated Fits</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Complete the Look</h2>
+</div>
+<a class="font-label-button text-label-button text-primary flex items-center hover:underline" href="#">
+          View All
+          <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+<!-- Horizontal Carousel (4 Cards) -->
+<div class="flex gap-space-md overflow-x-auto pb-space-sm -mx-margin-mobile px-margin-mobile scrollbar-none snap-x snap-mandatory">
+<!-- Related Item 1 -->
+<div class="snap-start shrink-0 w-[170px] bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col group">
+<div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="Tapered heavyweight French terry cargo sweatpants in matching cobalt blue with deep utility pockets photographed on clean white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3OpKWH550-69wkbjGEfRPBc_H0aRjesveL5eUclCyUb7VvYKHngbrnTEWyg28CBFW-5YIOm22slrP7gT6Uz2TVe1CHpUGl6Fkw_Gayy43KxTnQqt1357iUftvRerG7ueSfib1YYouGqmfzjzNoNgrpABk4x3xJYqggVb0C0wjwX6t-UMyfEDwHHwMO1SvPHDzKUEVldpozXkIQqBsVn26n0aw7FYKL1x4aG6KeBw"/>
+<span class="absolute top-2 left-2 bg-surface-primary/90 text-on-surface font-label-badge text-label-badge px-1.5 py-0.5 rounded">Set Match</span>
+<button aria-label="Favorite item" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-primary/80 backdrop-blur-sm flex items-center justify-center text-on-surface-variant hover:text-status-sale">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+</button>
+</div>
+<div class="p-space-sm flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Heavyweight Sweatpants</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-primary">Rs. 2,999</span>
+<span class="font-body-sm text-[11px] text-muted-text line-through">Rs. 3,800</span>
+</div>
+<span class="font-label-badge text-[10px] text-status-success font-semibold">COD Available</span>
+</div>
+</div>
+<!-- Related Item 2 -->
+<div class="snap-start shrink-0 w-[170px] bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col group">
+<div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="Classic heavyweight oversized pure white cotton tee mockup with drop shoulders on studio model against minimal backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMN34hNLzGRB05mCYT6En8zQD13yzgqnWxO2D3APXviDwpjjJCHIW7s58kVr7ccvRGuQoaye1sBTBTKLEoeRTcgUoRy3Sa7L2Zps4ojB1MxOSCAeNJ7-mdGt9sAN1w8UNzyeKITn6nUivyeZhGYC3qGvIBYZw_JRVibsfi39K6awvJcYirwJKHU79JjEddd4-cidQpd0kD0nhWnKKC85LREq0UaT0vFZWmdFrPUhs"/>
+<span class="absolute top-2 left-2 bg-status-sale text-on-error font-label-badge text-label-badge px-1.5 py-0.5 rounded">Sale</span>
+<button aria-label="Favorite item" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-primary/80 backdrop-blur-sm flex items-center justify-center text-on-surface-variant hover:text-status-sale">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+</button>
+</div>
+<div class="p-space-sm flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">280 GSM Boxy Tee</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-primary">Rs. 1,699</span>
+<span class="font-body-sm text-[11px] text-muted-text line-through">Rs. 2,200</span>
+</div>
+<span class="font-label-badge text-[10px] text-status-success font-semibold">COD Available</span>
+</div>
+</div>
+<!-- Related Item 3 -->
+<div class="snap-start shrink-0 w-[170px] bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col group">
+<div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="Matte black water-repellent utility nylon coach jacket with clean metal hardware on model against grey concrete." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVMq6sYHKa5-13jIHDHc0kFF9kzbJax3xuorE2VHZMiF3bvFSZNT6vp0KWlGmsIJOqYB4-20jMiJnPxn0cnZEEDnUIBWsrgLokqvm7rno9j11Xs00U-x9wjFVLrGqvzIvvQdWXlcvvFEUbDc3SwbofiRtC4HxOLAieooZ9z2bDEQSW0R4T2Z0-BzH3Q1isrdYkoodRBdjYl1O5im67WGgBQ8WFTGhPXuwx7VEJ6T4"/>
+<span class="absolute top-2 left-2 bg-primary text-on-primary font-label-badge text-label-badge px-1.5 py-0.5 rounded">New</span>
+<button aria-label="Favorite item" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-primary/80 backdrop-blur-sm flex items-center justify-center text-on-surface-variant hover:text-status-sale">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+</button>
+</div>
+<div class="p-space-sm flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Utility Windbreaker</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-primary">Rs. 4,500</span>
+</div>
+<span class="font-label-badge text-[10px] text-status-success font-semibold">COD Available</span>
+</div>
+</div>
+<!-- Related Item 4 -->
+<div class="snap-start shrink-0 w-[170px] bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col group">
+<div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" data-alt="Structured ribbed wool-blend beanie in deep navy blue on minimalist studio pedestal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmSHzBDEt23XFKu10b9lVOyqaZQGEsvb-cNlz8T2IOguEynVUTnAVaCXixZ2TkY62Vc6ysd1VpVAUj_ptNQt07F5jap3UROvGTUFWnbh6IErY9PvHyuMoD-mppzf0UmtCKah6XbDtPsuJKpgoJpCWG1eJSY8x40PWTggxzSm1Utw9pmEmBviTVm6IIfBLzNfqpEbeEVCfc5oWtilIpx4Raaqtvn_k_YSponO1rpLE"/>
+<button aria-label="Favorite item" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-surface-primary/80 backdrop-blur-sm flex items-center justify-center text-on-surface-variant hover:text-status-sale">
+<span class="material-symbols-outlined text-[15px]">favorite</span>
+</button>
+</div>
+<div class="p-space-sm flex flex-col gap-1">
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">Merino Ribbed Beanie</span>
+<div class="flex items-baseline gap-1.5">
+<span class="font-headline-sm text-headline-sm text-primary">Rs. 990</span>
+<span class="font-body-sm text-[11px] text-muted-text line-through">Rs. 1,400</span>
+</div>
+<span class="font-label-badge text-[10px] text-status-success font-semibold">COD Available</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Purchase Command Bar -->
+<div class="fixed bottom-16 inset-x-0 z-40 bg-surface-primary/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-margin-mobile py-space-sm flex flex-col gap-2">
+<!-- Action Button 1: Add to Cart (Cobalt Primary) -->
+<button class="w-full h-12 bg-primary-container hover:bg-primary-hover active:scale-[0.98] text-on-primary font-label-button text-label-button rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all" id="btn-add-to-cart" type="button">
+<span class="material-symbols-outlined text-[20px]">add_shopping_cart</span>
+<span>Add to Cart • Rs. 3,499</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<!-- Action Button 2: Buy Now - COD -->
+<button class="w-full h-11 bg-surface-container-low hover:bg-surface-container active:scale-[0.98] text-primary font-label-button text-[13px] rounded-xl flex items-center justify-center gap-1.5 transition-all" id="btn-buy-now" type="button">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+<span>Buy Now (COD)</span>
+</button>
+<!-- Action Button 3: Order via WhatsApp -->
+<a class="w-full h-11 bg-brand-whatsapp hover:brightness-105 active:scale-[0.98] text-on-primary font-label-button text-[13px] rounded-xl flex items-center justify-center gap-1.5 shadow-sm transition-all" href="https://wa.me/923001234567?text=Hi%2C%20I%20want%20to%20order%20the%20Premium%20Heavyweight%20Cotton%20Hoodie%20(Cobalt%20Blue%20-%20Size%20M)" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
+<path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.965.527 1.782.784 2.8.784 3.181 0 5.767-2.586 5.768-5.766.001-3.18-2.585-5.77-5.772-5.77zm0 10.373c-.886 0-1.751-.238-2.502-.689l-.179-.106-1.859.488.497-1.812-.117-.186c-.496-.789-.757-1.706-.756-2.648.001-2.54 2.067-4.606 4.608-4.606 2.54 0 4.606 2.066 4.607 4.606-.001 2.541-2.067 4.607-4.609 4.607zm2.525-3.447c-.138-.069-.82-.405-.947-.451-.127-.046-.22-.069-.313.069-.092.138-.358.451-.439.543-.081.092-.162.104-.3.035-.138-.069-.583-.215-1.11-.685-.411-.366-.688-.818-.769-.956-.081-.138-.009-.213.06-.282.062-.062.138-.162.207-.243.069-.081.092-.138.138-.23.046-.092.023-.173-.012-.243-.035-.069-.313-.755-.429-1.033-.113-.271-.228-.234-.313-.238l-.267-.005c-.092 0-.243.035-.37.173-.127.138-.485.474-.485 1.156 0 .682.497 1.341.566 1.433.069.092.977 1.492 2.368 2.093.331.143.59.228.791.292.332.106.634.091.873.055.266-.04.82-.335.936-.659.116-.324.116-.601.081-.659-.035-.058-.127-.092-.265-.161z"></path>
+</svg>
+<span>WhatsApp Order</span>
+</a>
+</div>
+</div>
+<!-- Size Guide Bottom Sheet Modal (Delight Element) -->
+<div class="hidden fixed inset-0 z-50 flex items-end justify-center bg-inverse-surface/60 backdrop-blur-sm p-0 transition-opacity" id="size-guide-modal">
+<div class="w-full max-w-lg bg-surface-primary rounded-t-3xl p-margin-mobile shadow-2xl flex flex-col gap-space-md max-h-[85vh] overflow-y-auto animate-in slide-in-from-bottom duration-300">
+<div class="flex items-center justify-between pb-space-xs border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">straighten</span>
+<span class="font-headline-md text-headline-md text-on-surface">Size Chart (Inches)</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface active:scale-90" onclick="document.getElementById('size-guide-modal').classList.add('hidden')" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-muted-text">
+        Measure a flat sweatshirt you currently own from armpit to armpit for chest width.
+      </p>
+<!-- Comparison Matrix Table -->
+<div class="overflow-x-auto rounded-lg bg-surface-container-lowest shadow-sm">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container text-on-surface font-headline-sm text-[12px] uppercase">
+<tr>
+<th class="py-2.5 px-3">Size</th>
+<th class="py-2.5 px-3">Chest</th>
+<th class="py-2.5 px-3">Length</th>
+<th class="py-2.5 px-3">Sleeve</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container text-body-text">
+<tr>
+<td class="py-2.5 px-3 font-semibold text-on-surface">S</td>
+<td class="py-2.5 px-3">21.5"</td>
+<td class="py-2.5 px-3">26.5"</td>
+<td class="py-2.5 px-3">24.5"</td>
+</tr>
+<tr class="bg-primary/5">
+<td class="py-2.5 px-3 font-semibold text-primary">M (Selected)</td>
+<td class="py-2.5 px-3 font-semibold text-primary">22.5"</td>
+<td class="py-2.5 px-3 font-semibold text-primary">27.5"</td>
+<td class="py-2.5 px-3 font-semibold text-primary">25.0"</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 font-semibold text-on-surface">L</td>
+<td class="py-2.5 px-3">23.5"</td>
+<td class="py-2.5 px-3">28.5"</td>
+<td class="py-2.5 px-3">25.5"</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 font-semibold text-on-surface">XL</td>
+<td class="py-2.5 px-3">24.5"</td>
+<td class="py-2.5 px-3">29.5"</td>
+<td class="py-2.5 px-3">26.0"</td>
+</tr>
+<tr>
+<td class="py-2.5 px-3 font-semibold text-on-surface">XXL</td>
+<td class="py-2.5 px-3">25.5"</td>
+<td class="py-2.5 px-3">30.5"</td>
+<td class="py-2.5 px-3">26.5"</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-status-success text-[20px]">thumb_up</span>
+<span class="font-body-sm text-body-sm text-on-surface">Pakistani standard sizing. No size ups needed.</span>
+</div>
+<button class="w-full h-11 bg-primary text-on-primary font-label-button text-label-button rounded-xl active:scale-[0.98]" onclick="document.getElementById('size-guide-modal').classList.add('hidden')" type="button">
+        Got it, Continue Shopping
+      </button>
+</div>
+</div>
+<!-- Toast Notification Pill for Delight Feedback -->
+<div class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-full shadow-xl flex items-center gap-2 transition-all" id="toast-pill">
+<span class="material-symbols-outlined text-status-success text-[18px]">check_circle</span>
+<span class="font-label-ui text-label-ui" id="toast-text">Added to Cart!</span>
+</div>
+</div>
+<script>
+  // Product Logic and Micro-Interactions
+  let currentImageIdx = 0;
+  const totalImages = 4;
+  const track = document.getElementById('image-carousel-track');
+  const counter = document.getElementById('gallery-counter');
+
+  // Swipe Carousel Interaction
+  let touchStartX = 0;
+  let touchEndX = 0;
+
+  if (track) {
+    track.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    track.addEventListener('touchend', e => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+  }
+
+  function handleSwipe() {
+    if (touchEndX < touchStartX - 40) {
+      // swipe left
+      if (currentImageIdx < totalImages - 1) {
+        goToSlide(currentImageIdx + 1);
+      }
+    }
+    if (touchEndX > touchStartX + 40) {
+      // swipe right
+      if (currentImageIdx > 0) {
+        goToSlide(currentImageIdx - 1);
+      }
+    }
+  }
+
+  function goToSlide(idx) {
+    currentImageIdx = idx;
+    if (track) {
+      track.style.transform = `translateX(-${currentImageIdx * 100}%)`;
+    }
+    if (counter) {
+      counter.innerText = currentImageIdx + 1;
+    }
+    for (let i = 0; i < totalImages; i++) {
+      const dot = document.getElementById(`indicator-${i}`);
+      if (dot) {
+        if (i === currentImageIdx) {
+          dot.className = "w-5 h-1.5 rounded-full bg-primary transition-all duration-300";
+        } else {
+          dot.className = "w-1.5 h-1.5 rounded-full bg-surface-container-highest transition-all duration-300";
+        }
+      }
+    }
+  }
+
+  // Size Selector Logic
+  function selectSize(size, el) {
+    document.querySelectorAll('.size-chip').forEach(btn => {
+      btn.className = "size-chip h-11 rounded-lg bg-surface-container text-body-text font-headline-sm text-headline-sm flex items-center justify-center active:scale-95 transition-all";
+    });
+    el.className = "size-chip h-11 rounded-lg bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center shadow-sm ring-2 ring-primary ring-offset-2 ring-offset-surface active:scale-95 transition-all";
+    showToast(`Size ${size} selected`);
+  }
+
+  // Color Selector Logic
+  function selectColor(colorName, el) {
+    document.querySelectorAll('.color-swatch').forEach(btn => {
+      btn.classList.remove('ring-2', 'ring-primary', 'ring-offset-2', 'ring-offset-surface');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) icon.parentElement.classList.replace('text-white', 'text-transparent');
+    });
+    el.classList.add('ring-2', 'ring-primary', 'ring-offset-2', 'ring-offset-surface');
+    const activeIcon = el.querySelector('.material-symbols-outlined');
+    if (activeIcon) activeIcon.parentElement.classList.replace('text-transparent', 'text-white');
+    
+    const label = document.getElementById('selected-color-label');
+    if (label) label.innerText = colorName;
+    showToast(`Color ${colorName} selected`);
+  }
+
+  // Quantity Stepper
+  let quantity = 1;
+  const qtyVal = document.getElementById('qty-val');
+  const plusBtn = document.getElementById('qty-plus');
+  const minusBtn = document.getElementById('qty-minus');
+
+  if (plusBtn && minusBtn && qtyVal) {
+    plusBtn.addEventListener('click', () => {
+      if (quantity < 5) {
+        quantity++;
+        qtyVal.innerText = quantity;
+      }
+    });
+    minusBtn.addEventListener('click', () => {
+      if (quantity > 1) {
+        quantity--;
+        qtyVal.innerText = quantity;
+      }
+    });
+  }
+
+  // Wishlist Heart Animation
+  const pdpWishlist = document.getElementById('pdp-wishlist-btn');
+  let isWishlisted = false;
+  if (pdpWishlist) {
+    pdpWishlist.addEventListener('click', () => {
+      isWishlisted = !isWishlisted;
+      const icon = pdpWishlist.querySelector('.material-symbols-outlined');
+      if (isWishlisted) {
+        icon.style.fontVariationSettings = "'FILL' 1";
+        pdpWishlist.classList.add('text-status-sale');
+        showToast('Saved to your Wishlist ❤️');
+      } else {
+        icon.style.fontVariationSettings = "'FILL' 0";
+        pdpWishlist.classList.remove('text-status-sale');
+        showToast('Removed from Wishlist');
+      }
+    });
+  }
+
+  // Cart Toast Trigger
+  const cartBtn = document.getElementById('btn-add-to-cart');
+  if (cartBtn) {
+    cartBtn.addEventListener('click', () => {
+      showToast('Added to Cart! (1 Item)');
+    });
+  }
+
+  const buyNowBtn = document.getElementById('btn-buy-now');
+  if (buyNowBtn) {
+    buyNowBtn.addEventListener('click', () => {
+      showToast('Proceeding to Instant COD Checkout...');
+    });
+  }
+
+  function showToast(text) {
+    const toast = document.getElementById('toast-pill');
+    const toastText = document.getElementById('toast-text');
+    if (!toast || !toastText) return;
+    toastText.innerText = text;
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }, 2200);
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-primary/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex justify-around items-center h-16 px-space-sm"><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="home" href="#"><span class="material-symbols-outlined">home</span><span class="font-label-badge text-label-badge">Home</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="shop" href="#"><span class="material-symbols-outlined">grid_view</span><span class="font-label-badge text-label-badge">Shop</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="wishlist" href="#"><span class="material-symbols-outlined">favorite</span><span class="font-label-badge text-label-badge">Wishlist</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="cart" href="#"><span class="material-symbols-outlined">shopping_bag</span><span class="font-label-badge text-label-badge">Bag</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 h-14 text-on-surface-variant hover:text-on-surface transition-colors" data-path="account" href="#"><span class="material-symbols-outlined">person</span><span class="font-label-badge text-label-badge">Account</span></a></div></nav></body></html>
