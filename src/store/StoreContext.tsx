@@ -156,14 +156,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   // Sync document title & favicon whenever site_settings change
   useEffect(() => {
     document.title = `${brandDisplayName} — Contemporary Pakistani Streetwear & Fashion`;
+    const link = document.querySelector<HTMLLinkElement>("link[rel*='icon']");
     if (settings.favicon_url?.trim()) {
-      let link = document.querySelector<HTMLLinkElement>("link[rel*='icon']");
-      if (!link) {
-        link = document.createElement('link');
-        link.rel = 'icon';
-        document.head.appendChild(link);
-      }
-      link.href = settings.favicon_url.trim();
+      const favicon = link || document.createElement('link');
+      favicon.rel = 'icon';
+      favicon.href = settings.favicon_url.trim();
+      if (!link) document.head.appendChild(favicon);
+    } else {
+      link?.remove();
     }
   }, [brandDisplayName, settings.favicon_url]);
 
