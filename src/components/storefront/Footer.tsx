@@ -168,7 +168,8 @@ export function Footer() {
                   <span>{locationLabel}</span>
                 </li>
               )}
-              <li className="flex items-center gap-2.5 pt-2">
+              {(settings.instagram_url || settings.facebook_url || settings.tiktok_url) && (
+                <li className="flex items-center gap-2.5 pt-2">
                 {settings.instagram_url && (
                   <a
                     href={settings.instagram_url}
@@ -202,7 +203,8 @@ export function Footer() {
                     <span className="text-xs font-bold">TT</span>
                   </a>
                 )}
-              </li>
+                </li>
+              )}
             </ul>
           </div>
         </div>
