@@ -171,11 +171,11 @@ export function FaqPage() {
     },
     {
       q: 'What are the delivery charges and timelines?',
-      a: `Orders above ${formatPKR(settings.free_shipping_min)} ship completely FREE across Pakistan. Below that, flat shipping is ${formatPKR(settings.shipping_fee)}. Delivery takes 3–5 business days.`,
+      a: `Orders above ${formatPKR(settings.free_shipping_min)} ship FREE. Below that, the configured flat shipping fee is ${formatPKR(settings.shipping_fee)}. Delivery times vary by destination and courier.`,
     },
     {
       q: 'How can I exchange a size?',
-      a: 'Keep tags intact and contact us on WhatsApp within 7 days of delivery with your Order # for a quick size swap.',
+      a: 'Contact the store using the details on the Contact page with your order number. Support will confirm whether an exchange is available.',
     },
   ];
 
@@ -211,7 +211,7 @@ export function TermsPage() {
             By placing an order with {brandDisplayName}, you agree to provide accurate Pakistani delivery coordinates and an active mobile number for courier confirmation.
           </p>
           <p>
-            Your name, phone number, and address are used solely to fulfill Cash on Delivery shipments and provide WhatsApp support when requested.
+            Your name, phone number, and address are used to process and deliver Cash on Delivery orders and to communicate about order fulfilment.
           </p>
         </div>
       </div>
