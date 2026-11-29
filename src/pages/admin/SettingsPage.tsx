@@ -163,7 +163,7 @@ export function SettingsPage() {
                 </label>
                 <input
                   type="text"
-                  value={form.whatsapp_number}
+                  value={form.whatsapp_number || ''}
                   onChange={(e) => updateField('whatsapp_number', e.target.value)}
                   placeholder="923XXXXXXXXX"
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
@@ -173,7 +173,7 @@ export function SettingsPage() {
                 <label className="block text-xs font-semibold mb-1">Support Phone</label>
                 <input
                   type="text"
-                  value={form.phone}
+                  value={form.phone || ''}
                   onChange={(e) => updateField('phone', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
@@ -182,7 +182,7 @@ export function SettingsPage() {
                 <label className="block text-xs font-semibold mb-1">Support Email</label>
                 <input
                   type="email"
-                  value={form.email}
+                  value={form.email || ''}
                   onChange={(e) => updateField('email', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
@@ -191,7 +191,7 @@ export function SettingsPage() {
                 <label className="block text-xs font-semibold mb-1">HQ City</label>
                 <input
                   type="text"
-                  value={form.city}
+                  value={form.city || ''}
                   onChange={(e) => updateField('city', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
@@ -200,7 +200,7 @@ export function SettingsPage() {
                 <label className="block text-xs font-semibold mb-1">Studio Address</label>
                 <input
                   type="text"
-                  value={form.address}
+                  value={form.address || ''}
                   onChange={(e) => updateField('address', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
@@ -209,7 +209,7 @@ export function SettingsPage() {
                 <label className="block text-xs font-semibold mb-1">Instagram URL</label>
                 <input
                   type="url"
-                  value={form.instagram_url}
+                  value={form.instagram_url || ''}
                   onChange={(e) => updateField('instagram_url', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
@@ -218,8 +218,26 @@ export function SettingsPage() {
                 <label className="block text-xs font-semibold mb-1">Facebook URL</label>
                 <input
                   type="url"
-                  value={form.facebook_url}
+                  value={form.facebook_url || ''}
                   onChange={(e) => updateField('facebook_url', e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold mb-1">TikTok URL</label>
+                <input
+                  type="url"
+                  value={form.tiktok_url || ''}
+                  onChange={(e) => updateField('tiktok_url', e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold mb-1">Google Maps URL</label>
+                <input
+                  type="url"
+                  value={form.google_maps_link || ''}
+                  onChange={(e) => updateField('google_maps_link', e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
               </div>
