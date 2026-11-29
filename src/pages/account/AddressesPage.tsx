@@ -195,10 +195,12 @@ export function AddressesPage() {
             <div>
               <label className="block text-xs font-semibold mb-1">City</label>
               <select
+                required
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
               >
+                <option value="">Select city</option>
                 {PAKISTAN_CITIES.map((c) => (
                   <option key={c} value={c}>
                     {c}
