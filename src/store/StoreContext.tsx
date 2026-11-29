@@ -386,10 +386,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
     if (error) throw new Error(error.message);
     if (!data.user) throw new Error('Unable to create account.');
+    if (!data.session) return null;
     const { data: profile, error: profileError } = await supabase
       .from('profiles').select('*').eq('id', data.user.id).maybeSingle();
     if (profileError) throw new Error(profileError.message);
-    if (!data.session || !profile) return null;
+    if (!profile) throw new Error('Your account was created, but the customer profile is not available yet.');
     const customerProfile = profile as Profile;
     setCustomer(customerProfile);
     if (pendingWishlistProductId) {
