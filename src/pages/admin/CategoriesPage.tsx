@@ -26,7 +26,7 @@ export function CategoriesPage() {
   const [sortOrder, setSortOrder] = useState('1');
   const [isActive, setIsActive] = useState(true);
 
-  const load = () => fetchCategories(true).then(setCategories);
+  const load = () => fetchCategories(true).then(setCategories).catch(() => showToast('Categories could not be loaded. Refresh and try again.', 'error'));
   useEffect(() => {
     load();
   }, []);
