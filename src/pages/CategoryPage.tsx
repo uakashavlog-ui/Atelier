@@ -24,6 +24,7 @@ export function CategoryPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   const [selectedSizes, setSelectedSizes] = useState<string[]>([]);
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
@@ -35,12 +36,13 @@ export function CategoryPage() {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   useEffect(() => {
-    fetchCategories().then(setCategories);
+    fetchCategories().then(setCategories).catch(() => setLoadError(true));
   }, []);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setLoadError(false);
     fetchProducts({
       categorySlug: slug,
       sizes: selectedSizes,
@@ -52,6 +54,12 @@ export function CategoryPage() {
     })
       .then((res) => {
         if (active) setProducts(res);
+      })
+      .catch(() => {
+        if (active) {
+          setProducts([]);
+          setLoadError(true);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -265,12 +273,12 @@ export function CategoryPage() {
             ) : visibleProducts.length === 0 ? (
               <EmptyState
                 icon="search_off"
-                title="No matching styles found"
-                description="Try clearing a filter or explore our New Arrivals and Best Sellers."
+                title={loadError ? "Unable to load styles" : "No matching styles found"}
+                description={loadError ? "The collection service is temporarily unavailable. Please refresh and try again." : "Try clearing a filter or explore our New Arrivals and Best Sellers."}
                 action={
                   <button
                     type="button"
-                    onClick={clearFilters}
+                    onClick={() => (loadError ? window.location.reload() : clearFilters())}
                     className="px-5 py-2.5 rounded-lg bg-primary-container text-white text-sm font-semibold"
                   >
                     Reset Filters
