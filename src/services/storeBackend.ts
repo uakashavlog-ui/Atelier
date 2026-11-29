@@ -68,25 +68,11 @@ function getDefaultDb(): LocalDbState {
 }
 
 function readDb(): LocalDbState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) {
-      const fresh = getDefaultDb();
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-      return fresh;
-    }
-    return JSON.parse(raw) as LocalDbState;
-  } catch {
-    return getDefaultDb();
-  }
+  throw new Error('Supabase is not configured. Connect the Atelier Supabase project to load store data.');
 }
 
-function writeDb(state: LocalDbState): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {
-    // Ignore quota errors in constrained environments
-  }
+function writeDb(_state: LocalDbState): void {
+  throw new Error('Local mock storage is disabled. All store data must be saved to Supabase.');
 }
 
 function hydrateProducts(products: Product[], categories: Category[]): Product[] {
@@ -99,13 +85,11 @@ function hydrateProducts(products: Product[], categories: Category[]): Product[]
 }
 
 export async function fetchSiteSettings(): Promise<SiteSettings> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.from('site_settings').select('*').eq('id', 1).single();
-    if (!error && data) return data as SiteSettings;
-  }
-  return readDb().settings;
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('site_settings').select('*').eq('id', 1).single();
+  if (error) throw new Error(error.message);
+  return data as SiteSettings;
 }
-
 export async function updateSiteSettings(patch: Partial<SiteSettings>): Promise<SiteSettings> {
   if (isSupabaseConfigured && supabase) {
     const { data, error } = await supabase
@@ -129,27 +113,21 @@ export async function updateSiteSettings(patch: Partial<SiteSettings>): Promise<
 }
 
 export async function fetchCategories(includeInactive = false): Promise<Category[]> {
-  if (isSupabaseConfigured && supabase) {
-    let q = supabase.from('categories').select('*').order('sort_order', { ascending: true });
-    if (!includeInactive) q = q.eq('is_active', true);
-    const { data, error } = await q;
-    if (!error && data) return data as Category[];
-  }
-  const list = readDb().categories.sort((a, b) => a.sort_order - b.sort_order);
-  return includeInactive ? list : list.filter((c) => c.is_active);
+  if (!supabase) throw new Error('Supabase is not configured.');
+  let query = supabase.from('categories').select('*').order('sort_order', { ascending: true });
+  if (!includeInactive) query = query.eq('is_active', true);
+  const { data, error } = await query;
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Category[];
 }
-
 export async function fetchBanners(includeInactive = false): Promise<Banner[]> {
-  if (isSupabaseConfigured && supabase) {
-    let q = supabase.from('banners').select('*').order('sort_order', { ascending: true });
-    if (!includeInactive) q = q.eq('is_active', true);
-    const { data, error } = await q;
-    if (!error && data) return data as Banner[];
-  }
-  const list = readDb().banners.sort((a, b) => a.sort_order - b.sort_order);
-  return includeInactive ? list : list.filter((b) => b.is_active);
+  if (!supabase) throw new Error('Supabase is not configured.');
+  let query = supabase.from('banners').select('*').order('sort_order', { ascending: true });
+  if (!includeInactive) query = query.eq('is_active', true);
+  const { data, error } = await query;
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Banner[];
 }
-
 export interface ProductQueryParams {
   categorySlug?: string;
   search?: string;
@@ -163,151 +141,36 @@ export interface ProductQueryParams {
 }
 
 export async function fetchProducts(params: ProductQueryParams = {}): Promise<Product[]> {
-  if (isSupabaseConfigured && supabase) {
-    let q = supabase.from('products').select('*, images:product_images(*), category:categories(*)');
-    if (!params.includeUnpublished) q = q.eq('is_published', true);
-    const { data, error } = await q;
-    if (!error && data) {
-      return applyLocalProductFilters(data as Product[], params, readDb().categories);
-    }
-  }
-  const db = readDb();
-  const base = hydrateProducts(db.products, db.categories);
-  return applyLocalProductFilters(base, params, db.categories);
+  if (!supabase) throw new Error('Supabase is not configured.');
+  let query = supabase.from('products').select('*, images:product_images(*), category:categories(*)');
+  if (!params.includeUnpublished) query = query.eq('is_published', true);
+  const { data, error } = await query;
+  if (error) throw new Error(error.message);
+  const categories = await fetchCategories(Boolean(params.includeUnpublished));
+  return applyLocalProductFilters((data ?? []) as Product[], params, categories);
 }
-
-function applyLocalProductFilters(
-  list: Product[],
-  params: ProductQueryParams,
-  categories: Category[],
-): Product[] {
-  let out = params.includeUnpublished ? [...list] : list.filter((p) => p.is_published);
-
-  if (params.categorySlug && params.categorySlug !== 'all') {
-    const slug = params.categorySlug.toLowerCase();
-    if (slug === 'sale') {
-      out = out.filter((p) => p.is_on_sale && p.sale_price !== null);
-    } else if (slug === 'new-arrivals') {
-      out = out.filter((p) => p.is_new);
-    } else if (slug === 'best-sellers') {
-      out = out.filter((p) => p.is_best_seller);
-    } else if (slug === 'men') {
-      out = out.filter((p) => p.gender === 'men' || p.gender === 'unisex');
-    } else if (slug === 'women') {
-      out = out.filter((p) => p.gender === 'women' || p.gender === 'unisex');
-    } else {
-      const cat = categories.find((c) => c.slug.toLowerCase() === slug);
-      out = cat ? out.filter((p) => p.category_id === cat.id) : [];
-    }
-  }
-
-  if (params.search?.trim()) {
-    const q = params.search.trim().toLowerCase();
-    out = out.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.sku.toLowerCase().includes(q) ||
-        (p.category?.name.toLowerCase().includes(q) ?? false),
-    );
-  }
-
-  if (params.sizes && params.sizes.length > 0) {
-    out = out.filter((p) => params.sizes!.some((s) => p.sizes.includes(s)));
-  }
-
-  if (params.colors && params.colors.length > 0) {
-    out = out.filter((p) =>
-      p.colors.some((c) => params.colors!.some((sel) => c.name.toLowerCase().includes(sel.toLowerCase()))),
-    );
-  }
-
-  if (typeof params.minPrice === 'number') {
-    out = out.filter((p) => getEffectiveUnitPrice(p.price, p.sale_price, p.is_on_sale) >= params.minPrice!);
-  }
-
-  if (typeof params.maxPrice === 'number') {
-    out = out.filter((p) => getEffectiveUnitPrice(p.price, p.sale_price, p.is_on_sale) <= params.maxPrice!);
-  }
-
-  if (typeof params.minRating === 'number') {
-    out = out.filter((p) => p.rating_avg >= params.minRating!);
-  }
-
-  switch (params.sort) {
-    case 'price_asc':
-      out.sort(
-        (a, b) =>
-          getEffectiveUnitPrice(a.price, a.sale_price, a.is_on_sale) -
-          getEffectiveUnitPrice(b.price, b.sale_price, b.is_on_sale),
-      );
-      break;
-    case 'price_desc':
-      out.sort(
-        (a, b) =>
-          getEffectiveUnitPrice(b.price, b.sale_price, b.is_on_sale) -
-          getEffectiveUnitPrice(a.price, a.sale_price, a.is_on_sale),
-      );
-      break;
-    case 'rating':
-      out.sort((a, b) => b.rating_avg - a.rating_avg);
-      break;
-    case 'popularity':
-      out.sort((a, b) => b.rating_count - a.rating_count);
-      break;
-    case 'newest':
-    default:
-      out.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-      break;
-  }
-
-  return out;
-}
-
 export async function fetchProductBySlug(slug: string): Promise<Product | null> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase
-      .from('products')
-      .select('*, images:product_images(*), category:categories(*)')
-      .eq('slug', slug)
-      .single();
-    if (data) return data as Product;
-  }
-  const db = readDb();
-  const list = hydrateProducts(db.products, db.categories);
-  return list.find((p) => p.slug === slug) ?? null;
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('products')
+    .select('*, images:product_images(*), category:categories(*)')
+    .eq('slug', slug).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as Product | null) ?? null;
 }
-
 export async function fetchReviewsForProduct(productId: string): Promise<Review[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase
-      .from('reviews')
-      .select('*')
-      .eq('product_id', productId)
-      .eq('is_approved', true)
-      .order('created_at', { ascending: false });
-    if (data) return data as Review[];
-  }
-  return readDb()
-    .reviews.filter((r) => r.product_id === productId && r.is_approved)
-    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('reviews').select('*')
+    .eq('product_id', productId).eq('is_approved', true).order('created_at', { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Review[];
 }
-
 export async function fetchRecentApprovedReviews(): Promise<Review[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase
-      .from('reviews')
-      .select('*')
-      .eq('is_approved', true)
-      .order('created_at', { ascending: false })
-      .limit(6);
-    if (data) return data as Review[];
-  }
-  return readDb()
-    .reviews.filter((r) => r.is_approved)
-    .slice(0, 6);
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('reviews').select('*')
+    .eq('is_approved', true).order('created_at', { ascending: false }).limit(6);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Review[];
 }
-
 export async function submitProductReview(params: {
   productId: string;
   userId: string;
@@ -355,22 +218,14 @@ export async function submitProductReview(params: {
 
 export async function validateCouponRpc(code: string, subtotal: number) {
   const normalized = code.trim().toUpperCase();
-  if (!normalized) {
-    return { valid: false, discount: 0, message: 'Please enter a coupon code.' };
-  }
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.rpc('validate_coupon', {
-      p_code: normalized,
-      p_subtotal: subtotal,
-    });
-    if (error) return { valid: false, discount: 0, message: error.message };
-    return data as { valid: boolean; discount: number; message: string };
-  }
-  const db = readDb();
-  const coupon = db.coupons.find((c) => c.code.toUpperCase() === normalized);
-  return evaluateCoupon(coupon, subtotal);
+  if (!normalized) return { valid: false, discount: 0, message: 'Please enter a coupon code.' };
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.rpc('validate_coupon', {
+    p_code: normalized, p_subtotal: subtotal,
+  });
+  if (error) throw new Error(error.message);
+  return data as { valid: boolean; discount: number; message: string };
 }
-
 export async function placeOrderRpc(
   payload: PlaceOrderPayload,
   userId: string | null = null,
@@ -380,7 +235,8 @@ export async function placeOrderRpc(
     if (error) throw new Error(error.message);
     const orderResult = data as { order_number: string };
     const created = await fetchOrderPublic(orderResult.order_number, payload.customer_phone);
-    if (created) return created;
+    if (!created) throw new Error('Order was created, but its confirmation could not be loaded.');
+    return created;
   }
 
   const db = readDb();
@@ -494,121 +350,63 @@ export async function placeOrderRpc(
 }
 
 export async function fetchOrderPublic(orderNumber: string, phone: string): Promise<Order | null> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.rpc('get_order_public', {
-      p_order_number: orderNumber.trim(),
-      p_phone: phone.trim(),
-    });
-    if (!error && data) return data as Order;
-  }
-  const db = readDb();
-  const targetNum = orderNumber.trim().replace(/^#/, '').toUpperCase();
-  const targetPhone = normalizePakistanPhone(phone);
-  return (
-    db.orders.find(
-      (o) =>
-        o.order_number.toUpperCase() === targetNum &&
-        normalizePakistanPhone(o.customer_phone) === targetPhone,
-    ) ?? null
-  );
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.rpc('get_order_public', {
+    p_order_number: orderNumber.trim(), p_phone: phone.trim(),
+  });
+  if (error) throw new Error(error.message);
+  if (!data) return null;
+  const result = data as { order?: Order; items?: Order['items']; history?: Order['history'] };
+  if (!result.order) return null;
+  return { ...result.order, items: result.items ?? [], history: result.history ?? [] };
 }
-
 export async function fetchCustomerOrders(userId: string): Promise<Order[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase
-      .from('orders')
-      .select('*, items:order_items(*), history:order_status_history(*)')
-      .eq('user_id', userId)
-      .order('created_at', { ascending: false });
-    if (data) return data as Order[];
-  }
-  return readDb()
-    .orders.filter((o) => o.user_id === userId)
-    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('orders')
+    .select('*, items:order_items(*), history:order_status_history(*)')
+    .eq('user_id', userId).order('created_at', { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Order[];
 }
-
 export async function fetchOrderByNumberForUser(orderNumber: string): Promise<Order | null> {
+  if (!supabase) throw new Error('Supabase is not configured.');
   const clean = orderNumber.replace(/^#/, '').toUpperCase();
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase
-      .from('orders')
-      .select('*, items:order_items(*), history:order_status_history(*)')
-      .eq('order_number', clean)
-      .single();
-    if (data) return data as Order;
-  }
-  return readDb().orders.find((o) => o.order_number.toUpperCase() === clean) ?? null;
+  const { data, error } = await supabase.from('orders')
+    .select('*, items:order_items(*), history:order_status_history(*)')
+    .eq('order_number', clean).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as Order | null) ?? null;
 }
-
 export async function subscribeNewsletter(email: string): Promise<void> {
-  const clean = email.trim().toLowerCase();
-  if (!clean) throw new Error('Email is required.');
-  if (isSupabaseConfigured && supabase) {
-    const { error } = await supabase.from('newsletter_subscribers').insert({ email: clean });
-    if (error && !error.message.includes('duplicate')) throw new Error(error.message);
-    return;
-  }
-  const db = readDb();
-  if (!db.newsletter.includes(clean)) {
-    db.newsletter.push(clean);
-    writeDb(db);
-  }
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { error } = await supabase.from('newsletter_subscribers')
+    .upsert({ email: email.trim().toLowerCase() }, { onConflict: 'email', ignoreDuplicates: true });
+  if (error) throw new Error(error.message);
 }
-
-// Wishlist & Addresses
 export async function fetchWishlistIds(userId: string): Promise<string[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase.from('wishlist_items').select('product_id').eq('user_id', userId);
-    if (data) return data.map((d: { product_id: string }) => d.product_id);
-  }
-  return readDb()
-    .wishlist.filter((w) => w.user_id === userId)
-    .map((w) => w.product_id);
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('wishlist_items').select('product_id').eq('user_id', userId);
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((row: { product_id: string }) => row.product_id);
 }
-
 export async function toggleWishlistDb(userId: string, productId: string): Promise<string[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data: existing } = await supabase
-      .from('wishlist_items')
-      .select('id')
-      .eq('user_id', userId)
-      .eq('product_id', productId)
-      .maybeSingle();
-    if (existing?.id) {
-      await supabase.from('wishlist_items').delete().eq('id', existing.id);
-    } else {
-      await supabase.from('wishlist_items').insert({ user_id: userId, product_id: productId });
-    }
-    return fetchWishlistIds(userId);
-  }
-  const db = readDb();
-  const idx = db.wishlist.findIndex((w) => w.user_id === userId && w.product_id === productId);
-  if (idx >= 0) {
-    db.wishlist.splice(idx, 1);
-  } else {
-    db.wishlist.push({
-      id: `w-${Date.now()}`,
-      user_id: userId,
-      product_id: productId,
-      created_at: new Date().toISOString(),
-    });
-  }
-  writeDb(db);
-  return db.wishlist.filter((w) => w.user_id === userId).map((w) => w.product_id);
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data: existing, error: lookupError } = await supabase.from('wishlist_items')
+    .select('id').eq('user_id', userId).eq('product_id', productId).maybeSingle();
+  if (lookupError) throw new Error(lookupError.message);
+  const mutation = existing?.id
+    ? await supabase.from('wishlist_items').delete().eq('id', existing.id)
+    : await supabase.from('wishlist_items').insert({ user_id: userId, product_id: productId });
+  if (mutation.error) throw new Error(mutation.error.message);
+  return fetchWishlistIds(userId);
 }
-
 export async function fetchAddresses(userId: string): Promise<Address[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase
-      .from('addresses')
-      .select('*')
-      .eq('user_id', userId)
-      .order('is_default', { ascending: false });
-    if (data) return data as Address[];
-  }
-  return readDb().addresses.filter((a) => a.user_id === userId);
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('addresses').select('*')
+    .eq('user_id', userId).order('is_default', { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Address[];
 }
-
 export async function upsertAddress(userId: string, address: Partial<Address> & { id?: string }): Promise<Address[]> {
   if (isSupabaseConfigured && supabase) {
     if (address.is_default) {
@@ -715,45 +513,27 @@ export async function uploadImageToBucket(
     return data.publicUrl;
   }
 
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (reader.result) resolve(String(reader.result));
-      else reject(new Error('Failed to read image file.'));
-    };
-    reader.onerror = () => reject(new Error('Failed to read image file.'));
-    reader.readAsDataURL(file);
-  });
+  throw new Error('Supabase Storage is not configured.');
 }
 
 // Admin operations
 export async function fetchAllOrdersAdmin(): Promise<Order[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase
-      .from('orders')
-      .select('*, items:order_items(*), history:order_status_history(*)')
-      .order('created_at', { ascending: false });
-    if (data) return data as Order[];
-  }
-  return readDb().orders.sort(
-    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-  );
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('orders')
+    .select('*, items:order_items(*), history:order_status_history(*)')
+    .order('created_at', { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Order[];
 }
-
 export async function fetchOrderByIdAdmin(idOrNum: string): Promise<Order | null> {
+  if (!supabase) throw new Error('Supabase is not configured.');
   const clean = idOrNum.replace(/^#/, '').toUpperCase();
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase
-      .from('orders')
-      .select('*, items:order_items(*), history:order_status_history(*)')
-      .or(`id.eq.${idOrNum},order_number.eq.${clean}`)
-      .maybeSingle();
-    if (data) return data as Order;
-  }
-  const db = readDb();
-  return db.orders.find((o) => o.id === idOrNum || o.order_number.toUpperCase() === clean) ?? null;
+  const { data, error } = await supabase.from('orders')
+    .select('*, items:order_items(*), history:order_status_history(*)')
+    .or(`id.eq.${idOrNum},order_number.eq.${clean}`).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as Order | null) ?? null;
 }
-
 export async function updateOrderStatusAdmin(
   orderId: string,
   nextStatus: OrderStatus,
@@ -962,15 +742,11 @@ export async function deleteCategoryAdmin(id: string): Promise<void> {
 }
 
 export async function fetchCouponsAdmin(): Promise<Coupon[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase.from('coupons').select('*').order('created_at', { ascending: false });
-    if (data) return data as Coupon[];
-  }
-  return readDb().coupons.sort(
-    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-  );
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('coupons').select('*').order('created_at', { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Coupon[];
 }
-
 export async function saveCouponAdmin(input: Partial<Coupon>): Promise<Coupon> {
   const upperCode = (input.code || 'PROMO10').trim().toUpperCase();
   if (isSupabaseConfigured && supabase) {
@@ -1028,7 +804,7 @@ export async function deleteCouponAdmin(id: string): Promise<void> {
 export async function saveBannerAdmin(input: Partial<Banner>): Promise<Banner> {
   if (isSupabaseConfigured && supabase) {
     const record = {
-      image_url: input.image_url || SEED_BANNERS[0].image_url,
+      image_url: input.image_url || null,
       title: input.title || 'New Collection',
       subtitle: input.subtitle || 'Delivered nationwide across Pakistan.',
       button_text: input.button_text || 'Shop Now',
@@ -1105,215 +881,44 @@ export async function reorderBannerAdmin(id: string, direction: 'up' | 'down'): 
 }
 
 export async function fetchCustomersAdmin(): Promise<AdminCustomerSummary[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.from('admin_customers_view').select('*');
-    if (!error && data) return data as AdminCustomerSummary[];
-  }
-  const db = readDb();
-  const byEmailOrUser = new Map<string, AdminCustomerSummary>();
-
-  for (const p of db.profiles) {
-    if (p.role !== 'customer') continue;
-    byEmailOrUser.set(p.id, {
-      id: p.id,
-      full_name: p.full_name,
-      email: p.email,
-      phone: p.phone,
-      orders_count: 0,
-      total_spent: 0,
-      joined_at: p.created_at,
-    });
-  }
-
-  for (const order of db.orders) {
-    const key = order.user_id || `guest-${order.customer_phone}`;
-    const current = byEmailOrUser.get(key) ?? {
-      id: key,
-      full_name: order.customer_name,
-      email: order.customer_email,
-      phone: order.customer_phone,
-      orders_count: 0,
-      total_spent: 0,
-      joined_at: order.created_at,
-    };
-    current.orders_count += 1;
-    if (order.status !== 'cancelled') {
-      current.total_spent += order.total;
-    }
-    byEmailOrUser.set(key, current);
-  }
-
-  return Array.from(byEmailOrUser.values()).sort((a, b) => b.total_spent - a.total_spent);
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { data, error } = await supabase.from('admin_customers_view').select('*');
+  if (error) throw new Error(error.message);
+  return (data ?? []) as AdminCustomerSummary[];
 }
-
 export async function fetchDashboardAnalyticsAdmin() {
-  if (isSupabaseConfigured && supabase) {
-    const [statsRes, revRes, statusRes, ordersRes, productsRes] = await Promise.all([
-      supabase.rpc('admin_dashboard_stats'),
-      supabase.rpc('admin_revenue_last_30_days'),
-      supabase.rpc('admin_order_status_counts'),
-      fetchAllOrdersAdmin(),
-      fetchProducts({ includeUnpublished: true }),
-    ]);
-
-    if (!statsRes.error && statsRes.data) {
-      const stats = statsRes.data as {
-        total_orders?: number;
-        total_revenue?: number;
-        total_products?: number;
-        total_customers?: number;
-        low_stock_count?: number;
-      };
-      const statusCounts: Record<OrderStatus, number> = {
-        pending: 0,
-        confirmed: 0,
-        processing: 0,
-        shipped: 0,
-        delivered: 0,
-        cancelled: 0,
-      };
-      if (Array.isArray(statusRes.data)) {
-        for (const row of statusRes.data as Array<{ status: OrderStatus; count: number }>) {
-          statusCounts[row.status] = Number(row.count || 0);
-        }
-      }
-      const lowStockProducts = productsRes.filter((p) => p.stock_quantity <= 5);
-      return {
-        totalOrders: Number(stats.total_orders ?? ordersRes.length),
-        totalRevenue: Number(stats.total_revenue ?? 0),
-        totalProducts: Number(stats.total_products ?? productsRes.length),
-        totalCustomers: Number(stats.total_customers ?? 0),
-        lowStockCount: Number(stats.low_stock_count ?? lowStockProducts.length),
-        lowStockProducts,
-        recentOrders: ordersRes.slice(0, 6),
-        revenueSeries: Array.isArray(revRes.data)
-          ? (revRes.data as Array<{ day: string; revenue: number }>)
-          : [],
-        statusCounts,
-      };
-    }
-  }
-
-  const db = readDb();
-  const activeOrders = db.orders.filter((o) => o.status !== 'cancelled');
-  const totalRevenue = activeOrders.reduce((sum, o) => sum + o.total, 0);
-  const lowStockProducts = db.products.filter((p) => p.stock_quantity <= 5);
-  const customers = await fetchCustomersAdmin();
-
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const [statsRes, revRes, statusRes, ordersRes, productsRes] = await Promise.all([
+    supabase.rpc('admin_dashboard_stats'), supabase.rpc('admin_revenue_last_30_days'),
+    supabase.rpc('admin_order_status_counts'), fetchAllOrdersAdmin(),
+    fetchProducts({ includeUnpublished: true }),
+  ]);
+  if (statsRes.error) throw new Error(statsRes.error.message);
+  if (revRes.error) throw new Error(revRes.error.message);
+  if (statusRes.error) throw new Error(statusRes.error.message);
+  const stats = statsRes.data as {
+    total_orders: number; total_revenue: number; total_products: number;
+    total_customers: number; low_stock_count: number;
+  };
   const statusCounts: Record<OrderStatus, number> = {
-    pending: 0,
-    confirmed: 0,
-    processing: 0,
-    shipped: 0,
-    delivered: 0,
-    cancelled: 0,
+    pending: 0, confirmed: 0, processing: 0, shipped: 0, delivered: 0, cancelled: 0,
   };
-  for (const o of db.orders) {
-    statusCounts[o.status] = (statusCounts[o.status] || 0) + 1;
+  for (const row of (statusRes.data ?? []) as Array<{ status: OrderStatus; count: number }>) {
+    statusCounts[row.status] = Number(row.count || 0);
   }
-
-  // Build 14-day revenue chart combining baseline + real orders
-  const days = [
-    { day: '15 Nov', revenue: 18400 },
-    { day: '17 Nov', revenue: 24200 },
-    { day: '19 Nov', revenue: 19800 },
-    { day: '21 Nov', revenue: 31500 },
-    { day: '23 Nov', revenue: 28900 },
-    { day: '25 Nov', revenue: 42100 },
-    { day: '27 Nov', revenue: 36400 },
-    { day: 'Today', revenue: Math.max(22000, totalRevenue) },
-  ];
-
+  const lowStockProducts = productsRes.filter((product) => product.stock_quantity <= 5);
   return {
-    totalOrders: db.orders.length,
-    totalRevenue,
-    totalProducts: db.products.length,
-    totalCustomers: customers.length,
-    lowStockCount: lowStockProducts.length,
-    lowStockProducts,
-    recentOrders: db.orders.slice(0, 6),
-    revenueSeries: days,
-    statusCounts,
+    totalOrders: Number(stats.total_orders ?? 0), totalRevenue: Number(stats.total_revenue ?? 0),
+    totalProducts: Number(stats.total_products ?? productsRes.length),
+    totalCustomers: Number(stats.total_customers ?? 0),
+    lowStockCount: Number(stats.low_stock_count ?? lowStockProducts.length),
+    lowStockProducts, recentOrders: ordersRes.slice(0, 6),
+    revenueSeries: (revRes.data ?? []) as Array<{ day: string; revenue: number }>, statusCounts,
   };
 }
-
-export async function registerCustomerDemo(params: {
-  fullName: string;
-  email: string;
-  phone: string;
-}): Promise<Profile> {
-  const db = readDb();
-  const existing = db.profiles.find((p) => p.email?.toLowerCase() === params.email.toLowerCase());
-  if (existing) return existing;
-  const profile: Profile = {
-    id: `cust-${Date.now()}`,
-    full_name: params.fullName.trim(),
-    email: params.email.trim().toLowerCase(),
-    phone: params.phone.trim(),
-    avatar_url: null,
-    role: 'customer',
-    created_at: new Date().toISOString(),
-  };
-  db.profiles.push(profile);
-  writeDb(db);
-  return profile;
-}
-
-export async function loginCustomerDemo(email: string): Promise<Profile> {
-  const db = readDb();
-  const clean = email.trim().toLowerCase();
-  const found = db.profiles.find((p) => p.email?.toLowerCase() === clean);
-  if (found) return found;
-  const created: Profile = {
-    id: `cust-${Date.now()}`,
-    full_name: clean.split('@')[0].replace(/[._]/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()),
-    email: clean,
-    phone: '0300-0000000',
-    avatar_url: null,
-    role: 'customer',
-    created_at: new Date().toISOString(),
-  };
-  db.profiles.push(created);
-  writeDb(db);
-  return created;
-}
-
-export async function updateCustomerProfileDemo(
-  userId: string,
-  patch: Partial<Profile>,
-): Promise<Profile> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase
-      .from('profiles')
-      .update({
-        full_name: patch.full_name,
-        phone: patch.phone,
-        avatar_url: patch.avatar_url,
-      })
-      .eq('id', userId)
-      .select()
-      .single();
-    if (error) throw new Error(error.message);
-    return data as Profile;
-  }
-  const db = readDb();
-  const existing = db.profiles.find((p) => p.id === userId);
-  if (!existing) throw new Error('Profile not found.');
-  Object.assign(existing, {
-    full_name: patch.full_name ?? existing.full_name,
-    phone: patch.phone ?? existing.phone,
-    avatar_url: patch.avatar_url !== undefined ? patch.avatar_url : existing.avatar_url,
-  });
-  writeDb(db);
-  return existing;
-}
-
 export async function changeCustomerPassword(newPassword: string): Promise<void> {
-  if (newPassword.length < 6) {
-    throw new Error('New password must be at least 6 characters.');
-  }
-  if (isSupabaseConfigured && supabase) {
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
-    if (error) throw new Error(error.message);
-  }
+  if (newPassword.length < 6) throw new Error('New password must be at least 6 characters.');
+  if (!supabase) throw new Error('Supabase is not configured.');
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  if (error) throw new Error(error.message);
 }
