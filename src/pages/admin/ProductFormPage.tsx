@@ -70,8 +70,10 @@ export function ProductFormPage() {
           }
         }
       },
-    );
-  }, [id]);
+    ).catch(() => {
+      showToast('Product editor data could not be loaded. Refresh and try again.', 'error');
+    });
+  }, [id, showToast]);
 
   const toggleSize = (sz: string) => {
     setSizes((prev) => (prev.includes(sz) ? prev.filter((x) => x !== sz) : [...prev, sz]));
