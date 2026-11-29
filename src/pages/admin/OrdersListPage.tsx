@@ -12,6 +12,7 @@ export function OrdersListPage() {
   const { showToast } = useStore();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [statusTab, setStatusTab] = useState<'all' | OrderStatus>('all');
   const [search, setSearch] = useState('');
   const [cityFilter, setCityFilter] = useState('all');
@@ -19,8 +20,12 @@ export function OrdersListPage() {
   useEffect(() => {
     fetchAllOrdersAdmin()
       .then(setOrders)
+      .catch(() => {
+        setLoadError(true);
+        showToast('Orders could not be loaded. Refresh and try again.', 'error');
+      })
       .finally(() => setLoading(false));
-  }, []);
+  }, [showToast]);
 
   const filtered = useMemo(() => {
     return orders.filter((o) => {
@@ -81,6 +86,16 @@ export function OrdersListPage() {
     URL.revokeObjectURL(url);
     showToast(`Exported ${filtered.length} order(s) to CSV.`, 'success');
   };
+
+  if (!loading && loadError) {
+    return (
+      <AdminLayout title="Orders Management">
+        <div className="rounded-xl border border-border-subtle bg-white p-6 text-sm text-muted-text" role="alert">
+          Orders are temporarily unavailable. Refresh the page to try again.
+        </div>
+      </AdminLayout>
+    );
+  }
 
   return (
     <AdminLayout
