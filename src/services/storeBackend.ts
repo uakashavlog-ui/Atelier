@@ -31,8 +31,18 @@ function applyLocalProductFilters(
 ): Product[] {
   let result = hydrateProducts(products, categories);
   if (params.categorySlug) {
-    const category = categories.find((item) => item.slug === params.categorySlug);
-    result = category ? result.filter((item) => item.category_id === category.id) : [];
+    if (params.categorySlug === 'all') {
+      // The all-collections route intentionally keeps the full published catalog.
+    } else if (params.categorySlug === 'best-sellers') {
+      result = result.filter((item) => item.is_best_seller);
+    } else {
+      const categorySlug =
+        params.categorySlug === 'men' ? 'mens' :
+        params.categorySlug === 'women' ? 'womens' :
+        params.categorySlug;
+      const category = categories.find((item) => item.slug === categorySlug);
+      result = category ? result.filter((item) => item.category_id === category.id) : [];
+    }
   }
   if (params.search?.trim()) {
     const term = params.search.trim().toLowerCase();
