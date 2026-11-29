@@ -173,30 +173,30 @@ export function OrderConfirmationPage() {
         </div>
 
         {waConfirmUrl && (
-<div className="rounded-2xl bg-brand-whatsapp/10 border border-brand-whatsapp/30 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="rounded-2xl bg-brand-whatsapp/10 border border-brand-whatsapp/30 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-brand-whatsapp text-white flex items-center justify-center shrink-0">
-              <WhatsAppIcon className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-headline-sm font-bold text-sm text-on-surface">
-                Confirm via WhatsApp
-              </h3>
-              <p className="text-xs text-body-text mt-0.5">
-                Send your order details on WhatsApp so we can confirm your order
-              </p>
-            </div>
+          <div className="w-10 h-10 rounded-full bg-brand-whatsapp text-white flex items-center justify-center shrink-0">
+          <WhatsAppIcon className="w-5 h-5" />
+          </div>
+          <div>
+          <h3 className="font-headline-sm font-bold text-sm text-on-surface">
+          Confirm via WhatsApp
+          </h3>
+          <p className="text-xs text-body-text mt-0.5">
+          Send your order details on WhatsApp so we can confirm your order
+          </p>
+          </div>
           </div>
           <a
-            href={waConfirmUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-whatsapp hover:opacity-95 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0"
+          href={waConfirmUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-whatsapp hover:opacity-95 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0"
           >
-            <WhatsAppIcon className="w-4 h-4" />
-            <span>Send on WhatsApp</span>
+          <WhatsAppIcon className="w-4 h-4" />
+          <span>Send on WhatsApp</span>
           </a>
-        </div>
+          </div>
 
         )}
 
