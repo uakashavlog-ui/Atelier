@@ -26,7 +26,7 @@ export function CartPage() {
   const [suggested, setSuggested] = useState<Product[]>([]);
 
   useEffect(() => {
-    fetchProducts({ sort: 'popularity' }).then((all) => setSuggested(all.slice(0, 4)));
+    fetchProducts({ sort: 'popularity' }).then((all) => setSuggested(all.slice(0, 4))).catch(() => setSuggested([]));
   }, []);
 
   const handleApplyCoupon = async (e: React.FormEvent) => {
