@@ -29,7 +29,7 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
     }
 
     const register = (element: Element) => {
-      if (element.classList.contains('scroll-reveal')) return;
+      if (element.classList.contains('is-visible')) return;
       element.classList.add('scroll-reveal');
       if (reducedMotion || !observer) element.classList.add('is-visible');
       else observer.observe(element);
