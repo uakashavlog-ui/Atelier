@@ -391,6 +391,15 @@ button:not(:disabled):active {
   button:not(:disabled):active {
     transform: none !important;
   }
+  .hero-title-line,
+  .hero-copy-reveal,
+  .hero-cta-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .hero-banner-curtain::after {
+    display: none !important;
+  }
 }
 
 .pb-safe {
