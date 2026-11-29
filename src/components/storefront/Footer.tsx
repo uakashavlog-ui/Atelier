@@ -6,6 +6,7 @@ import { SafeImage, WhatsAppIcon } from '../common/CommonUi';
 
 export function Footer() {
   const { settings, brandDisplayName, setSizeGuideOpen } = useStore();
+  const locationLabel = [settings.address, settings.city].filter(Boolean).join(', ');
   const whatsappLink = buildWhatsAppHref(
     settings.whatsapp_number,
     `Hello ${brandDisplayName}, I have a question about an order or size.`,
@@ -151,12 +152,14 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              <li className="flex items-start gap-2">
-                <span className="material-symbols-outlined text-[16px] text-muted-text mt-0.5">
-                  location_on
-                </span>
-                <span>{settings.city || 'Lahore'} • Karachi • Islamabad</span>
-              </li>
+{locationLabel && (
+                <li className="flex items-start gap-2">
+                  <span className="material-symbols-outlined text-[16px] text-muted-text mt-0.5">
+                    location_on
+                  </span>
+                  <span>{locationLabel}</span>
+                </li>
+              )}
               <li className="flex items-center gap-2.5 pt-2">
                 {settings.instagram_url && (
                   <a
