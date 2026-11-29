@@ -18,6 +18,7 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
     settings,
     addToCart,
     wishlistIds,
+    wishlistBounceKey,
     toggleWishlist,
     showToast,
   } = useStore();
@@ -25,6 +26,7 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
   const [flipped, setFlipped] = useState(false);
   const [swinging, setSwinging] = useState(false);
   const [addPulseKey, setAddPulseKey] = useState(0);
+  const [justAdded, setJustAdded] = useState(false);
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || 'M');
   const [selectedColor, setSelectedColor] = useState<string>(
     product.colors[0]?.name || 'Default',
@@ -79,6 +81,8 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
       stockQuantity: product.stock_quantity,
     });
     setAddPulseKey((key) => key + 1);
+    setJustAdded(true);
+    window.setTimeout(() => setJustAdded(false), 850);
   };
 
   const waUrl = buildProductWhatsAppUrl(settings, {
@@ -139,7 +143,7 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
                 <SafeImage
                   src={primaryImage}
                   alt={product.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
                   loading="lazy"
                 />
               </Link>
@@ -177,8 +181,9 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
                   className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs shadow-sm flex items-center justify-center text-on-surface hover:scale-110 transition-transform"
                 >
                   <span
+                    key={wishlistBounceKey}
                     className={`material-symbols-outlined text-[18px] ${
-                      isWishlisted ? 'material-symbols-filled text-status-sale' : ''
+                      isWishlisted ? 'material-symbols-filled text-status-sale animate-pop-bounce' : ''
                     }`}
                   >
                     favorite
@@ -240,10 +245,17 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
                   type="button"
                   onClick={handleQuickAdd}
                   disabled={isOutOfStock}
-                  className="flex-1 h-9 px-2.5 rounded-lg bg-primary-container hover:bg-primary-hover disabled:bg-muted-text/40 text-white text-xs font-semibold flex items-center justify-center gap-1 transition-colors"
+                  className={`flex-1 h-9 px-2.5 rounded-lg disabled:bg-muted-text/40 text-white text-xs font-semibold flex items-center justify-center gap-1 transition-colors ${
+                    justAdded ? 'bg-status-success hover:bg-status-success' : 'bg-primary-container hover:bg-primary-hover'
+                  }`}
                 >
-                  <span key={addPulseKey} className="material-symbols-outlined text-[15px] animate-add-cart-pulse">shopping_bag</span>
-                  <span>{isOutOfStock ? 'Sold Out' : 'Add'}</span>
+                  <span
+                    key={addPulseKey}
+                    className={`material-symbols-outlined text-[15px] ${justAdded ? 'animate-add-success' : 'animate-add-cart-pulse'}`}
+                  >
+                    {justAdded ? 'check' : 'shopping_bag'}
+                  </span>
+                  <span>{isOutOfStock ? 'Sold Out' : justAdded ? 'Added' : 'Add'}</span>
                 </button>
                 {waUrl && (
                   <a
