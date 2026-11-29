@@ -107,8 +107,8 @@ export function ProductDetailPage() {
         <div className="max-w-7xl mx-auto px-4 py-16">
           <EmptyState
             icon="checkroom"
-            title="Product not found"
-            description="This piece may have sold out or moved to a new collection."
+            title={loadError ? "Unable to load product" : "Product not found"}
+            description={loadError ? "The product service is temporarily unavailable. Refresh and try again." : "This piece may have sold out or moved to a new collection."}
             action={
               <Link
                 to="/category/all"
