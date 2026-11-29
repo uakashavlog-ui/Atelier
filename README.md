@@ -35,10 +35,10 @@ A responsive, Cash-on-Delivery (COD) fashion e-commerce platform built for Pakis
 | `SESSION_SECRET` | Optional HMAC signing secret for admin session Bearer tokens |
 | `APP_URL` | Hosted application URL |
 
-## Cloudflare Pages Deployment
+## Cloudflare Workers / Pages Deployment
 
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
-- **SPA fallback:** `public/_redirects` contains `/* /index.html 200`
+- **SPA fallback:** Configured via `wrangler.jsonc` (`"not_found_handling": "single-page-application"`), compatible with `npx wrangler deploy` without triggering `_redirects` infinite-loop validation errors
 - **NPM config:** `.npmrc` includes `legacy-peer-deps=true`
-- Set all `VITE_*` environment variables in Cloudflare Pages **before** triggering a build.
+- Set all `VITE_*` environment variables in Cloudflare **before** triggering a build.
