@@ -1,10 +1,11 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useStore } from '../store/StoreContext';
 import { LOCAL_IMAGES } from '../lib/constants';
 import { isValidPakistanPhone } from '../lib/phone';
 import { StorefrontLayout } from '../components/storefront/StorefrontLayout';
 import { SafeImage } from '../components/common/CommonUi';
+import { supabase } from '../lib/supabase';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -334,15 +335,68 @@ export function RegisterPage() {
 }
 
 export function ForgotPasswordPage() {
+  const navigate = useNavigate();
   const { showToast } = useStore();
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!supabase) return;
+    if (window.location.hash.includes('type=recovery')) setRecoveryMode(true);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') setRecoveryMode(true);
+    });
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
-    setSent(true);
-    showToast('Password reset instructions sent if the account exists.', 'success');
+    if (!supabase) {
+      showToast('Password reset is unavailable because Supabase is not configured.', 'error');
+      return;
+    }
+    setLoading(true);
+    try {
+      const siteUrl = import.meta.env.VITE_SITE_URL?.trim() || window.location.origin;
+      const redirectTo = `${siteUrl.replace(/\\/+$/, '')}/forgot-password`;
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+      if (error) throw error;
+      setSent(true);
+      showToast('If the account exists, password reset instructions have been sent.', 'success');
+    } catch {
+      showToast('We could not send a reset email. Check the address and try again.', 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handlePasswordUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!supabase) return;
+    if (newPassword.length < 6) {
+      showToast('Password must be at least 6 characters.', 'error');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      showToast('Passwords do not match.', 'error');
+      return;
+    }
+    setLoading(true);
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+      await supabase.auth.signOut();
+      showToast('Password updated. Sign in with your new password.', 'success');
+      navigate('/login', { replace: true });
+    } catch {
+      showToast('We could not update your password. Request a new reset link and try again.', 'error');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -351,18 +405,54 @@ export function ForgotPasswordPage() {
         <div className="bg-white rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-sm space-y-5">
           <div>
             <h1 className="font-headline-lg text-2xl font-bold text-on-surface">
-              Reset Password
+              {recoveryMode ? 'Choose a New Password' : 'Reset Password'}
             </h1>
             <p className="text-xs text-muted-text mt-1">
-              Enter your registered email address to receive a password reset link.
+              {recoveryMode
+                ? 'Enter and confirm your new account password.'
+                : 'Enter your registered email address to receive a password reset link.'}
             </p>
           </div>
 
-          {sent ? (
+          {recoveryMode ? (
+            <form onSubmit={handlePasswordUpdate} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-on-surface mb-1">New Password</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="At least 6 characters"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-on-surface mb-1">Confirm New Password</label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter new password"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full h-11 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-sm font-semibold disabled:opacity-60"
+              >
+                {loading ? 'Updating Password...' : 'Update Password'}
+              </button>
+            </form>
+          ) : sent ? (
             <div className="p-4 rounded-xl bg-status-success/10 border border-status-success/25 text-sm text-on-surface space-y-2">
               <p className="font-bold text-status-success">Check your inbox</p>
               <p className="text-xs text-body-text">
-                We&apos;ve sent reset instructions to <strong>{email}</strong>.
+                If an account exists for <strong>{email}</strong>, a password reset link has been sent.
               </p>
               <Link
                 to="/login"
@@ -374,9 +464,7 @@ export function ForgotPasswordPage() {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-on-surface mb-1">
-                  Email Address
-                </label>
+                <label className="block text-xs font-semibold text-on-surface mb-1">Email Address</label>
                 <input
                   type="email"
                   required
@@ -388,18 +476,19 @@ export function ForgotPasswordPage() {
               </div>
               <button
                 type="submit"
-                className="w-full h-11 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-sm font-semibold"
+                disabled={loading}
+                className="w-full h-11 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-sm font-semibold disabled:opacity-60"
               >
-                Send Reset Link
+                {loading ? 'Sending...' : 'Send Reset Link'}
               </button>
-              <Link
-                to="/login"
-                className="block text-center text-xs font-semibold text-muted-text hover:text-primary-container"
-              >
-                Back to Sign In
-              </Link>
             </form>
           )}
+          <Link
+            to="/login"
+            className="block text-center text-xs font-semibold text-muted-text hover:text-primary-container"
+          >
+            Back to Sign In
+          </Link>
         </div>
       </div>
     </StorefrontLayout>
