@@ -14,6 +14,7 @@ import { ALL_ORDER_STATUSES, ORDER_STATUS_META } from '../../lib/constants';
 import { formatPKR, formatShortDate } from '../../lib/format';
 import { Order, OrderStatus, Product } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
+import { useStore } from '../../store/StoreContext';
 import { StatusPill } from '../../components/common/StatusPill';
 
 interface DashboardData {
@@ -29,14 +30,30 @@ interface DashboardData {
 }
 
 export function DashboardPage() {
+  const { showToast } = useStore();
   const [data, setData] = useState<DashboardData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     fetchDashboardAnalyticsAdmin()
       .then(setData)
+      .catch(() => {
+        setLoadError(true);
+        showToast('Dashboard analytics could not be loaded. Refresh and try again.', 'error');
+      })
       .finally(() => setLoading(false));
-  }, []);
+  }, [showToast]);
+
+  if (!loading && loadError) {
+    return (
+      <AdminLayout title="Dashboard">
+        <div className="rounded-xl border border-border-subtle bg-white p-6 text-sm text-muted-text" role="alert">
+          Dashboard data is unavailable right now. Refresh the page to try again.
+        </div>
+      </AdminLayout>
+    );
+  }
 
   return (
     <AdminLayout
