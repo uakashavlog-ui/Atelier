@@ -9,16 +9,21 @@ import { EmptyState } from '../../components/common/CommonUi';
 import { StatusPill } from '../../components/common/StatusPill';
 
 export function OrdersPage() {
-  const { customer } = useStore();
+  const { customer, showToast } = useStore();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     if (!customer?.id) return;
     fetchCustomerOrders(customer.id)
       .then(setOrders)
+      .catch(() => {
+        setLoadError(true);
+        showToast('Your orders could not be loaded. Refresh and try again.', 'error');
+      })
       .finally(() => setLoading(false));
-  }, [customer?.id]);
+  }, [customer?.id, showToast]);
 
   return (
     <AccountLayout
@@ -34,8 +39,8 @@ export function OrdersPage() {
       ) : orders.length === 0 ? (
         <EmptyState
           icon="receipt_long"
-          title="No orders yet"
-          description="Your future Cash on Delivery orders will appear here."
+          title={loadError ? "Orders temporarily unavailable" : "No orders yet"}
+          description={loadError ? "We could not load your order history. Refresh and try again." : "Your future Cash on Delivery orders will appear here."}
           action={
             <Link
               to="/category/new-arrivals"
