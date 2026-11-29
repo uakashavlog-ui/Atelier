@@ -27,10 +27,10 @@ export function normalizePakistanPhone(phone: string): string {
   return digits;
 }
 
-export function formatPakistanPhoneDisplay(phone: string): string {
+export function formatPakistanPhoneDisplay(phone: string | null | undefined): string {
   const digits = normalizePakistanPhone(phone);
   if (digits.startsWith('92') && digits.length === 12) {
     return `0${digits.slice(2, 5)}-${digits.slice(5)}`;
   }
-  return phone;
+  return phone || '';
 }
