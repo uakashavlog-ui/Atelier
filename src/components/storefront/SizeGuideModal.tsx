@@ -76,9 +76,9 @@ export function SizeGuideModal() {
         </div>
 
         <div className="rounded-lg bg-primary-fixed/40 p-3.5 text-xs text-on-surface space-y-1">
-          <p className="font-semibold">7-Day Size Exchange Across Pakistan</p>
+          <p className="font-semibold">Need help choosing a size?</p>
           <p className="text-body-text">
-            If your fit feels snug or oversized, message us on WhatsApp within 7 days of Cash on Delivery pickup for an easy doorstep size swap.
+            Check the garment measurements above and contact the store through the Contact page if you need sizing guidance before ordering.
           </p>
         </div>
       </div>
