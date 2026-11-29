@@ -21,6 +21,7 @@ export function SearchPage() {
   const [sort, setSort] = useState<ProductQueryParams['sort']>('popularity');
   const [results, setResults] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     setQueryInput(searchParams.get('q') || '');
@@ -36,6 +37,7 @@ export function SearchPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
+    setLoadError(false);
     fetchProducts({
       search: debouncedQuery,
       categorySlug: quickFilter === 'sale' ? 'sale' : undefined,
@@ -44,6 +46,12 @@ export function SearchPage() {
     })
       .then((list) => {
         if (active) setResults(list);
+      })
+      .catch(() => {
+        if (active) {
+          setResults([]);
+          setLoadError(true);
+        }
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -148,8 +156,8 @@ export function SearchPage() {
         ) : results.length === 0 ? (
           <EmptyState
             icon="search_off"
-            title="No styles matched your search"
-            description="Try one of our trending keywords below or ask our styling team on WhatsApp."
+            title={loadError ? "Search is temporarily unavailable" : "No styles matched your search"}
+            description={loadError ? "We could not load search results. Check your connection and try again." : "Try one of our trending keywords below or ask our team on WhatsApp."}
             action={
               <div className="flex flex-wrap justify-center gap-2">
                 {TRENDING_TERMS.map((term) => (
