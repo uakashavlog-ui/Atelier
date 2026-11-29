@@ -362,7 +362,7 @@ export function ForgotPasswordPage() {
     setLoading(true);
     try {
       const siteUrl = import.meta.env.VITE_SITE_URL?.trim() || window.location.origin;
-      const redirectTo = `${siteUrl.replace(/\\/+$/, '')}/forgot-password`;
+      const redirectTo = `${siteUrl.replace(/\/+$/, '')}/forgot-password`;
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
       if (error) throw error;
       setSent(true);
