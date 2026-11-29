@@ -21,6 +21,7 @@ export function HomePage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -41,13 +42,19 @@ export function HomePage() {
         setProducts(p);
         setReviews(r);
       })
+      .catch(() => {
+        if (active) {
+          setLoadError(true);
+          showToast('Some store content could not be loaded. Please refresh and try again.', 'error');
+        }
+      })
       .finally(() => {
         if (active) setLoading(false);
       });
     return () => {
       active = false;
     };
-  }, []);
+  }, [showToast]);
 
   useEffect(() => {
     if (banners.length <= 1) return;
@@ -85,7 +92,7 @@ export function HomePage() {
   return (
     <StorefrontLayout>
       {/* HERO BANNER CAROUSEL */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-4 lg:pt-6">
+      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-4 lg:pt-6 hero-reveal">
         <div className="relative rounded-2xl overflow-hidden bg-inverse-surface text-white min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-end shadow-lg">
           {currentBanner && (
             <SafeImage
@@ -146,6 +153,14 @@ export function HomePage() {
           )}
         </div>
       </section>
+
+      {loadError && !loading && (
+        <div className="max-w-7xl mx-auto px-4 lg:px-10 pt-6">
+          <div className="rounded-xl border border-border-subtle bg-white p-4 text-sm text-muted-text" role="status">
+            Store collections are temporarily unavailable. Please refresh the page to retry.
+          </div>
+        </div>
+      )}
 
       {/* CATEGORY CHIPS */}
       <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-6">
