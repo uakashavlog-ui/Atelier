@@ -72,9 +72,9 @@ export function CheckoutPage() {
       const def = list.find((a) => a.is_default) || list[0];
       if (def) {
         setValue('customer_name', def.full_name);
-        setValue('customer_phone', def.phone);
+        setValue('customer_phone', def.phone || '');
         setValue('address_line', def.address_line);
-        setValue('city', def.city);
+        setValue('city', def.city || '');
         setValue('postal_code', def.postal_code || '');
       }
     }).catch(() => {
@@ -84,9 +84,9 @@ export function CheckoutPage() {
 
   const applySavedAddress = (addr: Address) => {
     setValue('customer_name', addr.full_name);
-    setValue('customer_phone', addr.phone);
+    setValue('customer_phone', addr.phone || '');
     setValue('address_line', addr.address_line);
-    setValue('city', addr.city);
+    setValue('city', addr.city || '');
     setValue('postal_code', addr.postal_code || '');
     showToast('Address filled into form.', 'info');
   };

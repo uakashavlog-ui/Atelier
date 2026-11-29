@@ -50,9 +50,9 @@ export function AddressesPage() {
   const openEdit = (addr: Address) => {
     setEditing(addr);
     setFullName(addr.full_name);
-    setPhone(addr.phone);
+    setPhone(addr.phone || '');
     setAddressLine(addr.address_line);
-    setCity(addr.city);
+    setCity(addr.city || '');
     setPostalCode(addr.postal_code || '');
     setIsDefault(addr.is_default);
     setModalOpen(true);
