@@ -65,6 +65,7 @@ export function HomePage() {
   }, [banners.length]);
 
   const currentBanner = banners[activeSlide] || banners[0];
+  const heroTitleLines = (currentBanner?.title || 'New Season.\\nNew Style.').split('\\n');
   const newArrivals = products.filter((p) => p.is_new).slice(0, 4);
   const bestSellers = products.filter((p) => p.is_best_seller).slice(0, 4);
   const womenPick = products
@@ -95,12 +96,13 @@ export function HomePage() {
       <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-4 lg:pt-6 hero-reveal">
         <div className="relative rounded-2xl overflow-hidden bg-inverse-surface text-white min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-end shadow-lg">
           {currentBanner && (
-            <SafeImage
-              key={currentBanner.id}
-              src={currentBanner.image_url}
-              alt={currentBanner.title}
-              className="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700"
-            />
+            <div key={currentBanner.id} className="hero-banner-curtain">
+              <SafeImage
+                src={currentBanner.image_url}
+                alt={currentBanner.title}
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+            </div>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-on-surface/85 via-on-surface/40 to-transparent lg:bg-gradient-to-r lg:from-on-surface/85 lg:via-on-surface/45 lg:to-transparent" />
 
@@ -114,12 +116,18 @@ export function HomePage() {
               {currentBanner?.title || 'New Season.\nNew Style.'}
             </h1>
 
-            <p className="text-body-md lg:text-body-lg text-white/90 max-w-xl">
+            <p
+              className="text-body-md lg:text-body-lg text-white/90 max-w-xl hero-copy-reveal"
+              style={{ animationDelay: `${heroTitleLines.length * 150}ms` }}
+            >
               {currentBanner?.subtitle ||
                 'Contemporary silhouettes delivered nationwide with Cash on Delivery.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div
+              className="flex flex-wrap items-center gap-3 pt-2 hero-cta-reveal"
+              style={{ animationDelay: `${heroTitleLines.length * 150 + 150}ms` }}
+            >
               <Link
                 to={currentBanner?.button_link || '/category/new-arrivals'}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-container hover:bg-primary-hover text-white font-label-button text-sm font-semibold shadow-md transition-colors"
