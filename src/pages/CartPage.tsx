@@ -65,7 +65,7 @@ export function CartPage() {
               description="Explore our latest Pakistani streetwear, heavyweight hoodies, and tactical cargos."
               action={
                 <Link
-                  to="/category/new-arrivals"
+                  to="/category/all"
                   className="px-6 py-3 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-sm font-semibold transition-colors"
                 >
                   Shop New Arrivals
