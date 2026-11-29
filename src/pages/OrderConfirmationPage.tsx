@@ -187,17 +187,15 @@ export function OrderConfirmationPage() {
               </p>
             </div>
           </div>
-          {waConfirmUrl && (
-            <a
-              href={waConfirmUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-whatsapp hover:opacity-95 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>Send on WhatsApp</span>
-            </a>
-          )}
+          <a
+            href={waConfirmUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brand-whatsapp hover:opacity-95 text-white text-xs font-semibold inline-flex items-center justify-center gap-2 shrink-0"
+          >
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>Send on WhatsApp</span>
+          </a>
         </div>
 
         )}
