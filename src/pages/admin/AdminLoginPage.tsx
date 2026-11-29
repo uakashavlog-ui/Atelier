@@ -25,7 +25,7 @@ export function AdminLoginPage() {
       showToast('Welcome to Store Admin.', 'success');
       navigate(nextPath, { replace: true });
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Incorrect password');
+      setError(err instanceof Error ? err.message : 'Could not reach the server. Please try again.');
     } finally {
       setSubmitting(false);
     }

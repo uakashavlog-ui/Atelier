@@ -501,7 +501,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       throw new Error('Could not reach the server. Please try again.');
     }
     if (!data.user) throw new Error('Could not reach the server. Please try again.');
-    const { data: isAdmin, error: roleError } = await supabase.rpc('is_admin');
+    let isAdmin: boolean | null = null;
+    let roleError: { message: string; code: string } | null = null;
+    try {
+      const roleResult = await supabase.rpc('is_admin');
+      isAdmin = roleResult.data;
+      roleError = roleResult.error;
+    } catch (requestError) {
+      console.error('Admin role verification network error:', requestError);
+      await supabase.auth.signOut();
+      setIsAdminAuthenticated(false);
+      throw new Error('Could not reach the server. Please try again.');
+    }
     if (roleError) {
       console.error('Admin role verification failed:', { message: roleError.message, code: roleError.code });
       await supabase.auth.signOut();
