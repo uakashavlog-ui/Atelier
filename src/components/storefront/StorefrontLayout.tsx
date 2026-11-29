@@ -16,16 +16,17 @@ export function StorefrontLayout({ children }: { children: React.ReactNode }) {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const selector = 'section:not(.hero-reveal), .product-grid, [data-scroll-reveal]';
-    const observer = !reducedMotion && 'IntersectionObserver' in window
-      ? new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer?.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12 })
-      : null;
+    let observer: IntersectionObserver | null = null;
+    if (!reducedMotion && 'IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer?.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+    }
 
     const register = (element: Element) => {
       if (element.classList.contains('scroll-reveal')) return;
