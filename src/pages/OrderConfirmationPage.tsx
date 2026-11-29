@@ -172,8 +172,8 @@ export function OrderConfirmationPage() {
           </div>
         </div>
 
-        {/* WhatsApp Confirmation Card (Explicit user action prompt, never falsely claiming auto-sent) */}
-        <div className="rounded-2xl bg-brand-whatsapp/10 border border-brand-whatsapp/30 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        {waConfirmUrl && (
+<div className="rounded-2xl bg-brand-whatsapp/10 border border-brand-whatsapp/30 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-full bg-brand-whatsapp text-white flex items-center justify-center shrink-0">
               <WhatsAppIcon className="w-5 h-5" />
@@ -199,6 +199,8 @@ export function OrderConfirmationPage() {
             </a>
           )}
         </div>
+
+        )}
 
         {/* Bottom Actions */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
