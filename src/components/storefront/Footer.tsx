@@ -144,6 +144,14 @@ export function Footer() {
                   </a>
                 </li>
               )}
+              {settings.phone && (
+                <li className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[16px] text-muted-text">call</span>
+                  <a href={`tel:${settings.phone}`} className="hover:text-primary-container">
+                    {settings.phone}
+                  </a>
+                </li>
+              )}
               {settings.email && (
                 <li className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-[16px] text-muted-text">mail</span>
@@ -152,7 +160,7 @@ export function Footer() {
                   </a>
                 </li>
               )}
-{locationLabel && (
+              {locationLabel && (
                 <li className="flex items-start gap-2">
                   <span className="material-symbols-outlined text-[16px] text-muted-text mt-0.5">
                     location_on
