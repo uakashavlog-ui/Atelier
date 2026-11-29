@@ -73,7 +73,7 @@ interface StoreContextValue {
     email: string;
     phone: string;
     password?: string;
-  }) => Promise<Profile>;
+  }) => Promise<Profile | null>;
   logoutCustomer: () => Promise<void>;
   updateCustomerProfile: (patch: Partial<Profile>) => Promise<Profile>;
   toggleWishlist: (productId: string) => Promise<{ added: boolean; requiresAuth: boolean }>;
@@ -161,13 +161,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     try {
       const latest = await fetchSiteSettings();
       setSettings(latest);
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Unable to load store settings.', 'error');
     } finally {
       setSettingsLoading(false);
     }
-  }, []);
+  }, [showToast]);
 
   useEffect(() => {
-    refreshSettings();
+    void refreshSettings();
   }, [refreshSettings]);
 
   const saveSettings = useCallback(async (patch: Partial<SiteSettings>) => {
@@ -373,7 +375,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const registerCustomer = useCallback(async (params: {
     fullName: string; email: string; phone: string; password?: string;
-  }) => {
+  }): Promise<Profile | null> => {
     if (!isSupabaseConfigured || !supabase || !params.password) {
       throw new Error('Supabase is not configured. Registration is unavailable.');
     }
@@ -387,7 +389,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     const { data: profile, error: profileError } = await supabase
       .from('profiles').select('*').eq('id', data.user.id).maybeSingle();
     if (profileError) throw new Error(profileError.message);
-    if (!profile) throw new Error('Account created. Please verify your email, then sign in.');
+    if (!data.session || !profile) return null;
     const customerProfile = profile as Profile;
     setCustomer(customerProfile);
     if (pendingWishlistProductId) {
