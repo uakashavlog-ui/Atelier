@@ -65,7 +65,7 @@ export function HomePage() {
   }, [banners.length]);
 
   const currentBanner = banners[activeSlide] || banners[0];
-  const heroTitleLines = (currentBanner?.title || 'New Season.\\nNew Style.').split('\\n');
+  const heroTitleLines = (currentBanner?.title || 'New Season.\nNew Style.').split('\n');
   const newArrivals = products.filter((p) => p.is_new).slice(0, 4);
   const bestSellers = products.filter((p) => p.is_best_seller).slice(0, 4);
   const womenPick = products
@@ -112,8 +112,19 @@ export function HomePage() {
               <span>{brandDisplayName} • Pakistan COD Ready</span>
             </div>
 
-            <h1 className="font-display-hero text-display-hero-mobile lg:text-display-hero whitespace-pre-line">
-              {currentBanner?.title || 'New Season.\nNew Style.'}
+            <h1
+              key={currentBanner?.id || 'default-hero'}
+              className="font-display-hero text-display-hero-mobile lg:text-display-hero"
+            >
+              {heroTitleLines.map((line, index) => (
+                <span
+                  key={`${currentBanner?.id || 'default'}-${index}`}
+                  className="hero-title-line block"
+                  style={{ animationDelay: `${index * 150}ms` }}
+                >
+                  {line}
+                </span>
+              ))}
             </h1>
 
             <p
