@@ -274,7 +274,7 @@ export function HomePage() {
             </h2>
           </div>
           <Link
-            to="/category/women"
+            to="/category/womens"
             className="inline-flex items-center gap-1 text-sm font-semibold text-primary-container hover:underline shrink-0"
           >
             <span>Shop Women</span>
@@ -299,7 +299,7 @@ export function HomePage() {
             </h2>
           </div>
           <Link
-            to="/category/men"
+            to="/category/mens"
             className="inline-flex items-center gap-1 text-sm font-semibold text-primary-container hover:underline shrink-0"
           >
             <span>Shop Men</span>
