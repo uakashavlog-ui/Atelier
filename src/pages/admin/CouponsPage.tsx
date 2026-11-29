@@ -25,7 +25,7 @@ export function CouponsPage() {
   const [usageLimit, setUsageLimit] = useState('');
   const [isActive, setIsActive] = useState(true);
 
-  const load = () => fetchCouponsAdmin().then(setCoupons);
+  const load = () => fetchCouponsAdmin().then(setCoupons).catch(() => showToast('Coupons could not be loaded. Refresh and try again.', 'error'));
   useEffect(() => {
     load();
   }, []);
