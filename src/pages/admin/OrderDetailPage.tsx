@@ -22,6 +22,7 @@ export function AdminOrderDetailPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    setLoadError(false);
     fetchOrderByIdAdmin(id)
       .then((o) => {
         setOrder(o);
@@ -60,9 +61,9 @@ export function AdminOrderDetailPage() {
 
   if (!order) {
     return (
-      <AdminLayout title="Order Not Found">
+      <AdminLayout title={loadError ? "Unable to Load Order" : "Order Not Found"}>
         <div className="bg-white rounded-xl border border-border-subtle p-8 text-center space-y-3">
-          <p className="font-bold">Order not found</p>
+          <p className="font-bold">{loadError ? "Order details are temporarily unavailable." : "Order not found."}</p>
           <Link to="/admin/orders" className="text-sm font-semibold text-primary-container">
             ← Back to Orders
           </Link>
