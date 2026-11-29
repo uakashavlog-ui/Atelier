@@ -378,7 +378,7 @@ export function CheckoutPage() {
                     Cash on Delivery (COD) — Pay When Order Arrives
                   </p>
                   <p className="text-xs text-body-text mt-0.5">
-                    Pay in PKR directly to our courier partner (TCS / Leopards) upon doorstep delivery. Estimated arrival: 3–5 business days.
+                    Pay in PKR directly to your courier partner upon doorstep delivery. Delivery timing varies by destination.
                   </p>
                 </div>
               </div>
