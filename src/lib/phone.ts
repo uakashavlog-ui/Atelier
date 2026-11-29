@@ -3,7 +3,6 @@ const PK_MOBILE_REGEX = /^03\d{2}-?\d{7}$/;
 export function isValidPakistanPhone(phone: string): boolean {
   const cleaned = phone.trim().replace(/\s+/g, '');
   if (PK_MOBILE_REGEX.test(cleaned)) return true;
-  if (/^\+?923\d{9}$/.test(cleaned)) return true;
   return false;
 }
 
