@@ -19,23 +19,23 @@ export function AboutPage() {
             About {brandDisplayName}
           </h1>
           <p className="text-body-lg text-body-text leading-relaxed">
-            Founded in {settings.city || 'Lahore'}, {brandDisplayName} crafts heavyweight loopback cotton hoodies, technical cargos, and modern everyday footwear tailored for Pakistani climates and city life.
+            {brandDisplayName} brings together a considered collection of clothing and accessories for everyday life in Pakistan.{settings.city ? ` Based in ${settings.city}, we serve customers nationwide.` : ' Browse the current collection and choose Cash on Delivery at checkout.'}
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
             {
-              title: 'Pakistani Combed Cotton',
-              body: '400 GSM pre-shrunk fleece milled locally for durability without pilling.',
+              title: 'Everyday Style',
+              body: `Explore the latest clothing and accessories from ${brandDisplayName}.`,
             },
             {
-              title: 'Nationwide COD',
-              body: 'Reliable doorstep Cash on Delivery across Karachi, Lahore, Islamabad, and 120+ cities.',
+              title: 'Cash on Delivery',
+              body: 'Place your order online and pay when your parcel arrives.',
             },
             {
-              title: '7-Day Easy Exchange',
-              body: 'Need a different size? Message our WhatsApp concierge for fast doorstep swap.',
+              title: 'Store Support',
+              body: settings.whatsapp_number ? 'Contact the store on WhatsApp for help with products and orders.' : settings.email ? `Contact ${settings.email} for help with products and orders.` : 'Store contact details will appear here once configured.',
             },
           ].map((card) => (
             <div key={card.title} className="bg-white rounded-xl border border-border-subtle p-5 space-y-2">
@@ -61,10 +61,14 @@ export function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setName('');
-    setEmail('');
-    setMessage('');
-    showToast('Message received! Our Lahore studio team will reply shortly.', 'success');
+    if (!settings.email?.trim()) {
+      showToast('The store contact email has not been configured yet.', 'error');
+      return;
+    }
+    const subject = encodeURIComponent(`Message for ${brandDisplayName}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:${settings.email}?subject=${subject}&body=${body}`;
+    showToast('Opening your email app to send this message.', 'info');
   };
 
   return (
@@ -79,20 +83,24 @@ export function ContactPage() {
           </p>
 
           <div className="bg-white rounded-xl border border-border-subtle p-5 space-y-3 text-sm">
-            <p className="flex items-start gap-2.5">
-              <span className="material-symbols-outlined text-primary-container">location_on</span>
-              <span>
-                {settings.address}, {settings.city}
-              </span>
-            </p>
-            <p className="flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-primary-container">call</span>
-              <span>{settings.phone}</span>
-            </p>
-            <p className="flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-primary-container">mail</span>
-              <span>{settings.email}</span>
-            </p>
+{(settings.address || settings.city) && (
+              <p className="flex items-start gap-2.5">
+                <span className="material-symbols-outlined text-primary-container">location_on</span>
+                <span>{[settings.address, settings.city].filter(Boolean).join(', ')}</span>
+              </p>
+            )}
+            {settings.phone && (
+              <p className="flex items-center gap-2.5">
+                <span className="material-symbols-outlined text-primary-container">call</span>
+                <a href={`tel:${settings.phone}`} className="hover:text-primary-container">{settings.phone}</a>
+              </p>
+            )}
+            {settings.email && (
+              <p className="flex items-center gap-2.5">
+                <span className="material-symbols-outlined text-primary-container">mail</span>
+                <a href={`mailto:${settings.email}`} className="hover:text-primary-container">{settings.email}</a>
+              </p>
+            )}
             {waHref && (
               <a
                 href={waHref}
