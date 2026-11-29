@@ -42,7 +42,7 @@ export function WishlistPage() {
           description={loadError ? "We could not load your saved products. Refresh and try again." : "Tap the heart icon on any product to save your favorite fits for later."}
           action={
             <Link
-              to="/category/new-arrivals"
+              to="/category/all"
               className="px-5 py-2.5 rounded-lg bg-primary-container text-white text-sm font-semibold"
             >
               Explore Styles
