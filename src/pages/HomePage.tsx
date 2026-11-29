@@ -414,7 +414,7 @@ export function HomePage() {
               Join the {brandDisplayName} Drop List
             </h2>
             <p className="text-body-sm text-muted-text">
-              Get notified on restocks, winter fleece drops, and subscriber-only voucher codes.
+              Get updates about new collections, restocks, and store announcements.
             </p>
           </div>
           <form onSubmit={handleNewsletter} className="w-full max-w-md flex gap-2">
