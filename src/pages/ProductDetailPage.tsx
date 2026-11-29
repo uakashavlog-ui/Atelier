@@ -22,6 +22,7 @@ export function ProductDetailPage() {
     settings,
     customer,
     wishlistIds,
+    wishlistBounceKey,
     toggleWishlist,
     addToCart,
     setSizeGuideOpen,
@@ -238,7 +239,7 @@ export function ProductDetailPage() {
               <SafeImage
                 src={currentImg}
                 alt={product.name}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
               />
               {discountPct > 0 && (
                 <span className="absolute top-4 left-4 px-3 py-1 rounded bg-status-sale text-white text-xs font-bold uppercase tracking-wider">
@@ -252,8 +253,9 @@ export function ProductDetailPage() {
                 className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 shadow-md flex items-center justify-center hover:scale-110 transition-transform"
               >
                 <span
+                  key={wishlistBounceKey}
                   className={`material-symbols-outlined text-[20px] ${
-                    isWishlisted ? 'material-symbols-filled text-status-sale' : 'text-on-surface'
+                    isWishlisted ? 'material-symbols-filled text-status-sale animate-pop-bounce' : 'text-on-surface'
                   }`}
                 >
                   favorite
