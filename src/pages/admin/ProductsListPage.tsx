@@ -14,6 +14,7 @@ export function ProductsListPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [search, setSearch] = useState('');
   const [categoryId, setCategoryId] = useState('all');
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -21,17 +22,22 @@ export function ProductsListPage() {
 
   const load = () => {
     setLoading(true);
+    setLoadError(false);
     Promise.all([fetchProducts({ includeUnpublished: true }), fetchCategories(true)])
       .then(([p, c]) => {
         setProducts(p);
         setCategories(c);
+      })
+      .catch(() => {
+        setLoadError(true);
+        showToast('Products could not be loaded. Refresh and try again.', 'error');
       })
       .finally(() => setLoading(false));
   };
 
   useEffect(() => {
     load();
-  }, []);
+  }, [showToast]);
 
   const filtered = useMemo(() => {
     return products.filter((p) => {
@@ -57,6 +63,16 @@ export function ProductsListPage() {
     setConfirmBulkDelete(false);
     load();
   };
+
+  if (!loading && loadError) {
+    return (
+      <AdminLayout title="Products">
+        <div className="rounded-xl border border-border-subtle bg-white p-6 text-sm text-muted-text" role="alert">
+          Product data is temporarily unavailable. Refresh the page to try again.
+        </div>
+      </AdminLayout>
+    );
+  }
 
   return (
     <AdminLayout
