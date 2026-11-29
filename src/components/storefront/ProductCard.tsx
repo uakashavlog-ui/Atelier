@@ -24,6 +24,7 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
 
   const [flipped, setFlipped] = useState(false);
   const [swinging, setSwinging] = useState(false);
+  const [addPulseKey, setAddPulseKey] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || 'M');
   const [selectedColor, setSelectedColor] = useState<string>(
     product.colors[0]?.name || 'Default',
@@ -77,6 +78,7 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
       quantity: 1,
       stockQuantity: product.stock_quantity,
     });
+    setAddPulseKey((key) => key + 1);
   };
 
   const waUrl = buildProductWhatsAppUrl(settings, {
@@ -89,7 +91,7 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
 
   return (
     <div
-      className="group relative flex flex-col items-center"
+      className="group relative flex flex-col items-center transition-transform duration-200 hover:-translate-y-1"
       onMouseEnter={triggerSwing}
     >
       {/* Top-center Hanger Hook SVG */}
@@ -240,7 +242,7 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
                   disabled={isOutOfStock}
                   className="flex-1 h-9 px-2.5 rounded-lg bg-primary-container hover:bg-primary-hover disabled:bg-muted-text/40 text-white text-xs font-semibold flex items-center justify-center gap-1 transition-colors"
                 >
-                  <span className="material-symbols-outlined text-[15px]">shopping_bag</span>
+                  <span key={addPulseKey} className="material-symbols-outlined text-[15px] animate-add-cart-pulse">shopping_bag</span>
                   <span>{isOutOfStock ? 'Sold Out' : 'Add'}</span>
                 </button>
                 {waUrl && (
@@ -348,7 +350,8 @@ export function ProductCard({ product, showHanger = true }: ProductCardProps) {
                 type="button"
                 onClick={handleQuickAdd}
                 disabled={isOutOfStock}
-                className="w-full h-9 rounded-lg bg-primary-container hover:bg-primary-hover disabled:bg-muted-text/40 text-white text-xs font-semibold transition-colors"
+                key={addPulseKey}
+                className="w-full h-9 rounded-lg bg-primary-container hover:bg-primary-hover disabled:bg-muted-text/40 text-white text-xs font-semibold transition-colors animate-add-cart-pulse"
               >
                 Add {selectedSize} to Bag
               </button>
