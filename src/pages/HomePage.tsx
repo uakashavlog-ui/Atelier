@@ -113,7 +113,7 @@ export function HomePage() {
             </div>
 
             <h1
-              key={currentBanner?.id || 'default-hero'}
+              key={`${currentBanner?.id || 'default'}-hero-title`}
               className="font-display-hero text-display-hero-mobile lg:text-display-hero"
             >
               {heroTitleLines.map((line, index) => (
@@ -128,7 +128,7 @@ export function HomePage() {
             </h1>
 
             <p
-              key={currentBanner?.id || 'default-hero-copy'}
+              key={`${currentBanner?.id || 'default'}-hero-copy`}
               className="text-body-md lg:text-body-lg text-white/90 max-w-xl hero-copy-reveal"
               style={{ animationDelay: `${heroTitleLines.length * 150}ms` }}
             >
@@ -137,7 +137,7 @@ export function HomePage() {
             </p>
 
             <div
-              key={currentBanner?.id || 'default-hero-cta'}
+              key={`${currentBanner?.id || 'default'}-hero-cta`}
               className="flex flex-wrap items-center gap-3 pt-2 hero-cta-reveal"
               style={{ animationDelay: `${heroTitleLines.length * 150 + 150}ms` }}
             >
