@@ -342,8 +342,8 @@ export function ProductFormPage() {
             </div>
 
             <label className="block w-full py-2.5 px-3 rounded-lg border border-dashed border-outline-variant text-center text-xs font-semibold text-body-text cursor-pointer hover:border-primary-container">
-              <span>Upload Local Image File</span>
-              <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
+              <span>Choose from Gallery</span>
+              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleFileUpload} className="hidden" />
             </label>
           </div>
 
