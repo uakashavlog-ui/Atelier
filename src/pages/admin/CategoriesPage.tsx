@@ -3,6 +3,7 @@ import {
   deleteCategoryAdmin,
   fetchCategories,
   saveCategoryAdmin,
+  uploadImageToBucket,
 } from '../../services/storeBackend';
 import { useStore } from '../../store/StoreContext';
 import { slugify } from '../../lib/format';
@@ -22,6 +23,7 @@ export function CategoriesPage() {
   const [name, setName] = useState('');
   const [slug, setSlug] = useState('');
   const [imageUrl, setImageUrl] = useState<string>('');
+  const [imageUploading, setImageUploading] = useState(false);
   const [sortOrder, setSortOrder] = useState('1');
   const [isActive, setIsActive] = useState(true);
 
@@ -48,6 +50,22 @@ export function CategoriesPage() {
     setSortOrder(String(cat.sort_order));
     setIsActive(cat.is_active);
     setModalOpen(true);
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setImageUploading(true);
+    try {
+      const url = await uploadImageToBucket('product-images', file);
+      setImageUrl(url);
+      showToast('Category image uploaded.', 'success');
+    } catch (err: unknown) {
+      showToast(err instanceof Error ? err.message : 'Image upload failed.', 'error');
+    } finally {
+      setImageUploading(false);
+      e.target.value = '';
+    }
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -176,11 +194,18 @@ export function CategoriesPage() {
           <div>
             <label className="block text-xs font-semibold mb-1">Image URL</label>
             <input
-              type="text"
+              type="url"
               value={imageUrl}
               onChange={(e) => setImageUrl(e.target.value)}
+              placeholder="Paste image URL..."
               className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
             />
+            <label className="mt-2 flex w-full items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-dashed border-outline-variant text-center text-xs font-semibold cursor-pointer hover:border-primary-container">
+              <span className="material-symbols-outlined text-base">photo_library</span>
+              <span>{imageUploading ? 'Uploading image...' : 'Choose from Gallery'}</span>
+              <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImageUpload} disabled={imageUploading} className="hidden" />
+            </label>
+            {imageUrl && <div className="mt-2 h-28 rounded-lg overflow-hidden border border-border-subtle"><SafeImage src={imageUrl} alt="Category preview" className="w-full h-full object-cover" /></div>}
           </div>
           <div>
             <label className="block text-xs font-semibold mb-1">Sort Order</label>
