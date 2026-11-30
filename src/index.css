@@ -408,3 +408,50 @@ button:not(:disabled):active {
 .pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
 }
+
+
+/* Atelier product-showcase motion: editorial image transitions and tactile rails */
+@keyframes product-image-arrive {
+  from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.975); filter: blur(5px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
+}
+.product-stage-image {
+  animation: product-image-arrive 520ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  transform-origin: center;
+}
+.product-gallery-stage {
+  isolation: isolate;
+  perspective: 1200px;
+}
+.product-gallery-stage::after {
+  content: '';
+  position: absolute;
+  inset: auto 8% 0;
+  height: 18%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse, rgba(19, 27, 46, 0.12), transparent 70%);
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+.product-gallery-stage:hover::after { opacity: 1; }
+.product-gallery-stage img { position: relative; z-index: 1; }
+.product-thumb-rail button {
+  transform: translateY(0) scale(1);
+  transition: transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+.product-thumb-rail button:hover { transform: translateY(-4px) scale(1.025); box-shadow: 0 10px 24px rgba(19, 27, 46, 0.12); }
+.product-thumb-rail button[aria-current='true'] { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 74, 198, 0.14); }
+.product-gallery-stage .gallery-wash {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, transparent 25%, rgba(255,255,255,.18) 48%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1);
+}
+.product-gallery-stage:hover .gallery-wash { transform: translateX(120%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .product-stage-image { animation: none !important; }
+  .product-thumb-rail button { transition: none !important; transform: none !important; }
+  .product-gallery-stage .gallery-wash { display: none !important; }
+}
