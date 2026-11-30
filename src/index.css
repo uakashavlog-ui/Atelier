@@ -467,3 +467,19 @@ button:not(:disabled):active {
 @media (prefers-reduced-motion: reduce) {
   .hero-image-motion { animation: none !important; }
 }
+
+
+/* Editorial scroll reveals and tactile product cards */
+.motion-section { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 720ms cubic-bezier(.2,.7,.2,1), transform 720ms cubic-bezier(.2,.7,.2,1); }
+.motion-section.motion-visible { opacity: 1; transform: translate3d(0,0,0); }
+.hero-banner-curtain { position: absolute; inset: 0; overflow: hidden; animation: hero-curtain-in 900ms cubic-bezier(.2,.75,.25,1) both; }
+@keyframes hero-curtain-in { from { clip-path: inset(0 0 0 100%); opacity: .7; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+.product-grid > * { transition: transform 380ms cubic-bezier(.2,.75,.25,1), filter 380ms ease; }
+.product-grid > *:hover { transform: translate3d(0,-6px,0); }
+.product-grid img { transition: transform 650ms cubic-bezier(.2,.75,.25,1); }
+.product-grid > *:hover img { transform: scale(1.045); }
+@media (prefers-reduced-motion: reduce) {
+  .motion-section, .motion-section.motion-visible { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hero-banner-curtain { animation: none !important; }
+  .product-grid > *, .product-grid img { transition: none !important; transform: none !important; }
+}
