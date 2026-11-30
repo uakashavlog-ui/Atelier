@@ -522,7 +522,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     if (!isAdmin) {
       await supabase.auth.signOut();
       setIsAdminAuthenticated(false);
-      throw new Error('Incorrect password');
+      throw new Error('This account does not have admin access.');
     }
     setIsAdminAuthenticated(true);
     setCustomer(null);
