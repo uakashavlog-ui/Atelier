@@ -235,12 +235,14 @@ export function ProductDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 lg:gap-12 items-start">
           {/* Left Gallery */}
           <div className="space-y-4">
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-surface-container-low border border-border-subtle group">
+            <div className="product-gallery-stage relative aspect-[3/4] rounded-2xl overflow-hidden bg-surface-container-low border border-border-subtle group">
               <SafeImage
+                key={images[activeImageIdx]?.id || activeImageIdx}
                 src={currentImg}
                 alt={product.name}
-                className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
+                className="product-stage-image w-full h-full object-cover group-hover:scale-[1.035] transition-transform duration-700 ease-out"
               />
+              <span className="gallery-wash" aria-hidden="true" />
               {discountPct > 0 && (
                 <span className="absolute top-4 left-4 px-3 py-1 rounded bg-status-sale text-white text-xs font-bold uppercase tracking-wider">
                   SALE -{discountPct}%
@@ -264,12 +266,13 @@ export function ProductDetailPage() {
             </div>
 
             {images.length > 1 && (
-              <div className="grid grid-cols-4 gap-3">
+              <div className="product-thumb-rail grid grid-cols-4 gap-3">
                 {images.map((img, idx) => (
                   <button
                     key={img.id}
                     type="button"
                     onClick={() => setActiveImageIdx(idx)}
+                    aria-current={idx === activeImageIdx ? 'true' : undefined}
                     className={`aspect-square rounded-xl overflow-hidden border-2 transition-colors ${
                       idx === activeImageIdx
                         ? 'border-primary-container'
