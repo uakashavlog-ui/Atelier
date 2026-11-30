@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStore } from '../../store/StoreContext';
 import { SiteSettings } from '../../types/database';
 import { AdminLayout } from '../../components/admin/AdminLayout';
+import { uploadImageToBucket } from '../../services/storeBackend';
 
 type SettingsTab = 'brand' | 'contact' | 'announcement' | 'shipping' | 'whatsapp';
 
@@ -18,6 +19,7 @@ export function SettingsPage() {
   const [activeTab, setActiveTab] = useState<SettingsTab>('brand');
   const [form, setForm] = useState<SiteSettings>(settings);
   const [saving, setSaving] = useState(false);
+  const [uploadingBrandAsset, setUploadingBrandAsset] = useState<'logo' | 'favicon' | null>(null);
 
   useEffect(() => {
     setForm(settings);
@@ -25,6 +27,22 @@ export function SettingsPage() {
 
   const updateField = <K extends keyof SiteSettings>(key: K, value: SiteSettings[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const handleBrandAssetUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: 'logo_url' | 'favicon_url', asset: 'logo' | 'favicon') => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingBrandAsset(asset);
+    try {
+      const url = await uploadImageToBucket('branding', file);
+      updateField(field, url);
+      showToast(`${asset === 'logo' ? 'Logo' : 'Favicon'} uploaded. Save settings to publish it.`, 'success');
+    } catch (err: unknown) {
+      showToast(err instanceof Error ? err.message : 'Image upload failed.', 'error');
+    } finally {
+      setUploadingBrandAsset(null);
+      e.target.value = '';
+    }
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -136,21 +154,31 @@ export function SettingsPage() {
               <div>
                 <label className="block text-xs font-semibold mb-1">Logo Image URL (Optional)</label>
                 <input
-                  type="text"
+                  type="url"
                   value={form.logo_url || ''}
                   onChange={(e) => updateField('logo_url', e.target.value || null)}
                   placeholder="https://... or leave blank for monogram badge"
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
+                <label className="mt-2 flex w-full items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-dashed border-outline-variant text-center text-xs font-semibold cursor-pointer hover:border-primary-container">
+                  <span className="material-symbols-outlined text-base">photo_library</span>
+                  <span>{uploadingBrandAsset === 'logo' ? 'Uploading logo...' : 'Choose Logo from Gallery'}</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp,image/svg+xml" onChange={(e) => handleBrandAssetUpload(e, 'logo_url', 'logo')} disabled={uploadingBrandAsset !== null} className="hidden" />
+                </label>
               </div>
               <div>
                 <label className="block text-xs font-semibold mb-1">Favicon URL (Optional)</label>
                 <input
-                  type="text"
+                  type="url"
                   value={form.favicon_url || ''}
                   onChange={(e) => updateField('favicon_url', e.target.value || null)}
                   className="w-full px-3.5 py-2.5 rounded-lg border border-border-subtle bg-surface-secondary text-sm"
                 />
+                <label className="mt-2 flex w-full items-center justify-center gap-2 py-2.5 px-3 rounded-lg border border-dashed border-outline-variant text-center text-xs font-semibold cursor-pointer hover:border-primary-container">
+                  <span className="material-symbols-outlined text-base">photo_library</span>
+                  <span>{uploadingBrandAsset === 'favicon' ? 'Uploading favicon...' : 'Choose Favicon from Gallery'}</span>
+                  <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" onChange={(e) => handleBrandAssetUpload(e, 'favicon_url', 'favicon')} disabled={uploadingBrandAsset !== null} className="hidden" />
+                </label>
               </div>
             </div>
           )}
