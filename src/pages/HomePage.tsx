@@ -100,7 +100,7 @@ export function HomePage() {
               <SafeImage
                 src={currentBanner.image_url}
                 alt={currentBanner.title}
-                className="absolute inset-0 w-full h-full object-cover object-center"
+                className="hero-image-motion absolute inset-0 w-full h-full object-cover object-center"
               />
             </div>
           )}
