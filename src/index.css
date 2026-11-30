@@ -455,3 +455,15 @@ button:not(:disabled):active {
   .product-thumb-rail button { transition: none !important; transform: none !important; }
   .product-gallery-stage .gallery-wash { display: none !important; }
 }
+
+
+@keyframes hero-image-drift {
+  from { transform: scale(1.045) translate3d(0, 0, 0); }
+  to { transform: scale(1) translate3d(0, 0, 0); }
+}
+.hero-image-motion {
+  animation: hero-image-drift 7s cubic-bezier(.2,.65,.25,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-motion { animation: none !important; }
+}
