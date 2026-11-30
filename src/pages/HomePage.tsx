@@ -64,6 +64,25 @@ export function HomePage() {
     return () => window.clearInterval(timer);
   }, [banners.length]);
 
+
+  useEffect(() => {
+    const sections = document.querySelectorAll<HTMLElement>('[data-motion-section]');
+    if (!('IntersectionObserver' in window)) {
+      sections.forEach((section) => section.classList.add('motion-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const currentBanner = banners[activeSlide] || banners[0];
   const heroTitleLines = (currentBanner?.title || 'New Season.\nNew Style.').split('\n');
   const newArrivals = products.filter((p) => p.is_new).slice(0, 4);
@@ -93,7 +112,7 @@ export function HomePage() {
   return (
     <StorefrontLayout>
       {/* HERO BANNER CAROUSEL */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-4 lg:pt-6 hero-reveal">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-4 lg:pt-6 hero-reveal">
         <div className="relative rounded-2xl overflow-hidden bg-inverse-surface text-white min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-end shadow-lg">
           {currentBanner && (
             <div key={currentBanner.id} className="hero-banner-curtain">
@@ -176,7 +195,7 @@ export function HomePage() {
       </section>
 
       {loadError && !loading && (
-        <div className="max-w-7xl mx-auto px-4 lg:px-10 pt-6">
+        <div data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-6">
           <div className="rounded-xl border border-border-subtle bg-white p-4 text-sm text-muted-text" role="status">
             Store collections are temporarily unavailable. Please refresh the page to retry.
           </div>
@@ -184,7 +203,7 @@ export function HomePage() {
       )}
 
       {/* CATEGORY CHIPS */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-6">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-6">
         <div className="flex items-center gap-2.5 overflow-x-auto pb-2">
           {categories.map((cat) => (
             <Link
@@ -206,7 +225,7 @@ export function HomePage() {
       </section>
 
       {/* NEW ARRIVALS */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-10 lg:pt-14">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-10 lg:pt-14">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-primary-container">
@@ -233,7 +252,7 @@ export function HomePage() {
       </section>
 
       {/* BEST SELLERS */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-primary-container">
@@ -260,7 +279,7 @@ export function HomePage() {
       </section>
 
       {/* PROMO COD & FREE SHIPPING BANNER */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
         <div className="rounded-2xl bg-gradient-to-r from-primary to-primary-container text-white p-6 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-md">
           <div className="space-y-2 max-w-2xl">
             <span className="inline-block px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold uppercase tracking-wider">
@@ -283,7 +302,7 @@ export function HomePage() {
       </section>
 
       {/* WOMEN'S & MEN'S CURATED ROWS */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-primary-container">
@@ -308,7 +327,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
         <div className="flex items-end justify-between gap-4 mb-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-primary-container">
@@ -334,7 +353,7 @@ export function HomePage() {
       </section>
 
       {/* SHOP BY CATEGORY HANGER TILES */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
         <div className="mb-6">
           <p className="text-xs font-bold uppercase tracking-widest text-primary-container">
             Browse Departments
@@ -384,7 +403,7 @@ export function HomePage() {
 
       {/* VERIFIED REVIEWS */}
       {reviews.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
+        <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
           <div className="mb-6">
             <p className="text-xs font-bold uppercase tracking-widest text-primary-container">
               Verified COD Buyers
@@ -428,7 +447,7 @@ export function HomePage() {
       )}
 
       {/* NEWSLETTER STRIP */}
-      <section className="max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
+      <section data-motion-section className="motion-section max-w-7xl mx-auto px-4 lg:px-10 pt-12 lg:pt-16">
         <div className="bg-white rounded-2xl border border-border-subtle p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center lg:text-left">
             <h2 className="font-headline-lg text-headline-lg text-on-surface">
